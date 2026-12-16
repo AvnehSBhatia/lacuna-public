@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#161616">
+<meta name="robots" content="noindex">
+<title>Sign in — Lacuna</title>
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/org-skin.css">
+<style>
+  .brand { position: fixed; top: max(22px, env(safe-area-inset-top)); left: 0; right: 0; text-align: center;
+    z-index: 30; pointer-events: none; }
+  .brand .wm { text-shadow: 0 1px 16px #000000CC, 0 0 4px #00000088; }
+  body.light .brand .wm { text-shadow: none; }
+  .stage { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; max-width: 780px; margin: 0 auto;
+    padding: 96px 28px 90px; }
+  .stage .bh0 { margin-bottom: 40px; }
+  h1.big { font-size: 46px; line-height: 1.12; font-weight: 650; letter-spacing: -0.015em; margin: 18px 0 10px;
+    text-wrap: balance; }
+  .lede { font-size: 17px; color: var(--tx2); max-width: 600px; margin-bottom: 34px; text-wrap: pretty; }
+
+  .card { width: 100%; max-width: 440px; border-radius: 12px; padding: 22px 24px 26px; text-align: left; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px; }
+  .tabs button { padding: 11px 12px; border: 1px solid var(--line2); border-radius: 7px; background: var(--glass);
+    color: var(--tx2); font-size: 14px; font-weight: 600; transition: border-color .18s, background .18s, color .18s; }
+  .tabs button:hover { border-color: var(--gline2); color: var(--tx); }
+  .tabs button[aria-selected="true"] { border-color: var(--or); background: var(--or-dim); color: var(--tx); }
+  h2 { font-size: 22px; font-weight: 650; letter-spacing: -.01em; line-height: 1.2; }
+  .sub { color: var(--tx2); font-size: 15px; margin: 6px 0 20px; text-wrap: pretty; }
+  label { display: block; font-size: 13px; font-weight: 500; color: var(--tx2); margin: 16px 0 6px; }
+  input[type=text], input[type=email], input[type=password] { width: 100%; background: var(--field);
+    border: 1px solid var(--gline); border-radius: var(--r); padding: 12px 14px; font-size: 16px;
+    transition: border-color .2s; }
+  input::placeholder { color: var(--tx3); }
+  input:focus, input:focus-visible { outline: none; border-color: var(--or); }
+  input[aria-invalid="true"] { border-color: var(--bad); }
+  input[readonly] { color: var(--tx2); }
+  #code { font-family: var(--mono); font-size: 22px; letter-spacing: .3em; text-transform: uppercase;
+    text-align: center; padding: 14px; }
+  .room { min-height: 22px; margin-top: 8px; font-size: 13.5px; color: var(--tx3); }
+  .room.ok { color: var(--or-tx); }
+  .room.bad { color: var(--bad); }
+  .card .go { width: 100%; margin-top: 26px; }
+  .err { display: none; margin-top: 16px; padding: 11px 13px; border-radius: 8px; font-size: 14px; color: var(--bad);
+    background: color-mix(in srgb, var(--bad) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--bad) 40%, transparent); }
+  .err.on { display: block; }
+  .ok { margin-top: 16px; padding: 11px 13px; border-radius: 8px; font-size: 14px; color: var(--tx);
+    border-left: 2px solid var(--or); background: var(--glass); }
+  .note { margin-top: 20px; font-size: 13px; color: var(--tx3); text-wrap: pretty; }
+  .note a { color: var(--tx2); }
+  .hint { font-size: 12.5px; color: var(--tx3); margin-top: 6px; }
+
+  .start-guide { width: 100%; max-width: 620px; margin: 22px auto 0; text-align: left; display: flex; gap: 10px;
+    list-style: none; }
+  .guide-item { flex: 1; padding: 10px 12px; border: 1px solid var(--gline); border-radius: 7px; background: var(--glass); }
+  .guide-item b { display: block; margin-bottom: 2px; font-size: 12px; color: var(--tx); }
+  .guide-item span { display: block; font-size: 11px; line-height: 1.35; color: var(--tx2); }
+
+  @media (max-width: 640px) {
+    .stage { padding: 84px 18px 60px; justify-content: flex-start; }
+    .stage .bh0 { width: 88px; height: 88px; margin-bottom: 30px; }
+    h1.big { font-size: 31px; }
+    .lede { font-size: 15.5px; margin-bottom: 26px; }
+    .card { padding: 18px 16px 22px; }
+    .start-guide { flex-direction: column; }
+    .brand .wm { font-size: 12px; letter-spacing: .26em; }
+    .brand .wm .org { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#card">Skip to sign in</a>
+<div id="heroBg"><canvas id="heroShader" aria-hidden="true"></canvas><div class="bh-scrim"></div></div>
+<header class="brand"><span class="wm"><img id="logo" alt="" hidden><span class="org" id="orgName"></span><span class="x" aria-hidden="true">×</span>LACUNA<b>.</b></span></header>
+<div class="chrome-tr">
+  <button type="button" id="themeBtn" aria-label="Switch to light theme" title="Switch theme" aria-pressed="false">☾</button>
+</div>
+<main class="stage">
+  <div class="bh0" aria-hidden="true"><span class="b"></span><span class="d"></span><span class="aB"></span><span class="aT"></span><span class="s"></span></div>
+  <p class="kicker"><span id="kOrg"></span> <span class="t">a guided research workspace</span></p>
+  <h1 class="big">Find the question worth your research.</h1>
+  <p class="lede" id="tagline"></p>
+    <div class="card glass" id="card">
+      <div class="tabs" role="tablist" id="tabs">
+        <button type="button" role="tab" id="tabIn" aria-selected="true" aria-controls="formIn">Sign in</button>
+        <button type="button" role="tab" id="tabJoin" aria-selected="false" aria-controls="formJoin">Join a class</button>
+      </div>
+
+      <form id="formIn" role="tabpanel" aria-labelledby="tabIn" novalidate>
+        <h2>Welcome back</h2>
+        <p class="sub">Sign in to pick up your research where you left it.</p>
+        <label for="inEmail">Email</label>
+        <input id="inEmail" type="email" autocomplete="username" inputmode="email" required>
+        <label for="inPw">Password</label>
+        <input id="inPw" type="password" autocomplete="current-password" required>
+        <div class="err" id="inErr" role="alert"></div>
+        <button class="go" type="submit">Sign in</button>
+        <p class="note"><a href="#" id="toForgot">Forgot your password?</a></p>
+      </form>
+
+      <form id="formForgot" novalidate hidden>
+        <h2>Reset your password</h2>
+        <p class="sub">Your instructors get your request and send you a new sign-in link. Lacuna doesn't email you directly.</p>
+        <label for="fEmail">Email</label>
+        <input id="fEmail" type="email" autocomplete="username" inputmode="email" required>
+        <div class="err" id="fErr" role="alert"></div>
+        <div class="ok" id="fOk" role="status" hidden></div>
+        <button class="go" type="submit">Ask for a new link</button>
+        <p class="note"><a href="#" id="backIn">Back to sign in</a></p>
+      </form>
+
+      <form id="formJoin" role="tabpanel" aria-labelledby="tabJoin" novalidate hidden>
+        <h2>Join your class</h2>
+        <p class="sub">Enter the 6-character code your instructor gave you.</p>
+        <label for="code">Class code</label>
+        <input id="code" type="text" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="room" required>
+        <div class="room" id="room" aria-live="polite"></div>
+        <label for="jName">Your name</label>
+        <input id="jName" type="text" autocomplete="name" maxlength="80" required>
+        <label for="jEmail">Email</label>
+        <input id="jEmail" type="email" autocomplete="email" inputmode="email" required>
+        <label for="jPw">Create a password</label>
+        <input id="jPw" type="password" autocomplete="new-password" minlength="8" aria-describedby="jPwHint" required>
+        <p class="hint" id="jPwHint">At least 8 characters.</p>
+        <div class="err" id="jErr" role="alert"></div>
+        <button class="go" type="submit">Create account and join</button>
+        <p class="note">Your instructors can see the questions you run, the proposals you draft, and how many tokens you use.</p>
+      </form>
+
+      <form id="formInv" novalidate hidden>
+        <h2 id="invTitle">Set your password</h2>
+        <p class="sub" id="invSub">Checking your invite…</p>
+        <div id="invFields" hidden>
+          <label for="vEmail">Email</label>
+          <input id="vEmail" type="email" autocomplete="username" readonly>
+          <label for="vPw">Choose a password</label>
+          <input id="vPw" type="password" autocomplete="new-password" minlength="8" aria-describedby="vPwHint" required>
+          <p class="hint" id="vPwHint">At least 8 characters.</p>
+          <button class="go" type="submit">Save and continue</button>
+        </div>
+        <div class="err" id="vErr" role="alert"></div>
+        <p class="note" id="invBack" hidden><a href="#" id="toSignIn">Go to sign in</a></p>
+      </form>
+    </div>
+  <ol class="start-guide" aria-label="How it works">
+    <li class="guide-item"><b>1. Ask</b><span>Start from an interest, however vague.</span></li>
+    <li class="guide-item"><b>2. Read</b><span>Lacuna surveys the literature and proposes directions.</span></li>
+    <li class="guide-item"><b>3. Propose</b><span>Check novelty, then draft a proposal you can defend.</span></li>
+  </ol>
+</main>
+
+<script src="/static/shader.js"></script>
+<script>
+const ORG = window.LACUNA_ORG || { slug: "", name: "Lacuna" };
+const $ = s => document.querySelector(s);
+const API = `/api/org/${ORG.slug}`;
+document.title = `${ORG.name} — Lacuna`;
+$("#orgName").textContent = ORG.name;
+$("#kOrg").textContent = ORG.name;
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (window.initShader) initShader($("#heroShader"), { saturation: 0.88, brightness: -0.1, grain: 0.07, timeScale: REDUCED ? 0 : 0.5 });
+function paintTheme() {
+  const light = document.body.classList.contains("light"), btn = $("#themeBtn");
+  btn.textContent = light ? "☀" : "☾"; btn.setAttribute("aria-pressed", String(light));
+  btn.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
+}
+try { if (localStorage.getItem("lacuna-theme") === "light") document.body.classList.add("light"); } catch {}
+paintTheme();
+$("#themeBtn").onclick = () => {
+  const light = document.body.classList.toggle("light");
+  try { localStorage.setItem("lacuna-theme", light ? "light" : "dark"); } catch {}
+  paintTheme();
+};
+$("#tagline").textContent = ORG.tagline || "Research ideation, from a vague interest to a proposal you can defend.";
+if (ORG.logo_url) { const l = $("#logo"); l.src = ORG.logo_url; l.alt = ORG.name; l.hidden = false; $("#orgName").hidden = true; }
+
+async function call(path, body, method) {
+  const r = await fetch(API + path, body === undefined ? { method: method || "GET" } : {
+    method: method || "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  let data = {};
+  try { data = await r.json(); } catch {}
+  if (!r.ok) { const e = new Error(typeof data.detail === "string" ? data.detail : "Something went wrong. Try again."); e.status = r.status; throw e; }
+  return data;
+}
+function fail(el, msg) { el.textContent = msg; el.classList.add("on"); }
+function clear(el) { el.textContent = ""; el.classList.remove("on"); }
+async function busy(form, label, fn) {
+  const btn = form.querySelector(".go"), was = btn.textContent;
+  btn.disabled = true; btn.textContent = label;
+  try { await fn(); } finally { btn.disabled = false; btn.textContent = was; }
+}
+
+/* ---- routing: /{org}, /{org}/join[/CODE], /{org}/invite/TOKEN ---- */
+const parts = location.pathname.split("/").filter(Boolean);
+const mode = parts[1] === "invite" ? "invite" : parts[1] === "join" ? "join" : "signin";
+function show(which) {
+  $("#formIn").hidden = which !== "signin";
+  $("#formJoin").hidden = which !== "join";
+  $("#formInv").hidden = which !== "invite";
+  $("#formForgot").hidden = which !== "forgot";
+  $("#tabs").hidden = which === "invite";
+  $("#tabIn").setAttribute("aria-selected", which === "signin");
+  $("#tabJoin").setAttribute("aria-selected", which === "join");
+  const first = which === "forgot" ? $("#fEmail") : which === "signin" ? $("#inEmail") : which === "join" ? ($("#code").value.length >= 6 ? $("#jName") : $("#code")) : null;
+  if (first) first.focus({ preventScroll: true });
+}
+$("#tabIn").onclick = () => { history.replaceState(null, "", `/${ORG.slug}`); show("signin"); };
+$("#tabJoin").onclick = () => { history.replaceState(null, "", `/${ORG.slug}/join`); show("join"); };
+
+/* ---- sign in ---- */
+$("#formIn").addEventListener("submit", e => {
+  e.preventDefault(); clear($("#inErr"));
+  const email = $("#inEmail").value.trim(), password = $("#inPw").value;
+  if (!email || !password) return fail($("#inErr"), "Enter your email and password.");
+  busy(e.target, "Signing in…", async () => {
+    try { location.assign((await call("/login", { email, password })).next); }
+    catch (err) { fail($("#inErr"), err.message); $("#inPw").select(); }
+  });
+});
+
+/* ---- forgot password: queues a request staff see in their dashboard ---- */
+$("#toForgot").onclick = e => { e.preventDefault(); $("#fEmail").value = $("#inEmail").value.trim(); $("#fOk").hidden = true; show("forgot"); };
+$("#backIn").onclick = e => { e.preventDefault(); show("signin"); };
+$("#formForgot").addEventListener("submit", e => {
+  e.preventDefault(); clear($("#fErr")); $("#fOk").hidden = true;
+  const email = $("#fEmail").value.trim();
+  if (!email) return fail($("#fErr"), "Enter the email you sign in with.");
+  busy(e.target, "Sending…", async () => {
+    try {
+      await call("/forgot", { email });
+      $("#fOk").textContent = `Done. If ${email} has an account here, your instructors will see your request and send you a new sign-in link.`;
+      $("#fOk").hidden = false;
+    } catch (err) { fail($("#fErr"), err.message); }
+  });
+});
+
+/* ---- join: the code is checked as it is typed, so a typo is caught
+   before the student fills in the rest ---- */
+let peekTimer = null, roomOk = false;
+function normCode(v) { return v.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6); }
+function peek() {
+  const code = normCode($("#code").value), room = $("#room");
+  $("#code").value = code; roomOk = false;
+  clearTimeout(peekTimer);
+  room.className = "room"; $("#code").removeAttribute("aria-invalid");
+  if (code.length < 6) { room.textContent = ""; return; }
+  room.textContent = "Checking…";
+  peekTimer = setTimeout(async () => {
+    try {
+      const c = await call(`/join/${code}`);
+      if (normCode($("#code").value) !== code) return;
+      roomOk = true; room.className = "room ok";
+      room.textContent = `✓ ${c.name}` + (c.email_domain ? ` · use your @${c.email_domain} email` : "");
+    } catch (err) {
+      if (normCode($("#code").value) !== code) return;
+      room.className = "room bad"; room.textContent = err.message; $("#code").setAttribute("aria-invalid", "true");
+    }
+  }, 250);
+}
+$("#code").addEventListener("input", peek);
+$("#formJoin").addEventListener("submit", e => {
+  e.preventDefault(); clear($("#jErr"));
+  const body = { code: normCode($("#code").value), name: $("#jName").value.trim(),
+    email: $("#jEmail").value.trim(), password: $("#jPw").value };
+  if (body.code.length < 6) { $("#code").focus(); return fail($("#jErr"), "Enter the 6-character class code."); }
+  if (!body.name) { $("#jName").focus(); return fail($("#jErr"), "Enter your name."); }
+  if (!body.email) { $("#jEmail").focus(); return fail($("#jErr"), "Enter your email."); }
+  if (body.password.length < 8) { $("#jPw").focus(); return fail($("#jErr"), "Password must be at least 8 characters."); }
+  busy(e.target, "Creating your account…", async () => {
+    try { location.assign((await call("/join", body)).next); }
+    catch (err) {
+      fail($("#jErr"), err.status === 409 ? "You already have an account with that email. Sign in instead, then add the class from your account menu." : err.message);
+    }
+  });
+});
+
+/* ---- invite: set a password from a one-time link ---- */
+async function initInvite() {
+  const token = parts[2] || "";
+  try {
+    const inv = await call(`/invite/${encodeURIComponent(token)}`);
+    $("#invTitle").textContent = `Welcome, ${inv.name.split(" ")[0]}`;
+    $("#invSub").textContent = inv.role === "student"
+      ? `Choose a password to finish setting up your ${ORG.name} account.`
+      : `Choose a password to open the ${ORG.name} dashboard.`;
+    $("#vEmail").value = inv.email; $("#invFields").hidden = false; $("#vPw").focus();
+  } catch (err) {
+    $("#invTitle").textContent = "This link can't be used";
+    $("#invSub").textContent = err.message; $("#invBack").hidden = false;
+  }
+  $("#formInv").addEventListener("submit", e => {
+    e.preventDefault(); clear($("#vErr"));
+    const password = $("#vPw").value;
+    if (password.length < 8) return fail($("#vErr"), "Password must be at least 8 characters.");
+    busy(e.target, "Saving…", async () => {
+      try { location.assign((await call(`/invite/${encodeURIComponent(token)}`, { password })).next); }
+      catch (err) { fail($("#vErr"), err.message); }
+    });
+  });
+  $("#toSignIn").onclick = e => { e.preventDefault(); history.replaceState(null, "", `/${ORG.slug}`); show("signin"); };
+}
+
+if (mode === "join" && parts[2]) { $("#code").value = normCode(parts[2]); peek(); }
+show(mode);
+if (mode === "invite") initInvite();
+</script>
+</body>
+</html>

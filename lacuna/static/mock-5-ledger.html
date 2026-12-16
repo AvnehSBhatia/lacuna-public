@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lacuna — Mock 5 · Field Log</title>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+  :root { --pg: #F6F1E2; --rule: #DACFB2; --ink: #2A241B; --ink2: #6A6151; --ink3: #9B917C;
+    --stamp: #A83B2A; --olive: #5F5E38; --lineH: 27px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
+  em, i { font-style: normal; }
+  body { background: var(--pg); color: var(--ink);
+    background-image: repeating-linear-gradient(0deg, transparent 0 26px, var(--rule) 26px 27px);
+    font: 13.5px/var(--lineH) "Courier Prime", "Courier New", monospace; }
+  .sheet { max-width: 980px; margin: 0 auto; padding: 27px 34px 108px;
+    border-left: 2px solid #C9838377; border-right: 1px solid var(--rule); min-height: 100vh;
+    position: relative; background: transparent; }
+
+  .masthead { display: flex; justify-content: space-between; align-items: baseline; height: 54px; }
+  .masthead h1 { font: 700 24px/27px "Source Serif 4", Georgia, serif; letter-spacing: .01em; }
+  .masthead h1 small { font: 400 12px "Courier Prime", monospace; color: var(--ink2); margin-left: 12px; }
+  .masthead .no { color: var(--ink2); font-size: 12px; }
+
+  .subject { height: 54px; line-height: 27px; border-bottom: 2px solid var(--ink); margin-bottom: 27px; }
+  .subject b { font-weight: 700; }
+  .subject .u { border-bottom: 1px solid var(--ink2); padding: 0 6px; }
+
+  .entry { display: grid; grid-template-columns: 84px 1fr 190px; gap: 18px; }
+  .entry .t { color: var(--ink2); font-size: 12px; }
+  .entry .body b { font-weight: 700; }
+  .entry .body .num { color: var(--stamp); font-weight: 700; }
+  .entry .marg { color: var(--olive); font-size: 11.5px; line-height: 27px; }
+  .gap { height: 27px; }
+
+  .paperlist { margin: 0 0 0 84px; }
+  .paperlist li { list-style: none; }
+  .paperlist .id { color: var(--ink2); font-size: 12px; }
+  .paperlist .keep { color: var(--stamp); font-weight: 700; font-size: 11px; }
+  .strike { text-decoration: line-through; color: var(--ink3); }
+
+  .pick { font-weight: 700; }
+  .pick::before { content: "[X] "; color: var(--stamp); }
+  .nopick::before { content: "[ ] "; color: var(--ink3); }
+
+  .stamp { display: inline-block; border: 2.5px solid var(--stamp); color: var(--stamp);
+    font: 700 13px/1.15 "Courier Prime", monospace; letter-spacing: .12em; text-transform: uppercase;
+    padding: 6px 12px; transform: rotate(-2.4deg); margin: 4px 0; }
+  .stamp.ok { border-color: var(--olive); color: var(--olive); transform: rotate(1.6deg); }
+
+  .clip { border: 1px solid var(--ink2); background: #FBF7EA; padding: 14px 20px 18px; margin: 13px 0 14px 84px;
+    max-width: 660px; box-shadow: 2px 2px 0 #00000012; transform: rotate(-.4deg); }
+  .clip h3 { font: 700 17px/1.35 "Source Serif 4", Georgia, serif; margin-bottom: 8px; }
+  .clip p { line-height: 1.55; font-size: 12.5px; margin-bottom: 8px; }
+  .clip .k { text-transform: uppercase; letter-spacing: .14em; font-size: 10px; color: var(--stamp); font-weight: 700; }
+  .clip .sig { display: flex; justify-content: space-between; border-top: 1px dashed var(--ink2);
+    padding-top: 8px; font-size: 11px; color: var(--ink2); }
+
+  .footline { position: absolute; bottom: 27px; left: 34px; right: 34px; display: flex;
+    justify-content: space-between; color: var(--ink3); font-size: 11px; border-top: 1px solid var(--ink2);
+    line-height: 27px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="masthead">
+    <h1>LACUNA<small>research log · book 4</small></h1>
+    <span class="no">run 02210b43 · p. 117</span>
+  </div>
+  <div class="subject">SUBJECT: <span class="u"><b>Diffusion for airfoil generation</b></span> &nbsp; LEVEL: <span class="u">undergraduate</span></div>
+
+  <div class="entry"><span class="t">20:01:00</span>
+    <div class="body">Question received. Split into <span class="num">7</span> subtopics: DDPMs, conditional
+    generation, geometry representation, performance conditioning, dataset augmentation, GAN-diffusion hybrids,
+    shape optimization.</div>
+    <span class="marg">vague is fine; the machine sharpens it</span></div>
+  <div class="gap"></div>
+
+  <div class="entry"><span class="t">20:01:22</span>
+    <div class="body">arXiv survey returned 41 candidates. Kept <span class="num">9</span>, one per distinct
+    approach. One keyword impostor caught and struck:</div>
+    <span class="marg">22.7s, cache warm</span></div>
+  <ul class="paperlist">
+    <li><span class="id">2408.15898</span> Airfoil Diffusion, Graves &amp; Barati Farimani <span class="keep">← SOURCE</span></li>
+    <li><span class="id">2605.20303</span> AirfoilGen, valid-by-construction latent diffusion</li>
+    <li><span class="id">2312.05320</span> Uncertainty-aware surrogates w/ DDPMs, Liu &amp; Thuerey</li>
+    <li><span class="id">2110.00212</span> Inverse design via conditional WGAN-gp, Yonekura</li>
+    <li><span class="id">1905.04004</span> <span class="strike">Cross-diffusion population model (wrong field)</span></li>
+  </ul>
+  <div class="gap"></div>
+
+  <div class="entry"><span class="t">20:01:40</span>
+    <div class="body"><span class="num">90</span> directions generated through 10 lenses; clustered into
+    <span class="num">2</span> groups, 6 outliers. Marked for development:</div>
+    <span class="marg">the one decision I make by hand</span></div>
+  <div class="entry"><span class="t"></span>
+    <div class="body">
+      <div class="pick">Benchmark conditioning: concat vs FiLM vs cross-attn for joint (Cl, t/c)</div>
+      <div class="pick">Augment with 10,000 Bezier airfoils, XFOIL-labeled at Re 5e5</div>
+      <div class="nopick">ViT denoiser for ordered coordinate sequences</div>
+      <div class="nopick">One-step distillation for interactive loops</div>
+    </div>
+    <span class="marg">2 of 3 marks used</span></div>
+  <div class="gap"></div>
+
+  <div class="entry"><span class="t">20:03:00</span>
+    <div class="body">Novelty check: <span class="num">34</span> works retrieved and read against mark #1.
+    Verdict entered below. Confidence <b>MEDIUM-HIGH</b>; retrieval healthy.</div>
+    <div><span class="stamp">modest extension of [1]</span></div></div>
+  <div class="entry"><span class="t"></span>
+    <div class="body">Main risk noted: conditional-GAN work since 2020 already conditions on lift, drag and
+    geometry jointly. Claim the <b>benchmark</b>, not the conditioning.</div>
+    <span class="marg">honesty is the feature</span></div>
+  <div class="gap"></div>
+
+  <div class="entry"><span class="t">20:04:03</span>
+    <div class="body">Proposal drafted, then rewritten by the skeptical pass under <span class="num">22</span>
+    learned guardrails. Filed:</div>
+    <div><span class="stamp ok">reviewed &amp; filed</span></div></div>
+
+  <div class="clip">
+    <span class="k">Proposal · mark #1</span>
+    <h3>Benchmarking conditioning strategies for joint-target airfoil diffusion</h3>
+    <p><b>Question.</b> Which injection mechanism — concatenation, FiLM, or cross-attention — best satisfies
+    joint (Cl @ α=5°, t/c) targets, per-metric, under XFOIL at Re 1.0e6, M 0, Ncrit 9?</p>
+    <p><b>Plan.</b> Replicate the source paper first (weeks 1–2, doubled). Floors: nearest-neighbour retrieval
+    and CMA-ES over PARSEC, 500 evals. Validity filter before simulation; convergence rate reported beside
+    every number. 30 runs × 10 min on one RTX 3090.</p>
+    <div class="sig"><span>drafted by lacuna · reviewed by reviewer-pass</span><span>download .md ↓</span></div>
+  </div>
+
+  <div class="entry"><span class="t">next</span>
+    <div class="body">Awaiting outside review. Paste any referee report here; its general lessons become
+    permanent guardrails for every future entry in this book.</div>
+    <span class="marg">book 4 rule count: 22 and growing</span></div>
+
+  <div class="footline"><span>lacuna field log · claims are literature-based estimates</span><span>continued p. 118 →</span></div>
+</div>
+</body>
+</html>

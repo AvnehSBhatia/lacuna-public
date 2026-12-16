@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lacuna — Mock 1 · Drafting Table</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Archivo:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F2F1EA; --grid: rgba(27,29,31,.055); --ink: #1B1D1F; --ink2: #55585B;
+    --ink3: #8B8E90; --line: #C9C8BF; --red: #C2402A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
+  em, i { font-style: normal; }
+  body {
+    background: var(--paper); color: var(--ink);
+    background-image:
+      repeating-linear-gradient(0deg, var(--grid) 0 1px, transparent 1px 24px),
+      repeating-linear-gradient(90deg, var(--grid) 0 1px, transparent 1px 24px);
+    font: 13px/1.5 "Archivo", "Helvetica Neue", sans-serif;
+    min-height: 100vh; position: relative; padding: 34px 40px 120px;
+  }
+  .mono { font-family: "IBM Plex Mono", monospace; }
+  .lab { font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--ink2); }
+  /* registration marks */
+  .reg { position: fixed; width: 14px; height: 14px; pointer-events: none; }
+  .reg::before, .reg::after { content: ""; position: absolute; background: var(--ink); }
+  .reg::before { width: 14px; height: 1px; top: 7px; }
+  .reg::after { width: 1px; height: 14px; left: 7px; }
+  .reg.tl { top: 12px; left: 12px; } .reg.tr { top: 12px; right: 12px; }
+  .reg.bl { bottom: 12px; left: 12px; } .reg.br { bottom: 12px; right: 12px; }
+
+  header { display: flex; align-items: baseline; gap: 22px; border-bottom: 1.5px solid var(--ink);
+    padding-bottom: 12px; margin-bottom: 26px; }
+  .wordmark { font: 600 21px "IBM Plex Mono", monospace; letter-spacing: .28em; }
+  .wordmark span { color: var(--red); }
+  header .lab b { color: var(--ink); font-weight: 500; }
+  header .right { margin-left: auto; text-align: right; }
+
+  .sheet { display: grid; grid-template-columns: 300px 1fr 330px; gap: 28px; }
+
+  /* stage sequence with dimension-line connectors */
+  .stages .lab { margin-bottom: 14px; display: block; }
+  .stage { position: relative; padding: 0 0 20px 34px; }
+  .stage::before { content: ""; position: absolute; left: 9px; top: 20px; bottom: -2px; width: 1px;
+    background: var(--ink3); }
+  .stage:last-child::before { display: none; }
+  .stage .n { position: absolute; left: 0; top: 0; width: 19px; height: 19px; border: 1px solid var(--ink);
+    background: var(--paper); font: 500 9px/17px "IBM Plex Mono", monospace; text-align: center; }
+  .stage.done .n { background: var(--ink); color: var(--paper); }
+  .stage.run .n { border-color: var(--red); color: var(--red); }
+  .stage .t { font-weight: 600; font-size: 12.5px; }
+  .stage .d { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; color: var(--ink2); margin-top: 2px; }
+  .stage .d .v { color: var(--red); }
+
+  /* center: schematic */
+  .fig { border: 1px solid var(--ink); background: rgba(255,255,255,.55); position: relative; }
+  .fig .cap { border-bottom: 1px solid var(--ink); padding: 8px 12px; display: flex; justify-content: space-between; }
+  .fig svg { display: block; width: 100%; }
+  .fig .foot { border-top: 1px solid var(--line); padding: 7px 12px; display: flex; gap: 26px; }
+  .bom { margin-top: 24px; }
+  .bom table { width: 100%; border-collapse: collapse; background: rgba(255,255,255,.55);
+    border: 1px solid var(--ink); font-size: 12px; }
+  .bom caption { text-align: left; padding-bottom: 8px; }
+  .bom th { font: 500 9.5px "IBM Plex Mono", monospace; letter-spacing: .12em; text-align: left;
+    color: var(--ink2); border-bottom: 1px solid var(--ink); padding: 7px 10px; }
+  .bom td { border-bottom: 1px solid var(--line); padding: 7px 10px; vertical-align: top; }
+  .bom tr:last-child td { border-bottom: none; }
+  .bom .id { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; color: var(--ink2); white-space: nowrap; }
+  .bom .sim { font-family: "IBM Plex Mono", monospace; text-align: right; }
+  .bom .keep { color: var(--red); font-family: "IBM Plex Mono", monospace; font-size: 10px; }
+
+  /* right: callouts + notes */
+  .callouts .lab { display: block; margin-bottom: 12px; }
+  .co { border-left: 2px solid var(--ink); padding: 6px 0 6px 12px; margin-bottom: 12px; position: relative; }
+  .co .k { font: 500 9.5px "IBM Plex Mono", monospace; color: var(--ink2); letter-spacing: .1em; }
+  .co p { font-size: 12.5px; margin-top: 2px; }
+  .co.pick { border-left-color: var(--red); }
+  .co.pick .k { color: var(--red); }
+  .notes { margin-top: 26px; border: 1px solid var(--ink); background: rgba(255,255,255,.55); }
+  .notes .cap { border-bottom: 1px solid var(--ink); padding: 8px 12px; }
+  .notes ol { padding: 12px 12px 12px 30px; font-size: 12px; color: var(--ink2); }
+  .notes li { margin-bottom: 7px; }
+  .notes li b { color: var(--ink); font-weight: 600; }
+
+  /* title block */
+  .titleblock { position: fixed; right: 40px; bottom: 26px; width: 380px; border: 1.5px solid var(--ink);
+    background: var(--paper); display: grid; grid-template-columns: 1fr 1fr 1fr; }
+  .titleblock div { border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 6px 9px; }
+  .titleblock div:nth-child(3n) { border-right: none; }
+  .titleblock div:nth-last-child(-n+3) { border-bottom: none; }
+  .titleblock .k { display: block; font: 500 8.5px "IBM Plex Mono", monospace; letter-spacing: .12em;
+    color: var(--ink3); text-transform: uppercase; }
+  .titleblock .v { font-family: "IBM Plex Mono", monospace; font-size: 11px; }
+  .full { grid-column: 1 / -1; }
+</style>
+</head>
+<body>
+<span class="reg tl"></span><span class="reg tr"></span><span class="reg bl"></span><span class="reg br"></span>
+
+<header>
+  <div class="wordmark">LACUNA<span>.</span></div>
+  <span class="lab">n. a gap, esp. in the literature</span>
+  <div class="right lab">query: <b>“Diffusion for airfoil generation”</b> · level: undergraduate</div>
+</header>
+
+<div class="sheet">
+  <aside class="stages">
+    <span class="lab">Sequence of operations</span>
+    <div class="stage done"><span class="n">01</span><div class="t">Decompose question</div>
+      <div class="d">7 subtopics · <span class="v">1.6s</span></div></div>
+    <div class="stage done"><span class="n">02</span><div class="t">Survey arXiv</div>
+      <div class="d">9 papers kept of 41 retrieved · <span class="v">22.7s</span></div></div>
+    <div class="stage done"><span class="n">03</span><div class="t">Summarize literature</div>
+      <div class="d">9 of 9 cards · <span class="v">3.7s</span></div></div>
+    <div class="stage done"><span class="n">04</span><div class="t">Generate directions</div>
+      <div class="d">90 ideas · 10 lenses · <span class="v">8.1s</span></div></div>
+    <div class="stage done"><span class="n">05</span><div class="t">Map convergence</div>
+      <div class="d">2 clusters · 6 outliers · <span class="v">1.3s</span></div></div>
+    <div class="stage done"><span class="n">06</span><div class="t">Check novelty</div>
+      <div class="d">34 prior works scanned · <span class="v">26s</span></div></div>
+    <div class="stage run"><span class="n">07</span><div class="t">Draft proposal</div>
+      <div class="d">skeptical review pass · <span class="v">running</span></div></div>
+    <div class="stage"><span class="n">08</span><div class="t">External review intake</div>
+      <div class="d">22 learned guardrails active</div></div>
+  </aside>
+
+  <main>
+    <figure class="fig">
+      <figcaption class="cap"><span class="lab" style="color:var(--ink)">Fig. 1 · Candidate geometry, conditioned (Cl 0.82 · t/c 0.12 · Re 1.0e6)</span>
+        <span class="lab">XFOIL verified</span></figcaption>
+      <svg viewBox="0 0 760 240">
+        <g stroke="#1B1D1F" fill="none" stroke-width="1.4">
+          <path d="M 80 140 C 180 78, 380 62, 660 128 C 470 150, 220 164, 80 140 Z"/>
+        </g>
+        <g stroke="#8B8E90" fill="none" stroke-width="0.75">
+          <line x1="80" y1="140" x2="660" y2="128" stroke-dasharray="5 4"/>
+          <line x1="80" y1="185" x2="660" y2="185"/>
+          <line x1="80" y1="180" x2="80" y2="190"/><line x1="660" y1="180" x2="660" y2="190"/>
+          <line x1="322" y1="62" x2="322" y2="40"/><line x1="322" y1="96" x2="322" y2="163"/>
+        </g>
+        <g font-family="IBM Plex Mono" font-size="10" fill="#55585B">
+          <text x="352" y="192">chord · normalized 1.000</text>
+          <text x="330" y="50">t/c max 0.120 at x/c 0.34</text>
+          <text x="84" y="128">L.E.</text><text x="628" y="120">T.E.</text>
+        </g>
+        <g font-family="IBM Plex Mono" font-size="10" fill="#C2402A">
+          <text x="560" y="70">Cl/Cd 61.2 @ α 5°</text>
+          <text x="560" y="84">convergence 96%</text>
+        </g>
+      </svg>
+      <div class="foot lab"><span>generator: DDPM · FiLM-conditioned</span><span>sample 47 of 100</span><span>validity filter: passed</span></div>
+    </figure>
+
+    <div class="bom">
+      <table>
+        <caption class="lab">Bill of materials · retrieved literature (one per distinct approach)</caption>
+        <tr><th>ref</th><th>arXiv</th><th>title</th><th>sim</th><th></th></tr>
+        <tr><td class="id">[1]</td><td class="id">2408.15898</td><td>Airfoil Diffusion: Denoising Diffusion Model for Conditional Airfoil Generation</td><td class="sim">0.71</td><td class="keep">SOURCE</td></tr>
+        <tr><td class="id">[2]</td><td class="id">2605.20303</td><td>AirfoilGen: A valid-by-construction, performance-aware latent diffusion model</td><td class="sim">0.66</td><td></td></tr>
+        <tr><td class="id">[3]</td><td class="id">2601.16228</td><td>Diffusion Model Driven Airfoil Design: From Geometry Encoding to Practice</td><td class="sim">0.64</td><td></td></tr>
+        <tr><td class="id">[4]</td><td class="id">2312.05320</td><td>Uncertainty-aware Surrogate Models for Airfoil Flow Simulations with DDPMs</td><td class="sim">0.58</td><td></td></tr>
+        <tr><td class="id">[5]</td><td class="id">2110.00212</td><td>Inverse airfoil design for smooth airfoils via conditional WGAN-gp</td><td class="sim">0.55</td><td></td></tr>
+        <tr><td class="id">[6]</td><td class="id">2501.17590</td><td>High-Order Extrapolation for WENO Schemes Applied to NACA Airfoil Profiles</td><td class="sim">0.44</td><td></td></tr>
+      </table>
+    </div>
+  </main>
+
+  <aside class="callouts">
+    <span class="lab">Ranked directions · top 4 of 10</span>
+    <div class="co pick"><span class="k">A · SCORE 62.5 · SELECTED</span>
+      <p>Benchmark conditioning strategies (concat, FiLM, cross-attention) for joint Cl and t/c targets on UIUC data.</p></div>
+    <div class="co pick"><span class="k">B · SCORE 62.5 · SELECTED</span>
+      <p>Augment training with 10,000 synthetic Bezier airfoils labeled by XFOIL at Re 5.0e5.</p></div>
+    <div class="co"><span class="k">C · SCORE 62.5</span>
+      <p>Replace the U-Net denoiser with a ViT adapted to ordered 1-D airfoil sequences.</p></div>
+    <div class="co"><span class="k">D · SCORE 58.1</span>
+      <p>Distill the diffusion model into a one-step generator for interactive design loops.</p></div>
+
+    <div class="notes">
+      <div class="cap lab" style="color:var(--ink)">Drawing notes · novelty check</div>
+      <ol>
+        <li><b>Verdict:</b> modest extension of [1] via joint multi-metric conditioning. No exact match among 34 retrieved works.</li>
+        <li><b>Confidence: Medium-High.</b> Absence of retrieved prior art is weak evidence of novelty.</li>
+        <li><b>Main risk:</b> conditional GAN work since 2020 conditions on Cl, Cd, and geometry jointly. Verify AFBench coverage first.</li>
+      </ol>
+    </div>
+  </aside>
+</div>
+
+<div class="titleblock">
+  <div class="full"><span class="k">project</span><span class="v">DIFFUSION FOR AIRFOIL GENERATION</span></div>
+  <div><span class="k">run</span><span class="v">02210b43</span></div>
+  <div><span class="k">sheet</span><span class="v">1 / 3</span></div>
+  <div><span class="k">rev</span><span class="v">C</span></div>
+  <div><span class="k">drawn</span><span class="v">LACUNA</span></div>
+  <div><span class="k">checked</span><span class="v">REVIEWER-2</span></div>
+  <div><span class="k">date</span><span class="v">2026-08-25</span></div>
+</div>
+</body>
+</html>

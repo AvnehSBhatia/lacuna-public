@@ -1,0 +1,1274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#161616">
+<meta name="robots" content="noindex">
+<title>Dashboard — Lacuna</title>
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/org-skin.css">
+<style>
+  /* The dashboard is the app's "dim" look: silk shader under a heavy scrim,
+     glass panels on top. Panels skip backdrop-filter (the scrim makes it
+     invisible, and it would re-blur on every scroll frame of a long table);
+     the sidebar and dialogs, which do sit over content, keep it. */
+  :root { --side: 232px; --bar: var(--or); }
+  body.light { --bar: #C4861B; }
+  body { font-size: 14.5px; line-height: 1.5; }
+  a { color: inherit; }
+  .lbl { font: 500 10px/1.3 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--tx3); }
+
+  /* ---------- shell ---------- */
+  .shell { position: relative; z-index: 1; display: grid; grid-template-columns: var(--side) minmax(0, 1fr); min-height: 100vh; }
+  .side { background: var(--glass); border-right: 1px solid var(--gline); padding: 20px 12px 14px;
+    backdrop-filter: blur(20px) saturate(1.55); -webkit-backdrop-filter: blur(20px) saturate(1.55);
+    display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; }
+  .lockup { display: flex; align-items: center; gap: 11px; padding: 2px 10px 22px; min-width: 0; }
+  .lockup .wm { font-size: 13px; letter-spacing: .32em; display: block; }
+  .lockup .org { font-weight: 600; font-size: 13.5px; color: var(--tx); line-height: 1.25; margin-top: 3px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lockup .who { min-width: 0; }
+  .lockup img { max-height: 24px; max-width: 150px; display: block; }
+  .nav { display: flex; flex-direction: column; gap: 2px; }
+  .nav button { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%;
+    text-align: left; padding: 8px 10px; border-radius: var(--r); color: var(--tx2); font-weight: 500;
+    transition: background .18s, color .18s; }
+  .nav button:hover { background: var(--glass); color: var(--tx); }
+  .nav button[aria-current="page"] { background: var(--glass2); color: var(--tx); box-shadow: inset 2px 0 0 var(--or); }
+  .nav .ct { font-family: var(--mono); font-size: 11px; color: var(--tx3); }
+  .side-foot { margin-top: auto; border-top: 1px solid var(--gline); padding-top: 12px; }
+  .me { display: flex; align-items: center; gap: 10px; padding: 4px 8px 10px; min-width: 0; }
+  .me .who { min-width: 0; }
+  .me .nm { font-weight: 600; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .me .rl { font: 10px/1.4 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--tx3); }
+  .side-foot .lnk { display: block; width: 100%; text-align: left; padding: 7px 10px; border-radius: var(--r);
+    color: var(--tx2); font-size: 13.5px; text-decoration: none; }
+  .side-foot .lnk:hover { background: var(--glass); color: var(--or-tx); }
+  .av { width: 30px; height: 30px; border-radius: 50%; background: var(--glass2); border: 1px solid var(--gline);
+    color: var(--tx2); flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600; }
+
+  .main { min-width: 0; padding: 30px 34px 60px; }
+  .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+  .top h1 { font-size: 30px; font-weight: 650; letter-spacing: -.015em; line-height: 1.12; text-wrap: balance; }
+  .top .sub { color: var(--tx2); margin-top: 5px; font-size: 15px; }
+  .top .crumb { font: 11px/1.3 "Inter Tight", sans-serif; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--or-tx); margin-bottom: 10px; }
+  .top .crumb button { color: inherit; letter-spacing: inherit; text-transform: inherit; }
+  .top .crumb button:hover { color: var(--tx); }
+  .acts { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+  /* ---------- controls ---------- */
+  .btn { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: var(--r);
+    background: var(--glass); border: 1px solid var(--gline); box-shadow: var(--gshadow);
+    color: var(--tx2); font-weight: 500; font-size: 13.5px; white-space: nowrap;
+    text-decoration: none; transition: background .18s, border-color .18s, color .18s; }
+  .btn:hover { border-color: var(--gline2); color: var(--tx); }
+  .btn.pri { background: rgba(233, 180, 91, 0.9); border-color: rgba(255, 235, 199, 0.55); color: var(--or-ink); font-weight: 600;
+    box-shadow: inset 1px 1px 1px -0.5px rgba(255,255,255,.7), inset -1px -1px 1px -0.5px rgba(255,255,255,.3), 0 6px 22px rgba(0,0,0,.35); }
+  .btn.pri:hover { background: rgba(244, 201, 125, 0.95); color: var(--or-ink); }
+  body.light .btn.pri { box-shadow: inset 1px 1px 1px -0.5px rgba(255,255,255,.7), 0 4px 14px rgba(60,44,26,.18); }
+  .btn.danger { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 40%, transparent); }
+  .btn.danger:hover { background: color-mix(in srgb, var(--bad) 12%, transparent); color: var(--bad); }
+  .btn.sm { padding: 5px 10px; font-size: 12.5px; box-shadow: none; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .field { display: block; margin-top: 14px; }
+  .field > span { display: block; font-size: 12.5px; font-weight: 500; color: var(--tx2); margin-bottom: 5px; }
+  .field small { display: block; color: var(--tx3); font-size: 12px; margin-top: 5px; }
+  .in, select.in, textarea.in { width: 100%; background: var(--field); border: 1px solid var(--gline);
+    border-radius: var(--r); padding: 8px 11px; transition: border-color .2s; }
+  .in::placeholder { color: var(--tx3); }
+  .in:focus, .in:focus-visible { outline: none; border-color: var(--or); }
+  select.in option { background: var(--over-solid); color: var(--tx); }
+  textarea.in { resize: vertical; min-height: 90px; line-height: 1.5; }
+  .tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+  .tools .in { width: auto; }
+  .tools .q { flex: 1 1 220px; max-width: 340px; }
+  .tools .n { margin-left: auto; color: var(--tx3); font: 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+  .check { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--tx2); cursor: pointer; }
+  .check input { accent-color: var(--or); width: 15px; height: 15px; }
+
+  /* ---------- data ---------- */
+  .kpis, .panel, .tw, .room { background: var(--glass); border: 1px solid var(--gline); box-shadow: var(--gshadow);
+    border-radius: 7px; }
+  .kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); overflow: hidden; }
+  .kpi { padding: 15px 16px 15px; border-right: 1px solid var(--gline); min-width: 0; }
+  .kpi:last-child { border-right: none; }
+  .kpi .l { font: 500 10px/1.3 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--tx3); }
+  .kpi .v { font-size: 28px; font-weight: 650; letter-spacing: -.015em; margin-top: 6px; line-height: 1.12;
+    font-variant-numeric: tabular-nums; }
+  .kpi .d { font-size: 12px; color: var(--tx3); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .grid2 { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; align-items: start; }
+  .panel { min-width: 0; }
+  .panel > header { display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 16px; border-bottom: 1px solid var(--gline); }
+  .panel h2 { font-size: 13.5px; font-weight: 600; }
+  .panel > header .x { font-size: 12.5px; color: var(--tx3); }
+  .panel .body { padding: 14px 16px; }
+  .panel + .panel, .panel + .tw, .kpis + .panel { margin-top: 16px; }
+  .legend { display: flex; gap: 14px; font: 10px var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--tx3); }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+  .chart { position: relative; }
+  .chart svg { display: block; width: 100%; height: 280px; overflow: visible; }
+  .chart .bar { cursor: default; }
+  .chart .bar:hover rect, .chart .bar:focus rect { filter: brightness(1.15); }
+  .chart .bar:focus { outline: none; }
+  .chart .hit { fill: transparent; }
+  .chart .bar:hover .hit, .chart .bar:focus .hit { fill: var(--glass2); }
+  .tip { position: absolute; pointer-events: none; background: var(--over-solid); border: 1px solid var(--gline2);
+    border-radius: var(--r); padding: 7px 10px; font-size: 12px; white-space: nowrap; z-index: 5;
+    transform: translate(-50%, -100%); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .tip b { display: block; font-weight: 600; margin-bottom: 2px; }
+  .rows { list-style: none; }
+  .rows li { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+  .rows li:last-child { border-bottom: none; }
+  .rows li[data-act] { cursor: pointer; }
+  .rows li[data-act]:hover { background: var(--glass); }
+  .rows .t { min-width: 0; flex: 1; }
+  .rows .t b { display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rows .t span { display: block; font-size: 12.5px; color: var(--tx3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rows .r { font-size: 12px; color: var(--tx3); white-space: nowrap; text-align: right; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: var(--tx3); }
+  .dot.warn { background: var(--warn); } .dot.bad { background: var(--bad); } .dot.ok { background: var(--ok); }
+
+  .tw { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font: 500 10px/1.3 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--tx3);
+    padding: 0; border-bottom: 1px solid var(--gline); white-space: nowrap; }
+  th button, th > span { display: flex; align-items: center; gap: 5px; width: 100%; padding: 11px 14px; font: inherit;
+    text-transform: inherit; letter-spacing: inherit; color: inherit; }
+  th.r button, th.r > span { justify-content: flex-end; }
+  th button:hover { color: var(--tx); }
+  th .arr { font-size: 9px; opacity: 0; }
+  th[aria-sort="ascending"] .arr, th[aria-sort="descending"] .arr { opacity: 1; color: var(--or-tx); }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  td.r { text-align: right; }
+  tbody tr[data-act] { cursor: pointer; }
+  tbody tr[data-act]:hover { background: var(--glass); }
+  tbody tr:focus-visible { outline-offset: -2px; }
+  .person { display: flex; align-items: center; gap: 10px; min-width: 180px; }
+  .person b { display: block; font-weight: 500; }
+  .person span { display: block; font-size: 12.5px; color: var(--tx3); }
+  .muted { color: var(--tx3); }
+  .clip { max-width: 380px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px;
+    font: 10px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase;
+    border: 1px solid var(--gline); color: var(--tx2); white-space: nowrap; }
+  .pill.ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 35%, transparent); }
+  .pill.warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 35%, transparent); }
+  .pill.bad { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 35%, transparent); }
+  .use { min-width: 132px; }
+  .use .n { display: flex; justify-content: space-between; gap: 8px; font-family: var(--mono); font-size: 12.5px; }
+  .use .n span { color: var(--tx3); }
+  .meter { height: 4px; background: var(--line); border-radius: 99px; margin-top: 5px; overflow: hidden; }
+  .meter b { display: block; height: 100%; background: var(--or); border-radius: inherit; }
+  .meter.warn b { background: var(--warn); } .meter.bad b { background: var(--bad); }
+
+  .empty { text-align: center; padding: 46px 20px; }
+  .empty .ic { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--gline2); background: var(--glass);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 19px; color: var(--or-tx); margin-bottom: 14px; }
+  .empty h3 { font-size: 17px; font-weight: 650; }
+  .empty p { color: var(--tx2); max-width: 400px; margin: 5px auto 16px; text-wrap: pretty; }
+  .skel { border-radius: 7px; background: linear-gradient(90deg, var(--glass) 25%, var(--glass2) 50%, var(--glass) 75%);
+    background-size: 200% 100%; animation: shim 1.4s infinite; }
+  @keyframes shim { to { background-position: -200% 0; } }
+
+  /* classrooms */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+  .room { display: flex; flex-direction: column; transition: background .18s, border-color .18s; }
+  .room:hover { background: var(--glass2); border-color: var(--gline2); }
+  .room.arch { opacity: .62; }
+  .room .hd { padding: 15px 16px 12px; cursor: pointer; }
+  .room h3 { font-size: 16.5px; font-weight: 650; display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+  .room .ds { color: var(--tx3); font-size: 13px; margin-top: 2px; min-height: 19px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .codebox { margin: 0 16px; padding: 11px 12px; border-radius: var(--r); background: var(--field); border: 1px dashed var(--gline2);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .codebox .lb { font: 500 10px/1.3 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--tx3); }
+  .codebox .cd { font-family: var(--mono); font-size: 21px; letter-spacing: .2em; font-weight: 500; line-height: 1.2; color: var(--or-tx); }
+  .room .st { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 14px; border-top: 1px solid var(--gline); }
+  .room .st div { padding: 10px 0 11px; text-align: center; border-right: 1px solid var(--gline); }
+  .room .st div:last-child { border-right: none; }
+  .room .st b { display: block; font-weight: 600; font-size: 16px; font-variant-numeric: tabular-nums; }
+  .room .st span { font: 9.5px/1.3 var(--mono); color: var(--tx3); letter-spacing: .09em; text-transform: uppercase; }
+  .bigcode { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+  .bigcode .cd { font-family: var(--mono); font-size: 38px; letter-spacing: .22em; font-weight: 500; line-height: 1; color: var(--or-tx); }
+  .bigcode .how { color: var(--tx2); font-size: 13.5px; flex: 1 1 240px; }
+  .bigcode .how code { font-family: var(--mono); font-size: 12.5px; color: var(--tx); background: var(--field); padding: 2px 6px; border-radius: 3px; }
+
+  /* dialogs: the app's modal surface */
+  dialog { color: var(--tx); border: 1px solid var(--gline2); background: var(--over); padding: 0;
+    backdrop-filter: blur(26px) saturate(1.5); -webkit-backdrop-filter: blur(26px) saturate(1.5); }
+  dialog::backdrop { background: rgba(10, 9, 8, 0.5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  dialog.modal { border-radius: 12px; width: min(520px, calc(100vw - 28px)); margin: auto; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+  dialog.drawer { margin: 0 0 0 auto; height: 100vh; max-height: 100vh; width: min(760px, 100vw); border: none;
+    border-left: 1px solid var(--gline2); box-shadow: -30px 0 80px rgba(0,0,0,.45); }
+  dialog.drawer.narrow { width: min(480px, 100vw); }
+  body.light dialog.modal { box-shadow: 0 30px 80px rgba(60,44,26,.25); }
+  body.light dialog.drawer { box-shadow: -30px 0 80px rgba(60,44,26,.18); }
+  .dh { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 20px 22px 15px;
+    border-bottom: 1px solid var(--gline); position: sticky; top: 0; background: var(--over-solid); z-index: 2; }
+  .dh h2 { font-size: 20px; font-weight: 650; letter-spacing: -.01em; line-height: 1.25; }
+  .dh p { color: var(--tx2); font-size: 13px; margin-top: 2px; }
+  .dx { width: 32px; height: 32px; border-radius: var(--r); color: var(--tx2); font-size: 17px; flex-shrink: 0; }
+  .dx:hover { background: var(--glass2); color: var(--or-tx); }
+  .db { padding: 6px 22px 22px; }
+  .df { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 22px; border-top: 1px solid var(--gline); }
+  .ferr { display: none; margin-top: 14px; padding: 10px 12px; border-radius: 8px; font-size: 13.5px;
+    background: color-mix(in srgb, var(--bad) 10%, transparent); border: 1px solid color-mix(in srgb, var(--bad) 40%, transparent); color: var(--bad); }
+  .ferr.on { display: block; }
+  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; margin-top: 14px; }
+  .seg button { padding: 9px 8px; border: 1px solid var(--line2); border-radius: 7px; background: var(--glass);
+    font-size: 13px; color: var(--tx2); font-weight: 600; transition: border-color .18s, background .18s, color .18s; }
+  .seg button:hover { border-color: var(--gline2); color: var(--tx); }
+  .seg button[aria-pressed="true"] { border-color: var(--or); background: var(--or-dim); color: var(--tx); }
+  .links { list-style: none; margin-top: 12px; border: 1px solid var(--gline); border-radius: var(--r); max-height: 300px; overflow: auto; }
+  .links li { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+  .links li:last-child { border-bottom: none; }
+  .links .t { flex: 1; min-width: 0; }
+  .links .t b { display: block; font-weight: 500; font-size: 13.5px; }
+  .links .t span { display: block; font-family: var(--mono); font-size: 11.5px; color: var(--tx3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sec { margin-top: 24px; }
+  .sec > h3 { font: 500 10px/1.3 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--tx3); margin-bottom: 10px; }
+  .stat4 { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--gline); border-radius: 7px; margin-top: 16px;
+    background: var(--glass); }
+  .stat4 div { padding: 10px 12px; border-right: 1px solid var(--gline); }
+  .stat4 div:last-child { border-right: none; }
+  .stat4 b { display: block; font-weight: 650; font-size: 17px; font-variant-numeric: tabular-nums; }
+  .stat4 span { font: 9.5px/1.3 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--tx3); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips span { border: 1px solid var(--gline); background: var(--glass); border-radius: var(--r); padding: 5px 11px; font-size: 13.5px; color: var(--tx); }
+  details.fold { border: 1px solid var(--gline); background: var(--glass); border-radius: var(--r); padding: 0 14px; }
+  details.fold summary { padding: 11px 0; cursor: pointer; font-weight: 500; font-size: 13.5px; list-style: none; }
+  details.fold summary::-webkit-details-marker { display: none; }
+  details.fold summary::before { content: "+ "; color: var(--or-tx); font-family: var(--mono); }
+  details.fold[open] summary::before { content: "− "; }
+  details.fold ol { padding: 0 0 12px 22px; color: var(--tx2); font-size: 13.5px; }
+  details.fold li { margin-top: 6px; }
+  details.fold a { color: var(--tx); text-underline-offset: 3px; }
+  .verdict { border: 1px solid var(--gline); background: var(--glass); border-radius: 7px; padding: 12px 14px; margin-top: 8px; }
+  .verdict h4 { font-size: 14px; font-weight: 600; line-height: 1.35; }
+  .verdict p { color: var(--tx2); font-size: 13.5px; margin-top: 6px; }
+  .sheet { background: var(--paper); color: var(--paper-ink); border-radius: 10px; padding: 26px 30px; margin-top: 10px;
+    font-size: 15px; line-height: 1.62; overflow-wrap: anywhere; box-shadow: 0 6px 20px rgba(0,0,0,.28); }
+  .sheet h1 { font-size: 21px; line-height: 1.25; margin-bottom: 10px; }
+  .sheet h2 { font-size: 16px; margin: 20px 0 6px; }
+  .sheet h3 { font-size: 14.5px; margin: 16px 0 4px; }
+  .sheet p { margin: 8px 0; }
+  .sheet ul, .sheet ol { margin: 8px 0 8px 22px; }
+  .sheet li { margin: 3px 0; }
+  .sheet code { font-family: var(--mono); font-size: 13px; background: #00000010; padding: 1px 4px; border-radius: 3px; }
+  .sheet pre { font-family: var(--mono); font-size: 12.5px; background: #0000000D; padding: 10px 12px; border-radius: 4px; overflow-x: auto; margin: 8px 0; white-space: pre-wrap; }
+  .sheet blockquote { border-left: 3px solid #00000026; padding-left: 12px; color: #4A453D; margin: 8px 0; }
+  .sheet a { color: #8A4B12; }
+  .sheet hr { border: none; border-top: 1px solid #0000001F; margin: 16px 0; }
+  .note { border-left: 2px solid var(--or); padding: 2px 0 2px 12px; margin-top: 10px; }
+  .note .w { font-size: 12px; color: var(--tx3); }
+  .note p { white-space: pre-wrap; font-size: 14px; }
+  .callout { border-left: 2px solid var(--or); background: var(--glass); padding: 10px 13px;
+    font-size: 13px; line-height: 1.45; color: var(--tx2); margin-top: 14px; text-wrap: pretty; }
+  .setgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; align-items: start; }
+  .steps3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .steps3 div { padding: 16px 18px; border-right: 1px solid var(--gline); }
+  .steps3 div:last-child { border-right: none; }
+  .steps3 .n { font-family: var(--mono); font-size: 11px; color: var(--or-tx); }
+  .steps3 b { display: block; margin: 5px 0 3px; font-size: 14.5px; }
+  .steps3 p { color: var(--tx2); font-size: 13px; margin-bottom: 10px; }
+
+  /* bulk selection */
+  th.sel, td.sel { width: 1%; padding-right: 0; }
+  th.sel > span { padding-right: 0; }
+  .selbox { accent-color: var(--or); width: 15px; height: 15px; cursor: pointer; vertical-align: middle; }
+  tr.picked td { background: var(--or-dim); }
+  .bulk { position: fixed; left: calc(50% + var(--side) / 2); bottom: 22px; transform: translateX(-50%); z-index: 60;
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center;
+    width: max-content; max-width: calc(100vw - var(--side) - 40px); padding: 9px 10px; border-radius: 12px;
+    background: var(--over); border: 1px solid var(--gline2); box-shadow: 0 20px 60px rgba(0,0,0,.45);
+    backdrop-filter: blur(26px) saturate(1.5); -webkit-backdrop-filter: blur(26px) saturate(1.5);
+    animation: bin .2s cubic-bezier(.16, 1, .3, 1); }
+  @keyframes bin { from { opacity: 0; transform: translate(-50%, 8px); } }
+  body.light .bulk { box-shadow: 0 20px 60px rgba(60,44,26,.22); }
+  .bulk .n { font: 500 10.5px/1 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--or-tx); padding: 0 8px 0 6px; }
+  .bulk .sep { width: 1px; align-self: stretch; background: var(--gline); margin: 2px 2px; }
+
+  .badge { display: inline-block; min-width: 18px; padding: 2px 6px; border-radius: 99px; background: var(--or); color: var(--or-ink);
+    font: 600 10.5px/1.2 var(--mono); text-align: center; }
+  .nav .ct-wrap { display: inline-flex; gap: 6px; align-items: center; }
+  .search { display: flex; align-items: center; justify-content: space-between; width: 100%; margin: 0 0 14px; padding: 8px 10px;
+    border-radius: var(--r); border: 1px solid var(--gline); background: var(--field); color: var(--tx3); font-size: 13px; text-align: left; }
+  .search:hover { border-color: var(--gline2); color: var(--tx2); }
+  kbd { font: 500 10.5px/1 var(--mono); padding: 3px 5px; border-radius: 4px; border: 1px solid var(--gline); color: var(--tx3); }
+
+  /* command palette */
+  dialog#pal { width: min(620px, calc(100vw - 28px)); margin: 12vh auto auto; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+  #pal .pq { width: 100%; padding: 16px 20px; font-size: 16px; border: none; border-bottom: 1px solid var(--gline);
+    background: transparent; outline: none; }
+  #pal ul { list-style: none; max-height: min(52vh, 440px); overflow: auto; padding: 6px; }
+  #pal li { display: flex; gap: 12px; align-items: center; padding: 9px 12px; border-radius: 7px; cursor: pointer; min-width: 0; }
+  #pal li[aria-selected="true"] { background: var(--glass2); }
+  #pal li .t { min-width: 0; flex: 1; }
+  #pal li .t b { display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #pal li .t span { display: block; font-size: 12px; color: var(--tx3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #pal li .k { font: 500 10px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--tx3); white-space: nowrap; }
+  #pal li.pe { padding: 26px 16px; justify-content: center; color: var(--tx3); font-size: 13.5px; cursor: default; }
+  #pal .pf { display: flex; gap: 14px; padding: 9px 14px; border-top: 1px solid var(--gline); color: var(--tx3); font-size: 12px; }
+
+  /* announcements */
+  .ann { padding: 14px 16px; border-bottom: 1px solid var(--line); display: flex; gap: 14px; align-items: flex-start; }
+  .ann:last-child { border-bottom: none; }
+  .ann .t { flex: 1; min-width: 0; }
+  .ann p { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .ann .w { font-size: 12px; color: var(--tx3); margin-top: 6px; }
+  .banner { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: 14px;
+    padding: 10px 13px; border-left: 2px solid var(--warn); background: color-mix(in srgb, var(--warn) 8%, transparent);
+    font-size: 13.5px; color: var(--tx); }
+  .rowact { flex-shrink: 0; }
+
+  #toasts { position: fixed; right: 18px; bottom: 18px; z-index: 200; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+  .toast { background: var(--over); border: 1px solid var(--gline2); border-radius: var(--r); padding: 10px 14px; font-size: 13.5px;
+    backdrop-filter: blur(20px) saturate(1.55); -webkit-backdrop-filter: blur(20px) saturate(1.55);
+    box-shadow: var(--gshadow); max-width: 380px; animation: tin .2s cubic-bezier(.16, 1, .3, 1); }
+  body:has(.bulk) #toasts { bottom: 86px; }
+  .toast.bad { border-color: color-mix(in srgb, var(--bad) 50%, transparent); }
+  @keyframes tin { from { opacity: 0; transform: translateY(6px); } }
+
+  @media (max-width: 1100px) { .kpis { grid-template-columns: repeat(3, 1fr); } .kpi:nth-child(3) { border-right: none; }
+    .kpi:nth-child(-n+3) { border-bottom: 1px solid var(--gline); } .grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) {
+    .shell { display: block; }
+    .side { position: sticky; top: 0; z-index: 20; height: auto; flex-direction: row; align-items: center; gap: 10px; padding: 10px 12px;
+      border-right: none; border-bottom: 1px solid var(--gline); overflow-x: auto; }
+    .lockup { padding: 0 8px 0 4px; flex-shrink: 0; } .lockup .wm { display: none; } .lockup .org { margin-top: 0; }
+    .nav { flex-direction: row; } .nav button { white-space: nowrap; } .nav .ct { display: none; }
+    .nav button[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--or); }
+    .side-foot { margin: 0 0 0 auto; border: none; padding: 0; display: flex; align-items: center; flex-shrink: 0; }
+    .me { display: none; } .side-foot .lnk { white-space: nowrap; }
+    .search { display: none; }
+    .bulk { left: 50%; max-width: calc(100vw - 24px); bottom: 12px; } .bulk .sep { display: none; }
+    .main { padding: 22px 16px 50px; }
+    .top h1 { font-size: 25px; }
+    .kpis { grid-template-columns: repeat(2, 1fr); } .kpi { border-bottom: 1px solid var(--gline); }
+    .kpi:nth-child(3) { border-right: 1px solid var(--gline); } .kpi:nth-child(2n) { border-right: none; }
+    .kpi:nth-last-child(-n+2) { border-bottom: none; }
+    .steps3 { grid-template-columns: 1fr; } .steps3 div { border-right: none; border-bottom: 1px solid var(--gline); }
+    .sheet { padding: 18px 16px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="heroBg" class="dim"><canvas id="heroShader" aria-hidden="true"></canvas><div class="bh-scrim"></div></div>
+<div class="shell">
+  <aside class="side">
+    <div class="lockup"><span class="bh0 sm" aria-hidden="true"><span class="d"></span><span class="s"></span></span><div class="who"><span class="wm">LACUNA<b>.</b></span><div class="org" id="orgName"></div></div></div>
+    <button class="search" type="button" data-act="palette" aria-keyshortcuts="Meta+K Control+K"><span>Search or jump to…</span><kbd>⌘K</kbd></button>
+    <nav class="nav" id="nav" aria-label="Dashboard sections"></nav>
+    <div class="side-foot">
+      <div class="me"><span class="av" id="meAv"></span><div class="who"><div class="nm" id="meName"></div><div class="rl" id="meRole"></div></div></div>
+      <a class="lnk" id="openApp" href="#">Open Lacuna ↗</a>
+      <button class="lnk" type="button" data-act="theme" id="themeBtn">Light theme</button>
+      <button class="lnk" type="button" data-act="logout">Sign out</button>
+    </div>
+  </aside>
+  <main class="main" id="main" tabindex="-1">
+    <div class="skel" style="height:34px;width:260px;margin-bottom:22px"></div>
+    <div class="skel" style="height:86px"></div>
+    <div class="skel" style="height:260px;margin-top:16px"></div>
+  </main>
+</div>
+<dialog class="modal" id="modal" aria-labelledby="modalTitle"></dialog>
+<dialog class="drawer" id="drawer" aria-labelledby="drawerTitle"></dialog>
+<dialog class="modal" id="confirm" aria-labelledby="confirmTitle"></dialog>
+<dialog class="modal" id="pal" aria-label="Search the dashboard"></dialog>
+<div id="bulkSlot"></div>
+<div id="toasts" role="status" aria-live="polite"></div>
+
+<script src="/static/shader.js"></script>
+<script>
+"use strict";
+/* One still frame of the app's silk shader; it never animates here, so a
+   dashboard left open all day costs nothing. */
+if (window.initShader) initShader(document.getElementById("heroShader"),
+  { saturation: 0.88, brightness: -0.1, grain: 0.07, timeScale: 0, cursorEnabled: false });
+const ORG = window.LACUNA_ORG || { slug: "", name: "Lacuna" };
+const API = `/api/org/${ORG.slug}`;
+const $ = (s, el) => (el || document).querySelector(s);
+const $$ = (s, el) => [...(el || document).querySelectorAll(s)];
+const RUN_TOKENS = 100000; // a clean run is about this many tokens; used only for "≈ N runs" hints
+let D = null, loadedAt = 0;
+const SORT = {};
+const UI = { addMode: "one", sel: new Set() };
+
+/* ---------- utils ---------- */
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const full = n => Number(n || 0).toLocaleString("en-US");
+function compact(n) {
+  n = Number(n || 0);
+  if (n >= 1e9) return (n / 1e9).toFixed(n >= 1e10 ? 0 : 1).replace(/\.0$/, "") + "B";
+  if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, "") + "M";
+  if (n >= 1e3) return (n / 1e3).toFixed(n >= 1e4 ? 0 : 1).replace(/\.0$/, "") + "K";
+  return String(n);
+}
+const cost = (i, o) => (i / 1e6) * D.prices.in + (o / 1e6) * D.prices.out;
+const usd = v => "$" + (v >= 100 ? v.toFixed(0) : v.toFixed(2));
+const initials = n => (n || "?").split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join("");
+function ago(iso) {
+  if (!iso) return "never";
+  const s = (Date.now() - new Date(iso).getTime()) / 1000;
+  if (s < 90) return "just now";
+  if (s < 3600) return Math.round(s / 60) + " min ago";
+  if (s < 86400) return Math.round(s / 3600) + " h ago";
+  if (s < 86400 * 30) return Math.round(s / 86400) + " d ago";
+  return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+}
+const dayLabel = d => new Date(Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6, 8)))
+  .toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+const lastActive = p => [p.last_seen, p.last_run].filter(Boolean).sort().pop() || "";
+const tokensOf = p => p.tokens_in + p.tokens_out;
+const className = cid => (D.classes.find(c => c.cid === cid) || {}).name;
+const personOf = uid => D.people.find(p => p.uid === uid);
+const teamOf = uid => (D.teams || []).find(t => (t.members || []).includes(uid));
+const isAdmin = () => D.me.role === "admin";
+const students = () => D.people.filter(p => p.role === "student");
+function stage(m) {
+  if ((m.proposals || []).length) return ["Proposal drafted", "ok"];
+  if (m.verdicts) return ["Novelty checked", ""];
+  if (m.ideas) return ["Directions generated", ""];
+  if (m.papers) return ["Reading", ""];
+  return ["Question asked", ""];
+}
+const waiting = () => D.runs.filter(m => (m.review || {}).state === "submitted");
+function reviewPill(m) {
+  const st = (m.review || {}).state;
+  return st === "submitted" ? '<span class="pill warn">Turned in</span>' : st === "reviewed" ? '<span class="pill ok">Reviewed</span>' : '<span class="muted">—</span>';
+}
+const exportUrl = (kind, params) => { const q = new URLSearchParams(Object.entries(params || {}).filter(([, v]) => v)).toString(); return `${API}/admin/export/${kind}${q ? "?" + q : ""}`; };
+function statusPill(p) {
+  if (p.status === "suspended") return '<span class="pill bad">Paused</span>';
+  if (p.status === "invited") return '<span class="pill warn">Invite pending</span>';
+  return '<span class="pill ok">Active</span>';
+}
+function useCell(used, allowance) {
+  const pct = allowance ? Math.min(100, Math.round(used / allowance * 100)) : 0;
+  const tone = allowance && used >= allowance ? "bad" : allowance && pct >= 80 ? "warn" : "";
+  return `<div class="use" title="${full(used)} of ${allowance ? full(allowance) : "unlimited"} tokens">
+    <div class="n"><b>${compact(used)}</b><span>/ ${allowance ? compact(allowance) : "∞"}</span></div>
+    <div class="meter ${tone}"><b style="width:${allowance ? Math.max(pct, used ? 2 : 0) : 0}%"></b></div></div>`;
+}
+function toast(msg, bad) {
+  const t = document.createElement("div");
+  t.className = "toast" + (bad ? " bad" : ""); t.textContent = msg;
+  if (bad) t.setAttribute("role", "alert");
+  const box = $("#toasts"); box.appendChild(t);
+  while (box.children.length > 3) box.firstChild.remove();
+  setTimeout(() => t.remove(), bad ? 7000 : 4200);
+}
+async function copy(text, what) {
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    (document.querySelector("dialog[open]") || document.body).appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch {} ta.remove();
+  }
+  toast(`${what || "Copied"} copied to clipboard`);
+}
+async function api(path, opts = {}) {
+  const init = { method: opts.method || (opts.body !== undefined ? "POST" : "GET") };
+  if (opts.body !== undefined) { init.headers = { "Content-Type": "application/json" }; init.body = JSON.stringify(opts.body); }
+  const r = await fetch(API + path, init);
+  if (r.status === 401) { location.assign(`/${ORG.slug}`); throw new Error("Signed out"); }
+  let data = {}; try { data = await r.json(); } catch {}
+  if (!r.ok) { const e = new Error(typeof data.detail === "string" ? data.detail : "Something went wrong. Try again."); e.status = r.status; throw e; }
+  return data;
+}
+async function load(quiet) {
+  try { D = await api("/admin/data"); loadedAt = Date.now(); chrome(); render(); if (quiet === false) toast("Up to date"); }
+  catch (e) {
+    if (!D) $("#main").innerHTML = `<div class="empty"><div class="ic">!</div><h3>Couldn't load the dashboard</h3><p>${esc(e.message)}</p><button class="btn pri" data-act="refresh">Try again</button></div>`;
+    else toast(e.message, true);
+  }
+}
+/* run an action, then reload so every number on screen is the server's */
+async function act(fn, okMsg) {
+  try { const out = await fn(); await load(true); if (okMsg) toast(okMsg); return out; }
+  catch (e) { toast(e.message, true); return null; }
+}
+
+/* ---------- markdown (escaped first; only safe constructs are re-enabled) ---------- */
+function md(src) {
+  const inline = s => esc(s)
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[\s(])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  const out = []; let list = null, para = [], pre = null;
+  const flushP = () => { if (para.length) { out.push("<p>" + inline(para.join(" ")) + "</p>"); para = []; } };
+  const flushL = () => { if (list) { out.push(`</${list}>`); list = null; } };
+  for (const raw of String(src || "").split("\n")) {
+    const line = raw.replace(/\s+$/, "");
+    if (/^```/.test(line)) { if (pre === null) { flushP(); flushL(); pre = []; } else { out.push("<pre>" + esc(pre.join("\n")) + "</pre>"); pre = null; } continue; }
+    if (pre !== null) { pre.push(raw); continue; }
+    let m;
+    if (!line.trim()) { flushP(); flushL(); }
+    else if ((m = line.match(/^(#{1,4})\s+(.*)$/))) { flushP(); flushL(); const h = Math.min(m[1].length, 3); out.push(`<h${h}>${inline(m[2])}</h${h}>`); }
+    else if (/^(-{3,}|\*{3,})$/.test(line.trim())) { flushP(); flushL(); out.push("<hr>"); }
+    else if ((m = line.match(/^\s*[-*+]\s+(.*)$/))) { flushP(); if (list !== "ul") { flushL(); out.push("<ul>"); list = "ul"; } out.push("<li>" + inline(m[1]) + "</li>"); }
+    else if ((m = line.match(/^\s*\d+[.)]\s+(.*)$/))) { flushP(); if (list !== "ol") { flushL(); out.push("<ol>"); list = "ol"; } out.push("<li>" + inline(m[1]) + "</li>"); }
+    else if ((m = line.match(/^>\s?(.*)$/))) { flushP(); flushL(); out.push("<blockquote>" + inline(m[1]) + "</blockquote>"); }
+    else if (/^\|.*\|$/.test(line.trim())) { flushP(); flushL(); out.push("<pre>" + esc(line) + "</pre>"); }
+    else { flushL(); para.push(line.trim()); }
+  }
+  if (pre !== null) out.push("<pre>" + esc(pre.join("\n")) + "</pre>");
+  flushP(); flushL();
+  return out.join("\n");
+}
+
+/* ---------- tables ---------- */
+function table(id, cols, rows, opt = {}) {
+  const s = SORT[id] || (SORT[id] = { k: opt.sort || cols[0].k, dir: opt.dir || 1 });
+  const col = cols.find(c => c.k === s.k);
+  if (col && col.val) rows = [...rows].sort((a, b) => {
+    const x = col.val(a), y = col.val(b);
+    return (typeof x === "string" ? x.localeCompare(y) : (x > y) - (x < y)) * s.dir;
+  });
+  const head = cols.map(c => {
+    if (c.head != null) return `<th scope="col" class="${c.cls || ""}">${c.head}</th>`;
+    const sorted = s.k === c.k ? (s.dir > 0 ? "ascending" : "descending") : "none";
+    return c.val
+      ? `<th scope="col" class="${c.r ? "r" : ""}" aria-sort="${sorted}"><button type="button" data-act="sort" data-tbl="${id}" data-k="${c.k}">${esc(c.label)}<span class="arr" aria-hidden="true">${s.dir > 0 ? "▲" : "▼"}</span></button></th>`
+      : `<th scope="col" class="${c.r ? "r" : ""}"><span>${esc(c.label)}</span></th>`;
+  }).join("");
+  const body = rows.map(r => `<tr ${opt.row ? opt.row(r) + ' tabindex="0"' : ""} ${opt.trCls ? `class="${opt.trCls(r)}"` : ""}>${cols.map(c => `<td class="${c.r ? "r" : ""} ${c.cls || ""}">${c.cell(r)}</td>`).join("")}</tr>`).join("");
+  return `<div class="tw"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+}
+const empty = (ic, title, text, btn) => `<div class="panel"><div class="empty"><div class="ic" aria-hidden="true">${ic}</div><h3>${esc(title)}</h3><p>${esc(text)}</p>${btn || ""}</div></div>`;
+
+const personCols = () => [
+  { k: "name", label: "Name", val: p => p.name.toLowerCase(), cell: p => `<div class="person"><span class="av" aria-hidden="true">${esc(initials(p.name))}</span><div><b>${esc(p.name)}</b><span>${esc(p.email)}</span></div></div>` },
+  { k: "class", label: "Classroom", val: p => (p.classes || []).map(className).filter(Boolean).join(", ").toLowerCase(),
+    cell: p => p.role !== "student" ? `<span class="muted" style="text-transform:capitalize">${esc(p.role)}</span>` : ((p.classes || []).length ? `<div class="clip" style="max-width:230px">${esc(p.classes.map(className).filter(Boolean).join(", "))}</div>` : '<span class="muted">None</span>') },
+  { k: "status", label: "Status", val: p => p.status, cell: statusPill },
+  { k: "runs", label: "Runs", r: 1, val: p => p.runs, cell: p => `<span class="num">${p.runs}</span>` },
+  { k: "props", label: "Proposals", r: 1, val: p => p.proposals, cell: p => `<span class="num">${p.proposals}</span>` },
+  { k: "tokens", label: "Tokens used", val: tokensOf, cell: p => useCell(tokensOf(p), p.allowance) },
+  { k: "seen", label: "Last active", val: p => lastActive(p), cell: p => `<span class="muted">${esc(ago(lastActive(p)))}</span>` },
+];
+const selCol = rows => ({ k: "sel", cls: "sel",
+  head: `<span><input type="checkbox" class="selbox" data-act="selAll" aria-label="Select all ${rows.length} shown" ${rows.length && rows.every(p => UI.sel.has(p.uid)) ? "checked" : ""}></span>`,
+  cell: p => `<input type="checkbox" class="selbox" data-act="sel" data-uid="${esc(p.uid)}" aria-label="Select ${esc(p.name)}" ${UI.sel.has(p.uid) ? "checked" : ""}>` });
+const runCols = (withStudent) => [
+  { k: "idea", label: "Research question", val: m => (m.idea || "").toLowerCase(), cell: m => `<div class="clip" title="${esc(m.idea)}">${esc(m.idea)}</div>` },
+  ...(withStudent ? [{ k: "who", label: "Student", val: m => ((personOf(m.uid) || {}).name || "").toLowerCase(), cell: m => esc((personOf(m.uid) || {}).name || "Removed account") }] : []),
+  ...(withStudent ? [{ k: "team", label: "Team", val: m => (teamOf(m.uid) || {}).name || "", cell: m => (teamOf(m.uid) || {}).name ? esc(teamOf(m.uid).name) : '<span class="muted">—</span>' }] : []),
+  { k: "stage", label: "Progress", val: m => stage(m)[0], cell: m => { const [l, t] = stage(m); return `<span class="pill ${t}">${l}</span>`; } },
+  { k: "rev", label: "Review", val: m => ({ submitted: 0, reviewed: 2 })[(m.review || {}).state] ?? 1, cell: reviewPill },
+  { k: "fb", label: "Feedback", r: 1, val: m => m.feedback, cell: m => m.feedback ? `<span class="num">${m.feedback}</span>` : '<span class="muted">—</span>' },
+  { k: "tokens", label: "Tokens", r: 1, val: m => m.tokens, cell: m => `<span class="num">${compact(m.tokens)}</span>` },
+  { k: "at", label: "Started", r: 1, val: m => m.created_at || "", cell: m => `<span class="muted">${esc(ago(m.created_at))}</span>` },
+];
+const runRow = m => `data-act="run" data-run="${esc(m.run_id)}"`;
+const personRow = p => `data-act="person" data-uid="${esc(p.uid)}"`;
+
+/* ---------- chart: 30 days of token use, stacked input + output, y from zero ---------- */
+function chart(days) {
+  const W = 760, H = 280, padL = 44, padB = 22, padT = 8, n = days.length;
+  const max = Math.max(1, ...days.map(d => d.in + d.out));
+  const step = Math.pow(10, Math.floor(Math.log10(max)));
+  const top = Math.ceil(max / step) * step, plotH = H - padB - padT, bw = (W - padL) / n;
+  const y = v => padT + plotH - (v / top) * plotH;
+  let g = "";
+  for (let i = 0; i <= 2; i++) {
+    const v = top * i / 2;
+    g += `<line x1="${padL}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${padL - 8}" y="${y(v) + 4}" text-anchor="end" font-size="10.5" fill="var(--tx3)" font-family="var(--mono)">${compact(v)}</text>`;
+  }
+  days.forEach((d, i) => {
+    const x = padL + i * bw, w = Math.max(2, bw - 4), hi = (d.in / top) * plotH, ho = (d.out / top) * plotH;
+    const label = `${dayLabel(d.day)}: ${full(d.in + d.out)} tokens, ${d.active} active`;
+    g += `<g class="bar" tabindex="0" role="img" aria-label="${esc(label)}" data-i="${i}">
+      <rect class="hit" x="${x}" y="${padT}" width="${bw}" height="${plotH}"/>
+      <rect x="${x + 2}" y="${padT + plotH - hi}" width="${w}" height="${hi}" fill="var(--bar)" opacity=".45" rx="1.5"/>
+      <rect x="${x + 2}" y="${padT + plotH - hi - ho}" width="${w}" height="${ho}" fill="var(--bar)" rx="1.5"/></g>`;
+    if (i % 5 === 0 || i === n - 1) g += `<text x="${x + bw / 2}" y="${H - 5}" text-anchor="middle" font-size="10.5" fill="var(--tx3)">${dayLabel(d.day)}</text>`;
+  });
+  return `<div class="chart" id="chart"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="group" aria-label="Tokens used per day, last 30 days">${g}</svg></div>`;
+}
+function chartTip(e) {
+  const bar = e.target.closest && e.target.closest(".bar"), box = $("#chart");
+  if (!box) return;
+  let tip = $(".tip", box);
+  if (!bar || e.type === "mouseout" || e.type === "focusout") { if (tip) tip.remove(); return; }
+  const d = D.days[+bar.dataset.i]; if (!d) return;
+  if (!tip) { tip = document.createElement("div"); tip.className = "tip"; box.appendChild(tip); }
+  tip.innerHTML = `<b>${dayLabel(d.day)}</b><span class="num">${full(d.in + d.out)}</span> tokens · ${usd(cost(d.in, d.out))}<br><span class="muted">${full(d.in)} in · ${full(d.out)} out · ${d.active} active</span>`;
+  const r = bar.getBoundingClientRect(), b = box.getBoundingClientRect();
+  tip.style.left = Math.min(Math.max(r.left + r.width / 2 - b.left, 90), b.width - 90) + "px";
+  tip.style.top = Math.max(r.top - b.top + 30, 48) + "px";
+}
+
+/* ---------- views ---------- */
+function route() {
+  const [path, qs] = (location.hash.slice(1) || "overview").split("?");
+  const [name, arg] = path.split("/");
+  return { name: VIEWS[name] ? name : "overview", arg, q: new URLSearchParams(qs || "") };
+}
+function go(hash) { if (location.hash === "#" + hash) render(); else location.hash = hash; }
+function setQuery(key, val) {
+  const r = route(); val ? r.q.set(key, val) : r.q.delete(key);
+  const qs = r.q.toString();
+  history.replaceState(null, "", "#" + r.name + (r.arg ? "/" + r.arg : "") + (qs ? "?" + qs : ""));
+}
+const classOptions = sel => D.classes.filter(c => !c.archived || c.cid === sel).map(c => `<option value="${esc(c.cid)}" ${c.cid === sel ? "selected" : ""}>${esc(c.name)}</option>`).join("");
+const head = (title, sub, acts, crumb) => `<div class="top"><div>${crumb || ""}<h1>${esc(title)}</h1>${sub ? `<p class="sub">${sub}</p>` : ""}</div><div class="acts">${acts || ""}</div></div>`;
+const refreshBtn = '<button class="btn" type="button" data-act="refresh" title="Reload the latest numbers">↻ Refresh</button>';
+
+function kpis() {
+  const st = students(), week = Date.now() - 7 * 864e5;
+  const active = st.filter(p => p.week_tokens > 0 || (lastActive(p) && new Date(lastActive(p)) > week)).length;
+  const tin = D.people.reduce((a, p) => a + p.tokens_in, 0), tout = D.people.reduce((a, p) => a + p.tokens_out, 0);
+  const props = D.runs.reduce((a, m) => a + (m.proposals || []).length, 0);
+  const pending = st.filter(p => p.status === "invited").length;
+  const tile = (l, v, d) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
+  return `<div class="kpis">
+    ${tile("Students", st.length, pending ? `${pending} invite${pending > 1 ? "s" : ""} pending` : `${D.classes.filter(c => !c.archived).length} classroom${D.classes.filter(c => !c.archived).length === 1 ? "" : "s"}`)}
+    ${tile("Active this week", active, st.length ? `${Math.round(active / st.length * 100)}% of students` : "No students yet")}
+    ${tile("Research runs", D.run_total, D.run_total ? `${(D.run_total / Math.max(1, st.filter(p => p.runs).length)).toFixed(1)} per active student` : "None yet")}
+    ${tile("Proposals", props, D.run_total ? `${Math.round(D.runs.filter(m => (m.proposals || []).length).length / D.run_total * 100)}% of runs reach one` : "None yet")}
+    ${tile("Tokens used", compact(tin + tout), `${compact(tin)} in · ${compact(tout)} out`)}
+    ${tile("Est. cost", usd(cost(tin, tout)), D.month.cap ? `${compact(D.month.tokens)} of ${compact(D.month.cap)} this month` : `${compact(D.month.tokens)} tokens in ${D.month.label.split(" ")[0]}`)}
+  </div>`;
+}
+function attention() {
+  const items = [], who = p => `data-act="person" data-uid="${esc(p.uid)}"`;
+  const m = D.month;
+  if (m.cap && m.tokens >= m.cap * 0.8) items.push(['data-act="nav" data-to="settings"', m.tokens >= m.cap ? "bad" : "warn", "Monthly token budget",
+    m.tokens >= m.cap ? `All ${compact(m.cap)} tokens for ${m.label} are used. Students can't run until it's raised.` : `${Math.round(m.tokens / m.cap * 100)}% of ${m.label}'s budget used`]);
+  for (const p of D.people.filter(p => p.reset_requested)) items.push([who(p), "warn", p.name, `Asked for a password reset ${ago(p.reset_requested)}`]);
+  for (const r of waiting()) items.push([`data-act="run" data-run="${esc(r.run_id)}"`, "warn", (personOf(r.uid) || {}).name || "Removed account", `Turned in for review: ${r.idea}`]);
+  for (const p of students()) {
+    const used = tokensOf(p);
+    if (p.status === "suspended") items.push([who(p), "bad", p.name, "Account paused"]);
+    else if (p.allowance && used >= p.allowance) items.push([who(p), "bad", p.name, "Out of tokens — can't run until you raise the allowance"]);
+    else if (p.allowance && used >= p.allowance * 0.8) items.push([who(p), "warn", p.name, `${Math.round(used / p.allowance * 100)}% of token allowance used`]);
+    else if (p.status === "invited") items.push([who(p), "warn", p.name, "Hasn't used their invite link yet"]);
+    else if (!p.runs && p.created_at && Date.now() - new Date(p.created_at) > 3 * 864e5) items.push([who(p), "", p.name, "Joined but hasn't started a run"]);
+  }
+  if (!items.length) return `<div class="empty" style="padding:30px 16px"><div class="ic" aria-hidden="true">✓</div><h3>Nothing needs you</h3><p style="margin-bottom:0">Turned-in work, password reset requests, students close to their allowance and pending invites show up here.</p></div>`;
+  return `<ul class="rows">${items.slice(0, 7).map(([attrs, tone, title, why]) => `<li ${attrs} tabindex="0"><i class="dot ${tone}"></i><div class="t"><b>${esc(title)}</b><span>${esc(why)}</span></div></li>`).join("")}</ul>` +
+    (items.length > 7 ? `<div class="body muted" style="padding-top:10px">+ ${items.length - 7} more</div>` : "");
+}
+const VIEWS = {
+  overview() {
+    const first = !D.classes.length && isAdmin() || (!D.classes.length && !students().length);
+    const started = `<div class="panel"><header><h2>Set up your first classroom</h2><span class="x">3 steps</span></header><div class="steps3">
+      <div><span class="n">01</span><b>Create a classroom</b><p>One per cohort or course. Each gets its own join code.</p><button class="btn pri sm" data-act="newClass">Create classroom</button></div>
+      <div><span class="n">02</span><b>Share the code</b><p>Students open your join link, enter the code and create their own account.</p></div>
+      <div><span class="n">03</span><b>Follow their work</b><p>Every question, proposal and token appears here as they go.</p></div></div></div>`;
+    const recent = D.runs.slice(0, 8);
+    return head(`Welcome, ${D.me.name.split(" ")[0]}`, `${esc(D.org.name)} on Lacuna${loadedAt ? ` · updated ${new Date(loadedAt).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}` : ""}`,
+        refreshBtn + '<button class="btn" data-act="addPeople">Add people</button><button class="btn pri" data-act="newClass">New classroom</button>') +
+      (first ? started + '<div style="height:16px"></div>' : "") + kpis() +
+      `<div class="grid2"><div class="panel"><header><h2>Tokens used per day</h2><div class="legend"><span><i style="background:var(--bar);opacity:.45"></i>Input</span><span><i style="background:var(--bar)"></i>Output</span></div></header><div class="body">${chart(D.days)}</div></div>
+       <div class="panel"><header><h2>Needs attention</h2></header>${attention()}</div></div>
+       <div class="panel"><header><h2>Latest student work</h2><button class="btn sm" data-act="nav" data-to="work">View all</button></header>
+       ${recent.length ? `<ul class="rows">${recent.map(m => { const [l, t] = stage(m); return `<li data-act="run" data-run="${esc(m.run_id)}" tabindex="0"><div class="t"><b>${esc(m.idea)}</b><span>${esc((personOf(m.uid) || {}).name || "Removed account")}${m.cid && className(m.cid) ? " · " + esc(className(m.cid)) : ""}</span></div><span class="pill ${t}">${l}</span><div class="r">${esc(ago(m.created_at))}</div></li>`; }).join("")}</ul>`
+        : `<div class="empty" style="padding:30px 16px"><div class="ic" aria-hidden="true">∅</div><h3>No runs yet</h3><p style="margin-bottom:0">When a student asks their first research question it appears here.</p></div>`}</div>`;
+  },
+
+  classes() {
+    const rooms = D.classes;
+    if (!rooms.length) return head("Classrooms", "", refreshBtn) + empty("⌂", "No classrooms yet", "Create a classroom to get a join code your students can use to sign themselves up.", '<button class="btn pri" data-act="newClass">Create classroom</button>');
+    return head("Classrooms", `${rooms.filter(c => !c.archived).length} active`, refreshBtn + '<button class="btn pri" data-act="newClass">New classroom</button>') +
+      `<div class="cards">${rooms.map(c => `<article class="room ${c.archived ? "arch" : ""}">
+        <div class="hd" data-act="nav" data-to="class/${esc(c.cid)}" tabindex="0" role="link" aria-label="Open ${esc(c.name)}">
+          <h3><span>${esc(c.name)}</span>${c.archived ? '<span class="pill">Archived</span>' : c.open ? '<span class="pill ok">Open</span>' : '<span class="pill warn">Closed</span>'}</h3>
+          <div class="ds">${esc(c.description || "")}</div></div>
+        <div class="codebox"><div><div class="lb">Join code</div><div class="cd">${esc(c.code)}</div></div>
+          <div class="acts"><button class="btn sm" data-act="copyCode" data-cid="${esc(c.cid)}">Copy code</button><button class="btn sm" data-act="copyLink" data-cid="${esc(c.cid)}">Copy link</button></div></div>
+        <div class="st"><div><b>${c.students}</b><span>Students</span></div><div><b>${c.runs}</b><span>Runs</span></div><div><b>${c.proposals}</b><span>Proposals</span></div><div><b>${compact(c.tokens)}</b><span>Tokens</span></div></div>
+      </article>`).join("")}</div>`;
+  },
+
+  class(r) {
+    const c = D.classes.find(x => x.cid === r.arg);
+    if (!c) return head("Classroom not found", "", "") + empty("?", "This classroom doesn't exist", "It may have been deleted.", '<button class="btn" data-act="nav" data-to="classes">Back to classrooms</button>');
+    const roster = D.people.filter(p => p.role === "student" && (p.classes || []).includes(c.cid));
+    const work = D.runs.filter(m => m.cid === c.cid);
+    const link = `${D.base}/${ORG.slug}/join/${c.code}`;
+    return head(c.name, esc(c.description || "") || (c.budget != null ? `Allowance ${c.budget ? compact(c.budget) + " tokens per student" : "unlimited"}` : ""),
+        `<button class="btn" data-act="editClass" data-cid="${esc(c.cid)}">Edit</button><button class="btn" data-act="nav" data-to="news?c=${esc(c.cid)}">Announce</button><button class="btn pri" data-act="addPeople" data-cid="${esc(c.cid)}">Add students</button>`,
+        '<div class="crumb"><button data-act="nav" data-to="classes">Classrooms</button> /</div>') +
+      `<div class="panel"><header><h2>Join code</h2><div class="acts">${c.archived ? '<span class="pill">Archived</span>' : c.open ? '<span class="pill ok">Accepting students</span>' : '<span class="pill warn">Closed to new students</span>'}</div></header>
+        <div class="body bigcode"><div class="cd">${esc(c.code)}</div>
+          <div class="how">Students go to <code>${esc(link.replace(/^https?:\/\//, ""))}</code>, or open your sign-in page and choose “Join a class”.</div>
+          <div class="acts"><button class="btn" data-act="copyCode" data-cid="${esc(c.cid)}">Copy code</button><button class="btn" data-act="copyLink" data-cid="${esc(c.cid)}">Copy link</button>
+            <button class="btn" data-act="toggleOpen" data-cid="${esc(c.cid)}">${c.open ? "Close to new students" : "Reopen"}</button>
+            <button class="btn" data-act="regen" data-cid="${esc(c.cid)}">New code</button></div></div></div>
+       <div class="kpis" style="grid-template-columns:repeat(4,1fr);margin-top:16px">
+        <div class="kpi"><div class="l">Students</div><div class="v">${c.students}</div><div class="d">${roster.filter(p => p.status === "invited").length} pending</div></div>
+        <div class="kpi"><div class="l">Runs</div><div class="v">${c.runs}</div><div class="d">${work.length} in this classroom</div></div>
+        <div class="kpi"><div class="l">Proposals</div><div class="v">${c.proposals}</div><div class="d">by its students</div></div>
+        <div class="kpi"><div class="l">Tokens</div><div class="v">${compact(c.tokens)}</div><div class="d">${usd(roster.reduce((a, p) => a + cost(p.tokens_in, p.tokens_out), 0))} estimated</div></div></div>
+       ${teamsSection(c, roster)}
+       <div class="sec"><h3>Roster</h3>${roster.length ? table("roster", personCols().filter(x => x.k !== "class"), roster, { row: personRow })
+          : empty("+", "No students yet", "Share the join code, or add students yourself and send them their sign-in links.", `<button class="btn pri" data-act="addPeople" data-cid="${esc(c.cid)}">Add students</button>`)}</div>
+       ${work.length ? `<div class="sec"><h3 style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span>Work in this classroom</span><span class="acts"><a class="btn sm" href="${exportUrl("runs.csv", { cid: c.cid })}" download>Export CSV</a><a class="btn sm" href="${exportUrl("proposals.zip", { cid: c.cid })}" download>Download proposals</a></span></h3>${table("classwork", runCols(true), work, { sort: "at", dir: -1, row: runRow })}</div>` : ""}`;
+  },
+
+  people(r) {
+    const q = r.q.get("q") || "", cid = r.q.get("c") || "", st = r.q.get("s") || "", role = r.q.get("r") || "";
+    return head("People", `${students().length} students · ${D.people.length - students().length} staff`,
+        refreshBtn + `<a class="btn" href="${API}/admin/export.csv" download>Export CSV</a><button class="btn pri" data-act="addPeople">Add people</button>`) +
+      `<div class="tools"><input class="in q" id="fq" type="search" placeholder="Search name or email" aria-label="Search people" value="${esc(q)}">
+        <select class="in" id="fc" aria-label="Classroom"><option value="">All classrooms</option>${classOptions(cid)}</select>
+        <select class="in" id="fr" aria-label="Role"><option value="">All roles</option>${["student", "instructor", "admin"].map(x => `<option value="${x}" ${role === x ? "selected" : ""}>${x[0].toUpperCase() + x.slice(1)}s</option>`).join("")}</select>
+        <select class="in" id="fs" aria-label="Status"><option value="">Any status</option>${[["active", "Active"], ["invited", "Invite pending"], ["suspended", "Paused"]].map(([v, l]) => `<option value="${v}" ${st === v ? "selected" : ""}>${l}</option>`).join("")}</select>
+        <span class="n" id="fn"></span></div><div id="list"></div>`;
+  },
+
+  work(r) {
+    const q = r.q.get("q") || "", cid = r.q.get("c") || "", only = r.q.get("p") === "1", rv = r.q.get("v") || "";
+    const w = waiting().length;
+    return head("Student work", `${D.run_total} run${D.run_total === 1 ? "" : "s"}${w ? ` · ${w} turned in and waiting for review` : " · open one to read the proposal and leave feedback"}`,
+        refreshBtn + `<a class="btn" id="dlRuns" href="${exportUrl("runs.csv", { cid })}" download>Export CSV</a><a class="btn" id="dlProps" href="${exportUrl("proposals.zip", { cid })}" download>Download proposals</a>`) +
+      `<div class="tools"><input class="in q" id="fq" type="search" placeholder="Search question or student" aria-label="Search work" value="${esc(q)}">
+        <select class="in" id="fc" aria-label="Classroom"><option value="">All classrooms</option>${classOptions(cid)}</select>
+        <select class="in" id="fv" aria-label="Review"><option value="">Any review state</option>${[["waiting", "Turned in, waiting"], ["reviewed", "Reviewed"], ["none", "Not turned in"]].map(([v, l]) => `<option value="${v}" ${rv === v ? "selected" : ""}>${l}</option>`).join("")}</select>
+        <label class="check"><input type="checkbox" id="fp" ${only ? "checked" : ""}> With a proposal</label><span class="n" id="fn"></span></div><div id="list"></div>`;
+  },
+
+  news(r) {
+    const mine = D.classes.filter(c => !c.archived && (isAdmin() || (c.instructors || []).includes(D.me.uid)));
+    const pick = r.q.get("c") || "";
+    const form = isAdmin() || mine.length ? `<form class="panel" id="formAnn"><header><h2>New announcement</h2><span class="x">Shown on the announcement home and in the account menu</span></header><div class="body" style="padding-top:2px">
+        <label class="field"><span>Title</span><input class="in" name="title" maxlength="200" required autofocus></label>
+        <label class="field"><span>Message</span><textarea class="in" name="text" maxlength="2000" rows="4" required placeholder="e.g. Proposals are due Friday. Turn yours in from the account menu when it's ready."></textarea></label>
+        <label class="field"><span>Who sees it</span><select class="in" name="cid">${isAdmin() ? `<option value="">Everyone in ${esc(D.org.name)}</option>` : ""}${mine.map(c => `<option value="${esc(c.cid)}" ${c.cid === pick ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select></label>
+        <div class="ferr" role="alert"></div><div style="margin-top:14px"><button class="btn pri" type="submit">Post announcement</button></div></div></form>`
+      : empty("⌂", "No classroom to post to", "Announcements go to a classroom you teach. Ask an admin to assign you one.");
+    const list = D.announcements;
+    return head("Announcements", "Reminders and deadlines for your students", refreshBtn) + form +
+      `<div class="sec"><h3>Posted (${list.length})</h3>${list.length ? `<div class="panel">${list.map(a => `<div class="ann"><div class="t"><strong>${esc(a.title || "Announcement")}</strong><p>${esc(a.text)}</p><div class="w">${esc(a.name)} · ${a.cid ? esc(className(a.cid) || "Removed classroom") : "Everyone"} · ${esc(ago(a.at))}${a.updated_at ? " - Edited" : ""}</div></div>${isAdmin() || a.by === D.me.uid ? `<button class="btn sm rowact" data-act="editAnn" data-id="${esc(a.id)}">Edit</button><button class="btn sm rowact" data-act="delAnn" data-id="${esc(a.id)}">Remove</button>` : ""}</div>`).join("")}</div>` : '<p class="muted">Nothing posted yet.</p>'}</div>`;
+  },
+
+  usage() {
+    const st = students(), tin = D.people.reduce((a, p) => a + p.tokens_in, 0), tout = D.people.reduce((a, p) => a + p.tokens_out, 0);
+    const spenders = D.people.filter(p => tokensOf(p) > 0);
+    const wk = D.days.slice(-7).reduce((a, d) => a + d.in + d.out, 0);
+    const maxRoom = Math.max(1, ...D.classes.map(c => c.tokens));
+    const cols = [personCols()[0], personCols()[1],
+      { k: "tokens", label: "Used / allowance", val: tokensOf, cell: p => useCell(tokensOf(p), p.allowance) },
+      { k: "in", label: "Input", r: 1, val: p => p.tokens_in, cell: p => `<span class="num">${full(p.tokens_in)}</span>` },
+      { k: "out", label: "Output", r: 1, val: p => p.tokens_out, cell: p => `<span class="num">${full(p.tokens_out)}</span>` },
+      { k: "week", label: "Last 7 days", r: 1, val: p => p.week_tokens, cell: p => `<span class="num">${compact(p.week_tokens)}</span>` },
+      { k: "cost", label: "Est. cost", r: 1, val: p => cost(p.tokens_in, p.tokens_out), cell: p => `<span class="num">${usd(cost(p.tokens_in, p.tokens_out))}</span>` }];
+    return head("Usage", `Token spend across ${esc(D.org.name)} · default allowance ${D.org.settings.token_budget ? compact(D.org.settings.token_budget) + " per student" : "unlimited"}`,
+        refreshBtn + `<a class="btn" href="${API}/admin/export.csv" download>Export CSV</a>`) +
+      `<div class="kpis" style="grid-template-columns:repeat(4,1fr)">
+        <div class="kpi"><div class="l">Total tokens</div><div class="v">${compact(tin + tout)}</div><div class="d">${compact(tin)} in · ${compact(tout)} out</div></div>
+        <div class="kpi"><div class="l">Est. cost</div><div class="v">${usd(cost(tin, tout))}</div><div class="d">$${D.prices.in.toFixed(2)} in / $${D.prices.out.toFixed(2)} out per 1M</div></div>
+        <div class="kpi"><div class="l">Last 7 days</div><div class="v">${compact(wk)}</div><div class="d">${D.days.slice(-7).filter(d => d.active).length} of 7 days active</div></div>
+        <div class="kpi"><div class="l">Per student</div><div class="v">${compact(st.length ? Math.round(st.reduce((a, p) => a + tokensOf(p), 0) / st.length) : 0)}</div><div class="d">average across ${st.length}</div></div></div>
+       <div class="grid2"><div class="panel"><header><h2>Tokens used per day</h2><div class="legend"><span><i style="background:var(--bar);opacity:.45"></i>Input</span><span><i style="background:var(--bar)"></i>Output</span></div></header><div class="body">${chart(D.days)}</div></div>
+        <div class="panel"><header><h2>By classroom</h2></header>${D.classes.length ? `<ul class="rows">${[...D.classes].sort((a, b) => b.tokens - a.tokens).map(c => `<li data-act="nav" data-to="class/${esc(c.cid)}" tabindex="0"><div class="t"><b>${esc(c.name)}</b><div class="meter" style="margin-top:7px"><b style="width:${c.tokens / maxRoom * 100}%"></b></div></div><div class="r"><span class="num" style="color:var(--tx)">${compact(c.tokens)}</span><br>${c.students} student${c.students === 1 ? "" : "s"}</div></li>`).join("")}</ul>` : '<div class="body muted">No classrooms yet.</div>'}</div></div>
+       <div class="sec"><h3>By person</h3>${spenders.length ? table("usage", cols, spenders, { sort: "tokens", dir: -1, row: personRow }) : empty("∅", "No tokens used yet", "Usage appears here as soon as someone runs a question.")}</div>`;
+  },
+
+  settings() {
+    const s = D.org.settings, staff = D.people.filter(p => p.role !== "student");
+    if (!isAdmin()) return head("Settings", "", "") + empty("⚙", "Managed by your admin", "Organization settings, limits and staff accounts can only be changed by an organization admin.");
+    return head("Settings", `${esc(D.org.name)} · ${esc(D.base.replace(/^https?:\/\//, ""))}/${esc(ORG.slug)}`, "") +
+      `<div class="setgrid"><form class="panel" id="formOrg"><header><h2>Organization</h2></header><div class="body" style="padding-top:2px">
+          <label class="field"><span>Name</span><input class="in" name="name" maxlength="80" required value="${esc(D.org.name)}"></label>
+          <label class="field"><span>Welcome line</span><input class="in" name="tagline" maxlength="240" value="${esc(D.org.tagline)}"><small>Shown on your sign-in page.</small></label>
+          <label class="field"><span>Support email</span><input class="in" name="support_email" type="email" value="${esc(D.org.support_email)}"><small>Where the in-app feedback button sends students. Blank uses Lacuna's.</small></label>
+          <label class="field"><span>Logo URL</span><input class="in" name="logo_url" type="url" placeholder="https://…" value="${esc(D.org.logo_url)}"><small>Optional. An https image shown in place of the name.</small></label>
+          <div class="ferr" role="alert"></div><div style="margin-top:16px"><button class="btn pri" type="submit">Save organization</button></div></div></form>
+        <form class="panel" id="formLimits"><header><h2>Limits and sign-up</h2></header><div class="body" style="padding-top:2px">
+          <label class="field"><span>Default token allowance per student</span><input class="in num" name="token_budget" type="number" min="0" step="50000" value="${s.token_budget}"><small id="budgetHint"></small></label>
+          <label class="field"><span>Runs per student per day</span><input class="in num" name="runs_per_day" type="number" min="0" step="1" value="${s.runs_per_day}"><small>0 means no daily limit. Staff are never limited.</small></label>
+          <label class="field"><span>Monthly token budget for the whole organization</span><input class="in num" name="monthly_cap" type="number" min="0" step="1000000" value="${s.monthly_cap || 0}"><small id="capHint"></small></label>
+          <label class="field"><span>Only allow emails ending in</span><input class="in" name="email_domain" placeholder="school.edu" value="${esc(s.email_domain || "")}"><small>Optional. Applies to students joining with a class code.</small></label>
+          <label class="check" style="margin-top:16px"><input type="checkbox" name="self_join" ${s.self_join ? "checked" : ""}> Students can create their own account with a class code</label>
+          <div class="ferr" role="alert"></div><div style="margin-top:16px"><button class="btn pri" type="submit">Save limits</button></div></div></form></div>
+       <div class="sec"><h3>Staff</h3>${table("staff", [personCols()[0],
+          { k: "role", label: "Role", val: p => p.role, cell: p => `<span style="text-transform:capitalize">${esc(p.role)}</span>` },
+          { k: "teaches", label: "Teaches", cell: p => esc(D.classes.filter(c => (c.instructors || []).includes(p.uid)).map(c => c.name).join(", ")) || `<span class="muted">${p.role === "admin" ? "All classrooms" : "None"}</span>` },
+          personCols()[2], personCols()[6]], staff, { row: personRow })}
+        <div style="margin-top:10px"><button class="btn" data-act="addPeople" data-role="instructor">Add staff</button></div></div>
+       <div class="sec"><h3>Activity log</h3>${D.audit.length ? `<div class="tools"><input class="in q" id="fa" type="search" placeholder="Filter by person or action" aria-label="Filter the activity log"><span class="n" id="faN">latest ${D.audit.length}</span><a class="btn sm" href="${API}/admin/export/activity.csv" download>Download CSV</a></div>
+          <div class="tw"><table><thead><tr><th scope="col"><span>When</span></th><th scope="col"><span>Who</span></th><th scope="col"><span>What</span></th></tr></thead><tbody id="auditRows">${D.audit.map(a => `<tr data-text="${esc((a.by + " " + a.action + " " + a.detail).toLowerCase())}"><td class="muted" style="white-space:nowrap" title="${esc(new Date(a.at).toLocaleString())}">${esc(ago(a.at))}</td><td>${esc(a.by)}</td><td><span class="mono" style="font-size:12px;color:var(--tx3)">${esc(a.action)}</span> ${esc(a.detail)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="muted">Nothing yet.</p>'}</div>`;
+  },
+};
+
+function drawList() {
+  const r = route(), box = $("#list"); if (!box) return;
+  const q = (r.q.get("q") || "").toLowerCase(), cid = r.q.get("c") || "";
+  if (r.name === "people") {
+    const st = r.q.get("s") || "", role = r.q.get("r") || "";
+    const rows = D.people.filter(p => (!q || (p.name + " " + p.email).toLowerCase().includes(q)) && (!cid || (p.classes || []).includes(cid)) && (!st || p.status === st) && (!role || p.role === role));
+    $("#fn").textContent = `${rows.length} of ${D.people.length}`;
+    UI.visible = rows.map(p => p.uid);
+    box.innerHTML = rows.length ? table("people", [selCol(rows), ...personCols()], rows, { row: personRow, trCls: p => UI.sel.has(p.uid) ? "picked" : "" })
+      : D.people.length > 1 || q || cid || st || role ? empty("⌕", "No one matches", "Try a different search or clear the filters.", '<button class="btn" data-act="clearFilters">Clear filters</button>')
+      : empty("+", "No students yet", "Add students yourself, or create a classroom and share its join code.", '<button class="btn pri" data-act="addPeople">Add people</button>');
+  } else if (r.name === "work") {
+    const only = r.q.get("p") === "1", rv = r.q.get("v") || "";
+    const revOk = m => { const st = (m.review || {}).state; return !rv || (rv === "waiting" ? st === "submitted" : rv === "reviewed" ? st === "reviewed" : !st); };
+    const rows = D.runs.filter(m => (!q || ((m.idea || "") + " " + ((personOf(m.uid) || {}).name || "")).toLowerCase().includes(q)) && (!cid || m.cid === cid) && (!only || (m.proposals || []).length) && revOk(m));
+    const dr = $("#dlRuns"), dp = $("#dlProps"); if (dr) dr.href = exportUrl("runs.csv", { cid }); if (dp) dp.href = exportUrl("proposals.zip", { cid });
+    $("#fn").textContent = `${rows.length} of ${D.runs.length}` + (D.run_total > D.runs.length ? ` (latest ${D.runs.length})` : "");
+    box.innerHTML = rows.length ? table("work", runCols(true), rows, rv === "waiting" ? { sort: "at", dir: 1, row: runRow } : { sort: "at", dir: -1, row: runRow })
+      : D.runs.length ? empty("⌕", "No runs match", "Try a different search or clear the filters.", '<button class="btn" data-act="clearFilters">Clear filters</button>')
+      : empty("∅", "No student work yet", "When students start asking research questions, every run and proposal is listed here.");
+  }
+}
+function chrome() {
+  ORG.name = D.org.name; document.title = `${D.org.name} dashboard — Lacuna`;
+  $("#orgName").innerHTML = D.org.logo_url ? `<img src="${esc(D.org.logo_url)}" alt="${esc(D.org.name)}">` : esc(D.org.name);
+  $("#meAv").textContent = initials(D.me.name); $("#meName").textContent = D.me.name; $("#meRole").textContent = D.me.role;
+  $("#openApp").href = `/${ORG.slug}/app`;
+  const cur = route().name === "class" ? "classes" : route().name, w = waiting().length;
+  const items = [["overview", "Overview"], ["classes", "Classrooms", D.classes.filter(c => !c.archived).length], ["people", "People", D.people.length],
+    ["work", "Student work", D.run_total, w], ["news", "Announcements", D.announcements.length], ["usage", "Usage"], ["settings", "Settings"]];
+  $("#nav").innerHTML = items.map(([k, l, n, b]) => `<button type="button" data-act="nav" data-to="${k}" ${cur === k ? 'aria-current="page"' : ""}>${l}<span class="ct-wrap">${b ? `<span class="badge" title="${b} turned in, waiting for review">${b}</span>` : ""}${n != null ? `<span class="ct">${n}</span>` : ""}</span></button>`).join("");
+}
+function render() {
+  if (!D) return;
+  const r = route(); chrome();
+  $("#main").innerHTML = VIEWS[r.name](r);
+  drawList();
+  const hint = $("#budgetHint"); if (hint) budgetHint($('[name="token_budget"]'), hint);
+  const ch = $("#capHint"); if (ch) capHint($('[name="monthly_cap"]'), ch);
+  paintBulk();
+}
+function capHint(input, out) {
+  const n = +input.value || 0, m = D.month;
+  out.innerHTML = n ? `${compact(m.tokens)} of ${compact(n)} used in ${esc(m.label)} (${Math.min(999, Math.round(m.tokens / n * 100))}%), about ${usd(cost(n * 0.7, n * 0.3))} a month. When it's used up, students can't run until next month. Staff are not limited by it.${useCell(m.tokens, n).replace('class="use"', 'class="use" style="margin-top:6px;max-width:260px"')}`
+    : `No monthly ceiling. ${compact(m.tokens)} tokens used so far in ${esc(m.label)}.`;
+}
+
+/* ---------- bulk actions over selected people ---------- */
+function paintBulk() {
+  const slot = $("#bulkSlot");
+  for (const u of [...UI.sel]) if (!personOf(u)) UI.sel.delete(u);
+  if (route().name !== "people" || !UI.sel.size) { slot.innerHTML = ""; return; }
+  const sel = [...UI.sel].map(personOf), n = sel.length;
+  slot.innerHTML = `<div class="bulk" role="toolbar" aria-label="Actions for ${n} selected"><span class="n">${n} selected</span>
+    <button class="btn sm" data-act="bulkClass" data-mode="add_class">Add to classroom</button>
+    <button class="btn sm" data-act="bulkClass" data-mode="remove_class">Remove from classroom</button>
+    <button class="btn sm" data-act="bulkBudget">Set allowance</button>
+    <button class="btn sm" data-act="bulk" data-a="invite">Sign-in links</button>
+    ${sel.some(p => p.status !== "suspended") ? '<button class="btn sm" data-act="bulk" data-a="suspend">Pause</button>' : ""}
+    ${sel.some(p => p.status === "suspended") ? '<button class="btn sm" data-act="bulk" data-a="resume">Resume</button>' : ""}
+    <button class="btn sm" data-act="bulk" data-a="signout">Sign out</button>
+    ${isAdmin() ? '<button class="btn sm danger" data-act="bulkDelete">Remove</button>' : ""}
+    <span class="sep" aria-hidden="true"></span><button class="btn sm" data-act="selClear">Clear</button></div>`;
+}
+const BULK_WORD = { suspend: "Paused", resume: "Resumed", add_class: "Added", remove_class: "Removed from classroom", budget: "Allowance set", invite: "Links made", signout: "Signed out", delete: "Removed" };
+async function runBulk(action, extra) {
+  try {
+    const out = await api("/admin/users/batch", { body: { action, uids: [...UI.sel], ...(extra || {}) } });
+    if (action === "delete") UI.sel.clear();
+    await load(true);
+    const skipped = out.errors.map(e => ({ email: e.name, error: e.error }));
+    if (out.links.length) linksDialog(out.links, skipped);
+    else if (skipped.length) toast(`${BULK_WORD[action]}: ${out.done}. Skipped ${skipped.length}: ${skipped[0].email} — ${skipped[0].error}`, true);
+    else toast(`${BULK_WORD[action]}: ${out.done} ${out.done === 1 ? "person" : "people"}`);
+  } catch (e) { toast(e.message, true); }
+}
+function budgetHint(input, out) {
+  const n = +input.value || 0;
+  out.textContent = n ? `${full(n)} tokens ≈ ${Math.max(1, Math.round(n / RUN_TOKENS))} full runs ≈ ${usd(cost(n * 0.7, n * 0.3))} per student. 0 means unlimited.` : "Unlimited: students can run as much as the daily limit allows.";
+}
+
+/* ---------- dialogs ---------- */
+function openDialog(id, html, cls) {
+  const d = $("#" + id); d.className = cls || d.className; d.innerHTML = html;
+  if (!d.open) d.showModal();
+  const first = $("[autofocus]", d) || $("input:not([type=hidden]), select, textarea, button.pri", d);
+  if (first) first.focus();
+  return d;
+}
+const closeDialog = id => { const d = $("#" + id); if (d.open) d.close(); };
+/* Resolves false, true, or (with `check`) "checked" when the box was ticked. */
+function confirmDialog({ title, body, action, danger, check }) {
+  return new Promise(res => {
+    const d = openDialog("confirm", `<div class="dh"><div><h2 id="confirmTitle">${esc(title)}</h2></div></div>
+      <div class="db"><p style="margin-top:14px;color:var(--tx2)">${esc(body)}</p>${check ? `<label class="check" style="margin-top:14px"><input type="checkbox" id="confirmCheck"> ${esc(check)}</label>` : ""}</div>
+      <div class="df"><button class="btn" value="no" autofocus>Cancel</button><button class="btn ${danger ? "danger" : "pri"}" value="yes">${esc(action)}</button></div>`);
+    d.onclick = e => { const b = e.target.closest("button[value]"); if (!b) return; const ticked = !!(check && $("#confirmCheck", d).checked); d.close(); res(b.value === "yes" ? (ticked ? "checked" : true) : false); };
+    d.oncancel = () => res(false);
+  });
+}
+const dhead = (id, title, sub) => `<div class="dh"><div><h2 id="${id}">${title}</h2>${sub ? `<p>${sub}</p>` : ""}</div><button class="dx" type="button" data-act="close" aria-label="Close">×</button></div>`;
+function formError(form, msg) { const e = $(".ferr", form); e.textContent = msg; e.classList.add("on"); }
+async function submitting(form, fn) {
+  const b = $('button[type="submit"]', form), was = b.textContent; $(".ferr", form).classList.remove("on");
+  b.disabled = true; b.textContent = "Saving…";
+  try { await fn(); } catch (e) { formError(form, e.message); } finally { if (b.isConnected) { b.disabled = false; b.textContent = was; } }
+}
+const budgetField = (val, label, inheritText) => `<label class="field"><span>${label}</span><input class="in num" name="budget" type="number" min="0" step="50000" placeholder="${esc(inheritText)}" value="${val == null ? "" : val}"><small>Leave blank to use ${esc(inheritText.toLowerCase())}. 0 means unlimited.</small></label>`;
+const readBudget = form => { const v = form.elements.budget.value.trim(); return v === "" ? null : Math.max(0, Math.round(+v)); };
+
+function teamsSection(c, roster) {
+  const list = (D.teams || []).filter(t => t.cid === c.cid);
+  const rows = list.map(t => `<li data-act="editTeam" data-tid="${esc(t.tid)}" tabindex="0"><div class="t"><b>${esc(t.name)}</b><div class="muted" style="font-size:12.5px;margin-top:2px">${esc(t.members.map(u => (personOf(u) || {}).name || "Removed account").join(", "))}</div></div><div class="r"><span class="num" style="color:var(--tx)">${compact(t.tokens)}</span><br>${t.runs} run${t.runs === 1 ? "" : "s"} · code ${esc(t.code)}</div></li>`).join("");
+  return `<div class="sec"><h3 style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span>Teams (${list.length})</span>${roster.length ? `<span class="acts"><button class="btn sm" data-act="newTeam" data-cid="${esc(c.cid)}">New team</button></span>` : ""}</h3>
+    ${list.length ? `<div class="panel"><ul class="rows">${rows}</ul></div>` : '<p class="muted">No teams yet. Students can start their own from their account panel (up to 5 per team), or you can make one here. Teammates share their runs and see the same feedback.</p>'}</div>`;
+}
+function teamDialog(tid, cid) {
+  const t = tid ? (D.teams || []).find(x => x.tid === tid) : null;
+  cid = t ? t.cid : cid;
+  const roster = D.people.filter(p => p.role === "student" && (p.classes || []).includes(cid));
+  const boxes = roster.map(p => { const on = t && t.members.includes(p.uid), other = teamOf(p.uid), blocked = other && (!t || other.tid !== t.tid);
+    return `<label class="check" style="margin-top:6px;${blocked ? "opacity:.5" : ""}"><input type="checkbox" name="mem" value="${esc(p.uid)}" ${on ? "checked" : ""} ${blocked ? "disabled" : ""}> ${esc(p.name)}${blocked ? ` <span class="muted">· on ${esc(other.name)}</span>` : ""}</label>`; }).join("");
+  openDialog("modal", `<form id="formTeam" data-tid="${esc(tid || "")}" data-cid="${esc(cid)}">${dhead("modalTitle", t ? "Edit team" : "New team", `Up to 5 students from ${esc(className(cid) || "this classroom")}. Teammates share their runs.`)}
+    <div class="db"><label class="field"><span>Team name</span><input class="in" name="name" maxlength="60" required value="${esc(t ? t.name : "")}" autofocus></label>
+      <div class="sec"><h3>Members</h3>${boxes || '<p class="muted" style="font-size:13px">No students in this classroom yet.</p>'}</div>
+      ${t ? `<p class="muted" style="font-size:13px;margin-top:12px">Students can join with the code <code>${esc(t.code)}</code>.</p>` : ""}
+      <div class="ferr" role="alert"></div></div>
+    <div class="df">${t ? `<button class="btn danger" type="button" data-act="deleteTeam" data-tid="${esc(t.tid)}" style="margin-right:auto">Delete team</button>` : ""}
+      <button class="btn" type="button" data-act="close">Cancel</button><button class="btn pri" type="submit">${t ? "Save" : "Create team"}</button></div></form>`, "modal");
+}
+
+function announcementDialog(id) {
+  const a = D.announcements.find(x => x.id === id);
+  if (!a) return;
+  const rooms = D.classes.filter(c => isAdmin() || (c.instructors || []).includes(D.me.uid));
+  openDialog("modal", `<form id="formEditAnn" data-id="${esc(id)}">${dhead("modalTitle", "Edit announcement", "")}
+    <div class="db"><label class="field"><span>Title</span><input class="in" name="title" maxlength="200" value="${esc(a.title || "Announcement")}" required autofocus></label>
+    <label class="field"><span>Message</span><textarea class="in" name="text" maxlength="2000" rows="5" required>${esc(a.text)}</textarea></label>
+    <label class="field"><span>Who sees it</span><select class="in" name="cid">${isAdmin() ? `<option value="">Everyone in ${esc(D.org.name)}</option>` : ""}${rooms.map(c => `<option value="${esc(c.cid)}" ${c.cid === a.cid ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select></label>
+    <div class="ferr" role="alert"></div></div><div class="df"><button class="btn" type="button" data-act="close">Cancel</button><button class="btn pri" type="submit">Save</button></div></form>`, "modal");
+}
+
+function classDialog(cid) {
+  const c = cid ? D.classes.find(x => x.cid === cid) : null;
+  openDialog("modal", `<form id="formClass" data-cid="${esc(cid || "")}">${dhead("modalTitle", c ? "Edit classroom" : "New classroom", c ? "" : "You'll get a join code to share as soon as it's created.")}
+    <div class="db"><label class="field"><span>Name</span><input class="in" name="name" maxlength="80" required placeholder="e.g. Research Methods — Fall cohort" value="${esc(c ? c.name : "")}" autofocus></label>
+      <label class="field"><span>Description <span class="muted">(optional)</span></span><input class="in" name="description" maxlength="240" value="${esc(c ? c.description : "")}"></label>
+      ${budgetField(c ? c.budget : null, "Token allowance per student", `The organization default (${D.org.settings.token_budget ? compact(D.org.settings.token_budget) : "unlimited"})`)}
+      ${c && isAdmin() ? `<div class="sec"><h3>Instructors</h3>${D.people.filter(p => p.role === "instructor").map(p => `<label class="check" style="margin-top:6px"><input type="checkbox" name="inst" value="${esc(p.uid)}" ${(c.instructors || []).includes(p.uid) ? "checked" : ""}> ${esc(p.name)}</label>`).join("") || '<p class="muted" style="font-size:13px">No instructors yet. Admins can always see every classroom.</p>'}</div>` : ""}
+      <div class="ferr" role="alert"></div></div>
+    <div class="df">${c ? `<button class="btn" type="button" data-act="archive" data-cid="${esc(c.cid)}" style="margin-right:auto">${c.archived ? "Restore" : "Archive"}</button>${isAdmin() ? `<button class="btn danger" type="button" data-act="deleteClass" data-cid="${esc(c.cid)}">Delete</button>` : ""}` : ""}
+      <button class="btn" type="button" data-act="close">Cancel</button><button class="btn pri" type="submit">${c ? "Save" : "Create classroom"}</button></div></form>`, "modal");
+}
+
+function addDialog(cid, role) {
+  UI.addMode = "one";
+  const rooms = D.classes.filter(c => !c.archived);
+  openDialog("modal", `<form id="formAdd">${dhead("modalTitle", "Add people", "Each person gets a one-time link to set their own password.")}
+    <div class="db"><div class="seg" role="group" aria-label="How many"><button type="button" data-act="addMode" data-mode="one" aria-pressed="true">One person</button><button type="button" data-act="addMode" data-mode="many" aria-pressed="false">Paste a list</button></div>
+      <div id="addOne"><label class="field"><span>Name</span><input class="in" name="name" maxlength="80" autofocus></label>
+        <label class="field"><span>Email</span><input class="in" name="email" type="email"></label></div>
+      <div id="addMany" hidden><label class="field"><span>One person per line</span><textarea class="in" name="list" rows="7" placeholder="Ada Lovelace, ada@school.edu&#10;Alan Turing <alan@school.edu>&#10;grace@school.edu"></textarea><small id="listCount">Name and email separated by a comma or tab. A bare email works too.</small></label></div>
+      ${isAdmin() ? `<label class="field" id="roleField"><span>Role</span><select class="in" name="role"><option value="student">Student</option><option value="instructor" ${role === "instructor" ? "selected" : ""}>Instructor — sees the classrooms they teach</option><option value="admin">Admin — full access to this dashboard</option></select></label>` : '<input type="hidden" name="role" value="student">'}
+      <label class="field"><span id="roomLabel">Classroom</span><select class="in" name="cid">${isAdmin() ? '<option value="">No classroom</option>' : ""}${rooms.map(c => `<option value="${esc(c.cid)}" ${c.cid === cid ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select></label>
+      <div class="ferr" role="alert"></div></div>
+    <div class="df"><button class="btn" type="button" data-act="close">Cancel</button><button class="btn pri" type="submit">Add and get links</button></div></form>`, "modal");
+}
+function parseList(text) {
+  return text.split("\n").map(l => l.trim()).filter(Boolean).map(line => {
+    const email = (line.match(/[^\s<>,;]+@[^\s<>,;]+\.[^\s<>,;]+/) || [""])[0];
+    let name = line.replace(email, "").replace(/[<>,;\t]+/g, " ").trim();
+    if (!name && email) name = email.split("@")[0].replace(/[._-]+/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+    return { name, email };
+  });
+}
+function linksDialog(created, errors) {
+  const all = created.map(c => `${c.user.name} <${c.user.email}>\n${c.invite_url}`).join("\n\n");
+  UI.links = { all, urls: created.map(c => c.invite_url) };
+  openDialog("modal", `${dhead("modalTitle", created.length === 1 ? "Send this sign-in link" : `Send these ${created.length} sign-in links`, "")}
+    <div class="db"><div class="callout">Lacuna doesn't send email for you yet. Send each person their link: it works once, lets them choose a password, and expires in 14 days. You can create a new one any time from their profile.</div>
+      ${created.length ? `<ul class="links">${created.map((c, i) => `<li><div class="t"><b>${esc(c.user.name)} <span class="muted" style="display:inline;font-family:inherit">· ${esc(c.user.email)}</span></b><span>${esc(c.invite_url)}</span></div><button class="btn sm" data-act="copyOne" data-i="${i}">Copy</button></li>`).join("")}</ul>` : ""}
+      ${errors.length ? `<div class="sec"><h3>${errors.length} not added</h3>${errors.map(e => `<p style="font-size:13.5px;color:var(--tx2);margin-top:4px"><b style="color:var(--bad);font-weight:500">${esc(e.email || "(no email)")}</b> — ${esc(e.error)}</p>`).join("")}</div>` : ""}</div>
+    <div class="df">${created.length > 1 ? '<button class="btn" data-act="copyAll" style="margin-right:auto">Copy all</button>' : ""}<button class="btn pri" data-act="close">Done</button></div>`, "modal");
+}
+
+function personDrawer(uid) {
+  const p = personOf(uid); if (!p) return;
+  const mine = D.runs.filter(m => m.uid === uid), me = p.uid === D.me.uid, used = tokensOf(p);
+  const rooms = D.classes.filter(c => !c.archived || (p.classes || []).includes(c.cid));
+  openDialog("drawer", `${dhead("drawerTitle", esc(p.name), `${esc(p.email)} · <span style="text-transform:capitalize">${esc(p.role)}</span> · joined ${esc(ago(p.created_at))}`)}
+    <div class="db"><div style="margin-top:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">${statusPill(p)}<span class="muted" style="font-size:12.5px">Last active ${esc(ago(lastActive(p)))}</span></div>
+      ${p.reset_requested ? `<div class="banner"><span>Asked for a password reset ${esc(ago(p.reset_requested))}.</span><button class="btn sm pri" data-act="invite" data-uid="${esc(uid)}">Make reset link</button></div>` : ""}
+      <div class="stat4"><div><b>${p.runs}</b><span>Runs</span></div><div><b>${p.proposals}</b><span>Proposals</span></div><div><b>${compact(used)}</b><span>Tokens</span></div><div><b>${usd(cost(p.tokens_in, p.tokens_out))}</b><span>Est. cost</span></div></div>
+      <div class="sec"><h3>Token allowance</h3>${useCell(used, p.allowance)}
+        <form id="formBudget" data-uid="${esc(uid)}" style="display:flex;gap:8px;align-items:flex-end;margin-top:4px"><div style="flex:1">${budgetField(p.budget, "Personal allowance", "The classroom default")}</div><button class="btn" type="submit" style="margin-bottom:22px">Save</button></form><div class="ferr" role="alert"></div></div>
+      ${p.role === "student" ? `<div class="sec"><h3>Classrooms</h3><form id="formRooms" data-uid="${esc(uid)}">${rooms.map(c => `<label class="check" style="margin-top:6px"><input type="checkbox" name="cid" value="${esc(c.cid)}" ${(p.classes || []).includes(c.cid) ? "checked" : ""}> ${esc(c.name)}</label>`).join("") || '<p class="muted" style="font-size:13px">No classrooms yet.</p>'}</form></div>` : ""}
+      <div class="sec"><h3>Account</h3><div class="acts">
+        <button class="btn" data-act="invite" data-uid="${esc(uid)}">${p.has_password ? "Password reset link" : "New invite link"}</button>
+        ${me ? "" : `<button class="btn" data-act="suspend" data-uid="${esc(uid)}">${p.status === "suspended" ? "Resume account" : "Pause account"}</button>`}
+        ${me || !p.has_password ? "" : `<button class="btn" data-act="signoutUser" data-uid="${esc(uid)}">Sign out everywhere</button>`}
+        ${isAdmin() && !me ? `<select class="in" style="width:auto" data-uid="${esc(uid)}" id="roleSel" aria-label="Role">${["student", "instructor", "admin"].map(x => `<option value="${x}" ${p.role === x ? "selected" : ""}>${x[0].toUpperCase() + x.slice(1)}</option>`).join("")}</select>
+          <button class="btn danger" data-act="deleteUser" data-uid="${esc(uid)}">Remove</button>` : ""}</div>
+        ${p.status === "suspended" ? '<p class="muted" style="font-size:13px;margin-top:8px">Paused accounts can\'t sign in or run anything. Their work is kept.</p>' : ""}</div>
+      <div class="sec"><h3>Private notes</h3><form id="formNotes" data-uid="${esc(uid)}"><label class="field" style="margin-top:0"><span class="sr">Notes</span><textarea class="in" name="notes" maxlength="2000" rows="3" placeholder="Only staff can see this. Interests, goals, what to follow up on.">${esc(p.notes || "")}</textarea></label>
+        <div class="ferr" role="alert"></div><div style="margin-top:8px"><button class="btn sm" type="submit">Save notes</button></div></form></div>
+      <div class="sec"><h3 style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span>Work (${mine.length})</span>${p.proposals ? `<a class="btn sm" href="${exportUrl("proposals.zip", { uid })}" download>Download proposals</a>` : ""}</h3>${mine.length ? `<div class="panel"><ul class="rows">${mine.slice(0, 30).map(m => { const [l, t] = stage(m); return `<li data-act="run" data-run="${esc(m.run_id)}" tabindex="0"><div class="t"><b>${esc(m.idea)}</b><span>${esc(ago(m.created_at))} · ${compact(m.tokens)} tokens</span></div>${(m.review || {}).state ? reviewPill(m) : ""}<span class="pill ${t}">${l}</span></li>`; }).join("")}</ul></div>` : '<p class="muted">No runs yet.</p>'}</div></div>`, "drawer narrow");
+}
+
+async function runDrawer(runId) {
+  const m = D.runs.find(x => x.run_id === runId);
+  openDialog("drawer", `${dhead("drawerTitle", esc(m ? m.idea : "Run"), "Loading…")}<div class="db"><div class="skel" style="height:120px;margin-top:16px"></div><div class="skel" style="height:300px;margin-top:14px"></div></div>`, "drawer");
+  let R;
+  try { R = await api(`/admin/runs/${encodeURIComponent(runId)}`); }
+  catch (e) { $("#drawer .db").innerHTML = `<div class="empty"><div class="ic">!</div><h3>Couldn't open this run</h3><p>${esc(e.message)}</p></div>`; return; }
+  UI.run = R;
+  const [l, t] = stage(R.run), who = `<button data-act="person" data-uid="${esc(R.owner.uid || "")}" style="text-decoration:underline;text-underline-offset:3px">${esc(R.owner.name)}</button>`;
+  const fb = R.feedback.map(n => `<div class="note"><div class="w">${esc(n.name)} · ${esc(ago(n.at))}</div><p>${esc(n.text)}</p></div>`).join("");
+  $("#drawer").innerHTML = `${dhead("drawerTitle", esc(R.run.idea), `${who}${R.run.cid && className(R.run.cid) ? " · " + esc(className(R.run.cid)) : ""} · started ${esc(ago(R.run.created_at))}`)}
+    <div class="db"><div style="margin-top:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="pill ${t}">${l}</span>
+        <span class="muted num" style="font-size:12.5px">${full(R.usage.in + R.usage.out)} tokens · ${usd(cost(R.usage.in, R.usage.out))}</span>${R.run.level ? `<span class="muted" style="font-size:12.5px">· ${esc(R.run.level)} level</span>` : ""}
+        <span style="margin-left:auto;display:flex;gap:8px;align-items:center">${reviewPill(R)}<button class="btn sm" data-act="review" data-run="${esc(runId)}" data-v="${(R.review || {}).state === "reviewed" ? "0" : "1"}">${(R.review || {}).state === "reviewed" ? "Reopen" : "Mark reviewed"}</button></span></div>
+      ${(R.review || {}).state === "submitted" ? `<div class="banner"><span><b style="font-weight:600">Turned in ${esc(ago(R.review.submitted_at))}.</b>${R.review.note ? ` “${esc(R.review.note)}”` : ""} Leave feedback below to return it.</span></div>` : ""}
+      ${R.expired ? '<div class="callout">The full record of this run is no longer stored, so only this summary is available.</div>' : ""}
+      ${R.subtopics.length ? `<div class="sec"><h3>Angles explored</h3><div class="chips">${R.subtopics.map(s => `<span>${esc(s)}</span>`).join("")}</div></div>` : ""}
+      ${R.steering ? `<div class="sec"><h3>Steering they gave</h3><p style="color:var(--tx2)">${esc(R.steering)}</p></div>` : ""}
+      ${R.papers.length ? `<div class="sec"><h3>Reading</h3><details class="fold"><summary>${R.papers.length} papers surveyed</summary><ol>${R.papers.map(p => `<li>${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>` : esc(p.title)}${p.authors.length ? ` <span class="muted">— ${esc(p.authors.join(", "))}${p.year ? ", " + esc(p.year) : ""}</span>` : ""}</li>`).join("")}</ol></details></div>` : ""}
+      ${R.verdicts.length ? `<div class="sec"><h3>Novelty checks</h3>${R.verdicts.map(v => `<div class="verdict"><h4>${esc(v.idea)}</h4><div style="margin-top:7px;display:flex;gap:6px;flex-wrap:wrap">${v.confidence ? `<span class="pill">Confidence: ${esc(v.confidence)}</span>` : ""}${v.contribution_type ? `<span class="pill">${esc(v.contribution_type)}</span>` : ""}</div>${v.verdict ? `<p>${esc(v.verdict)}</p>` : ""}${v.main_risk ? `<p><b style="color:var(--tx);font-weight:500">Main risk.</b> ${esc(v.main_risk)}</p>` : ""}</div>`).join("")}</div>` : ""}
+      ${R.proposals.length ? R.proposals.map((p, i) => `<div class="sec"><h3 style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span>Proposal${R.proposals.length > 1 ? " " + (i + 1) : ""}${p.audit_total != null ? ` · self-audit ${esc(p.audit_total)}/30` : ""}${p.gates ? ` · ${p.gates - p.gates_failed}/${p.gates} gates passed` : ""}</span>
+          <span class="acts"><button class="btn sm" data-act="copyProp" data-i="${i}">Copy</button><button class="btn sm" data-act="dlProp" data-i="${i}">Download .md</button></span></h3><div class="sheet">${md(p.markdown)}</div></div>`).join("")
+        : R.expired ? "" : '<div class="sec"><h3>Proposal</h3><p class="muted">No proposal drafted yet. This run stopped at “' + l + '”.</p></div>'}
+      <div class="sec"><h3>Feedback to the student</h3>${fb || '<p class="muted" style="font-size:13.5px">Nothing yet. Notes you leave appear in the student\'s account menu inside Lacuna.</p>'}
+        <form id="formFb" data-run="${esc(runId)}"><label class="field"><span class="sr">Feedback</span><textarea class="in" name="text" maxlength="4000" placeholder="What should they tighten before the next draft?"></textarea></label>
+          <div class="ferr" role="alert"></div><div style="margin-top:10px"><button class="btn pri" type="submit">Send feedback${(R.review || {}).state === "submitted" ? " and return" : ""}</button></div></form></div></div>`;
+}
+
+/* ---------- actions ---------- */
+const A = {
+  nav: t => { closeDialog("drawer"); go(t.dataset.to); $("#main").focus({ preventScroll: true }); window.scrollTo(0, 0); },
+  refresh: () => load(false),
+  close: t => t.closest("dialog").close(),
+  sort: t => { const s = SORT[t.dataset.tbl]; if (s.k === t.dataset.k) s.dir *= -1; else { s.k = t.dataset.k; s.dir = ["name", "class", "idea", "who", "status", "stage", "role"].includes(s.k) ? 1 : -1; } render(); },
+  clearFilters: () => { history.replaceState(null, "", "#" + route().name); render(); },
+  theme: () => { const light = document.body.classList.toggle("light"); try { localStorage.setItem("lacuna-theme", light ? "light" : "dark"); } catch {} $("#themeBtn").textContent = light ? "Dark theme" : "Light theme"; },
+  logout: async () => { try { await api("/logout", { method: "POST" }); } catch {} location.assign(`/${ORG.slug}`); },
+  newClass: () => classDialog(null),
+  newTeam: t => teamDialog(null, t.dataset.cid),
+  editTeam: t => teamDialog(t.dataset.tid),
+  deleteTeam: async t => { const tm = D.teams.find(x => x.tid === t.dataset.tid);
+    if (await confirmDialog({ title: `Delete ${tm.name}?`, body: "Its members keep their own work but stop sharing runs with each other. This can't be undone.", action: "Delete team", danger: true })) {
+      closeDialog("modal"); act(() => api(`/admin/teams/${tm.tid}`, { method: "DELETE" }), "Team deleted"); } },
+  editClass: t => classDialog(t.dataset.cid),
+  addPeople: t => { if (!D.classes.filter(c => !c.archived).length && !isAdmin()) return toast("Create a classroom first.", true); addDialog(t.dataset.cid, t.dataset.role); },
+  addMode: t => { UI.addMode = t.dataset.mode; $$("#formAdd .seg button").forEach(b => b.setAttribute("aria-pressed", b === t)); $("#addOne").hidden = UI.addMode !== "one"; $("#addMany").hidden = UI.addMode !== "many";
+    const rf = $("#roleField"); if (rf) { rf.hidden = UI.addMode === "many"; if (rf.hidden) $('[name="role"]', rf).value = "student"; }
+    (UI.addMode === "one" ? $('#formAdd [name="name"]') : $('#formAdd [name="list"]')).focus(); },
+  copyCode: t => copy(D.classes.find(c => c.cid === t.dataset.cid).code, "Join code"),
+  copyLink: t => copy(`${D.base}/${ORG.slug}/join/${D.classes.find(c => c.cid === t.dataset.cid).code}`, "Join link"),
+  copyOne: t => copy(UI.links.urls[+t.dataset.i], "Link"),
+  copyAll: () => copy(UI.links.all, "All links"),
+  toggleOpen: t => { const c = D.classes.find(x => x.cid === t.dataset.cid); act(() => api(`/admin/classes/${c.cid}`, { method: "PATCH", body: { open: !c.open } }), c.open ? "Closed to new students" : "Open to new students"); },
+  regen: async t => { if (await confirmDialog({ title: "Replace this join code?", body: "The current code stops working immediately. Students already in the classroom are not affected.", action: "Replace code" }))
+      act(() => api(`/admin/classes/${t.dataset.cid}/code`, { method: "POST" }), "New join code created"); },
+  archive: t => { const c = D.classes.find(x => x.cid === t.dataset.cid); closeDialog("modal"); act(() => api(`/admin/classes/${c.cid}`, { method: "PATCH", body: { archived: !c.archived, open: c.archived } }), c.archived ? "Classroom restored" : "Classroom archived"); },
+  deleteClass: async t => { const c = D.classes.find(x => x.cid === t.dataset.cid);
+    if (await confirmDialog({ title: `Delete ${c.name}?`, body: `Its ${c.students} student${c.students === 1 ? "" : "s"} keep their accounts and work but leave this classroom. This can't be undone. Archive instead to keep it.`, action: "Delete classroom", danger: true })) {
+      closeDialog("modal"); await act(() => api(`/admin/classes/${c.cid}`, { method: "DELETE" }), "Classroom deleted"); go("classes"); } },
+  person: t => { if (t.dataset.uid && personOf(t.dataset.uid)) personDrawer(t.dataset.uid); },
+  run: t => runDrawer(t.dataset.run),
+  invite: async t => { try { const r = await api(`/admin/users/${t.dataset.uid}/invite`, { method: "POST" }); const p = personOf(t.dataset.uid); closeDialog("drawer"); linksDialog([{ user: p, invite_url: r.invite_url }], []); } catch (e) { toast(e.message, true); } },
+  suspend: async t => { const p = personOf(t.dataset.uid), pausing = p.status !== "suspended";
+    if (pausing && !await confirmDialog({ title: `Pause ${p.name}'s account?`, body: "They are signed out and can't run anything until you resume it. Their work is kept.", action: "Pause account" })) return;
+    await act(() => api(`/admin/users/${p.uid}`, { method: "PATCH", body: { status: pausing ? "suspended" : "active" } }), pausing ? "Account paused" : "Account resumed"); if ($("#drawer").open) personDrawer(p.uid); },
+  deleteUser: async t => { const p = personOf(t.dataset.uid);
+    const ok = await confirmDialog({ title: `Remove ${p.name}?`, body: "Their account is deleted and they can no longer sign in. Unless you tick the box, runs they already made stay in Student work. This can't be undone. Pause the account instead to keep it.", action: "Remove account", danger: true,
+      check: p.runs ? `Also delete their ${p.runs} run${p.runs === 1 ? "" : "s"} and proposals (for a data deletion request)` : "" });
+    if (ok) { closeDialog("drawer"); act(() => api(`/admin/users/${p.uid}${ok === "checked" ? "?purge=1" : ""}`, { method: "DELETE" }), ok === "checked" ? "Account and work deleted" : "Account removed"); } },
+  signoutUser: async t => { const p = personOf(t.dataset.uid);
+    if (await confirmDialog({ title: `Sign ${p.name} out everywhere?`, body: "Every browser they're signed in on is signed out now. They can sign back in with their password.", action: "Sign out everywhere" }))
+      act(() => api(`/admin/users/${p.uid}/signout`, { method: "POST" }), "Signed out everywhere"); },
+  review: async t => { await act(() => api(`/admin/runs/${t.dataset.run}/review`, { body: { reviewed: t.dataset.v === "1" } }), t.dataset.v === "1" ? "Marked reviewed" : "Reopened"); runDrawer(t.dataset.run); },
+  editAnn: t => announcementDialog(t.dataset.id),
+  delAnn: async t => { if (await confirmDialog({ title: "Remove this announcement?", body: "Students stop seeing it right away.", action: "Remove", danger: true }))
+      act(() => api(`/admin/announcements/${t.dataset.id}`, { method: "DELETE" }), "Announcement removed"); },
+  sel: t => { t.checked ? UI.sel.add(t.dataset.uid) : UI.sel.delete(t.dataset.uid); const tr = t.closest("tr"); if (tr) tr.classList.toggle("picked", t.checked);
+    const all = $('[data-act="selAll"]'); if (all) all.checked = (UI.visible || []).every(u => UI.sel.has(u)); paintBulk(); },
+  selAll: t => { (UI.visible || []).forEach(u => t.checked ? UI.sel.add(u) : UI.sel.delete(u)); drawList(); paintBulk(); },
+  selClear: () => { UI.sel.clear(); drawList(); paintBulk(); },
+  bulk: async t => { const a = t.dataset.a, n = UI.sel.size, who = `${n} ${n === 1 ? "person" : "people"}`;
+    const ask = { suspend: [`Pause ${who}?`, "They are signed out and can't run anything until resumed. Their work is kept.", "Pause"],
+      signout: [`Sign ${who} out everywhere?`, "Every browser they're signed in on is signed out now. They can sign back in with their password.", "Sign out"],
+      invite: [`Make sign-in links for ${who}?`, "Each person gets a new one-time link to set a password. Older unused links keep working until they expire.", "Make links"] }[a];
+    if (ask && !await confirmDialog({ title: ask[0], body: ask[1], action: ask[2] })) return;
+    runBulk(a); },
+  bulkClass: t => { const add = t.dataset.mode === "add_class", rooms = D.classes.filter(c => !c.archived && (isAdmin() || (c.instructors || []).includes(D.me.uid)));
+    if (!rooms.length) return toast("There's no classroom you can manage yet.", true);
+    openDialog("modal", `<form id="formBulkClass" data-mode="${t.dataset.mode}">${dhead("modalTitle", add ? "Add to a classroom" : "Remove from a classroom", `${UI.sel.size} selected. Staff are skipped: assign them from a classroom's settings.`)}
+      <div class="db"><label class="field"><span>Classroom</span><select class="in" name="cid" autofocus>${rooms.map(c => `<option value="${esc(c.cid)}">${esc(c.name)}</option>`).join("")}</select></label><div class="ferr" role="alert"></div></div>
+      <div class="df"><button class="btn" type="button" data-act="close">Cancel</button><button class="btn pri" type="submit">${add ? "Add" : "Remove"}</button></div></form>`, "modal"); },
+  bulkBudget: () => openDialog("modal", `<form id="formBulkBudget">${dhead("modalTitle", "Set a personal allowance", `${UI.sel.size} selected. This replaces any classroom or default allowance for them.`)}
+      <div class="db">${budgetField(null, "Tokens per person", "Their classroom default")}<div class="ferr" role="alert"></div></div>
+      <div class="df"><button class="btn" type="button" data-act="close">Cancel</button><button class="btn pri" type="submit">Set allowance</button></div></form>`, "modal"),
+  bulkDelete: async () => { const n = UI.sel.size;
+    const ok = await confirmDialog({ title: `Remove ${n} ${n === 1 ? "account" : "accounts"}?`, body: "They can no longer sign in. This can't be undone. Pause instead to keep the accounts.", action: "Remove accounts", danger: true, check: "Also delete their runs and proposals" });
+    if (ok) runBulk("delete", { purge: ok === "checked" }); },
+  palette: () => openPalette(),
+  palPick: t => pickPal(+t.dataset.i),
+  copyProp: t => copy(UI.run.proposals[+t.dataset.i].markdown, "Proposal"),
+  dlProp: t => { const p = UI.run.proposals[+t.dataset.i], a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([p.markdown], { type: "text/markdown" }));
+    a.download = `${(UI.run.owner.name || "student").replace(/[^\w]+/g, "_")}_proposal_${UI.run.run.run_id}.md`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); },
+};
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-act]");
+  if (t && A[t.dataset.act]) { if (t.tagName === "A") e.preventDefault(); A[t.dataset.act](t, e); return; }
+  if (e.target.tagName === "DIALOG" && e.target.id !== "confirm") e.target.close(); // backdrop click
+});
+document.addEventListener("keydown", e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); if (D) openPalette(); return; }
+  if ($("#pal").open && e.target.id === "palQ") {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); const n = (UI.palRes || []).length; if (n) { UI.palIdx = (UI.palIdx + (e.key === "ArrowDown" ? 1 : n - 1)) % n; drawPal(true); } }
+    else if (e.key === "Enter") { e.preventDefault(); pickPal(UI.palIdx); }
+    return;
+  }
+  if ((e.key === "Enter" || e.key === " ") && e.target.matches("tr[data-act], li[data-act], div[data-act]")) { e.preventDefault(); e.target.click(); }
+});
+
+/* ---------- ⌘K: jump to any person, classroom, run, section or action ---------- */
+function palItems() {
+  const close = fn => () => { closeDialog("pal"); fn(); };
+  const sections = [["overview", "Overview"], ["classes", "Classrooms"], ["people", "People"], ["work", "Student work"], ["news", "Announcements"], ["usage", "Usage"], ["settings", "Settings"]];
+  const w = waiting().length;
+  return [
+    ...(w ? [{ t: `Review turned-in work`, s: `${w} waiting`, k: "To do", run: close(() => go("work?v=waiting")) }] : []),
+    ...D.people.filter(p => p.reset_requested).map(p => ({ t: `Reset password for ${p.name}`, s: `asked ${ago(p.reset_requested)}`, k: "To do", run: close(() => personDrawer(p.uid)) })),
+    ...sections.map(([k, l]) => ({ t: l, s: "", k: "Go to", run: close(() => go(k)) })),
+    { t: "New classroom", s: "", k: "Action", run: close(() => classDialog(null)) },
+    { t: "Add people", s: "one person or a pasted list", k: "Action", run: close(() => addDialog()) },
+    { t: "Post an announcement", s: "", k: "Action", run: close(() => go("news")) },
+    { t: "Export usage CSV", s: "", k: "Action", run: close(() => location.assign(`${API}/admin/export.csv`)) },
+    { t: "Export runs CSV", s: "", k: "Action", run: close(() => location.assign(exportUrl("runs.csv"))) },
+    { t: "Download every proposal", s: ".zip of markdown, one folder per student", k: "Action", run: close(() => location.assign(exportUrl("proposals.zip"))) },
+    { t: document.body.classList.contains("light") ? "Switch to dark theme" : "Switch to light theme", s: "", k: "Action", run: close(() => A.theme()) },
+    ...D.classes.map(c => ({ t: c.name, s: `code ${c.code} · ${c.students} student${c.students === 1 ? "" : "s"}${c.archived ? " · archived" : ""}`, k: "Classroom", run: close(() => go("class/" + c.cid)) })),
+    ...D.people.map(p => ({ t: p.name, s: p.email, k: p.role, run: close(() => personDrawer(p.uid)) })),
+    ...D.runs.slice(0, 300).map(m => ({ t: m.idea, s: `${(personOf(m.uid) || {}).name || "Removed account"} · ${ago(m.created_at)}`, k: "Run", run: close(() => runDrawer(m.run_id)) })),
+  ];
+}
+function openPalette() {
+  UI.palAll = palItems(); UI.palIdx = 0;
+  const d = $("#pal");
+  d.innerHTML = `<input class="pq" id="palQ" type="search" placeholder="Search people, classrooms, runs and actions" autocomplete="off" spellcheck="false" aria-label="Search the dashboard" aria-controls="palList">
+    <ul id="palList" role="listbox"></ul><div class="pf"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>`;
+  if (!d.open) d.showModal();
+  drawPal(); $("#palQ").focus();
+}
+function drawPal(keepScroll) {
+  const q = ($("#palQ") || {}).value || "", words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  UI.palRes = (words.length ? UI.palAll.filter(it => { const hay = `${it.t} ${it.s} ${it.k}`.toLowerCase(); return words.every(w => hay.includes(w)); }) : UI.palAll.filter(it => ["To do", "Go to", "Action"].includes(it.k))).slice(0, 40);
+  const ul = $("#palList");
+  ul.innerHTML = UI.palRes.length ? UI.palRes.map((it, i) => `<li role="option" id="pal${i}" data-act="palPick" data-i="${i}" aria-selected="${i === UI.palIdx}"><div class="t"><b>${esc(it.t)}</b>${it.s ? `<span>${esc(it.s)}</span>` : ""}</div><span class="k">${esc(it.k)}</span></li>`).join("")
+    : `<li class="pe" aria-disabled="true">Nothing matches “${esc(q)}”</li>`;
+  $("#palQ").setAttribute("aria-activedescendant", UI.palRes.length ? "pal" + UI.palIdx : "");
+  const cur = $("#pal" + UI.palIdx); if (cur && keepScroll) cur.scrollIntoView({ block: "nearest" });
+}
+function pickPal(i) { const it = (UI.palRes || [])[i]; if (it) it.run(); }
+document.addEventListener("input", e => {
+  const t = e.target;
+  if (t.id === "fq") { setQuery("q", t.value.trim()); drawList(); }
+  if (t.name === "token_budget" && $("#budgetHint")) budgetHint(t, $("#budgetHint"));
+  if (t.name === "monthly_cap" && $("#capHint")) capHint(t, $("#capHint"));
+  if (t.id === "palQ") { UI.palIdx = 0; drawPal(); }
+  if (t.id === "fa") { const q = t.value.trim().toLowerCase(); let n = 0;
+    $$("#auditRows tr").forEach(tr => { const hit = !q || tr.dataset.text.includes(q); tr.hidden = !hit; n += hit; }); $("#faN").textContent = q ? `${n} of ${D.audit.length}` : `latest ${D.audit.length}`; }
+  if (t.name === "list") { const n = parseList(t.value).filter(p => p.email).length; $("#listCount").textContent = n ? `${n} ${n === 1 ? "person" : "people"} recognized.` : "Name and email separated by a comma or tab. A bare email works too."; }
+});
+document.addEventListener("change", async e => {
+  const t = e.target;
+  if (t.id === "fc") { setQuery("c", t.value); drawList(); }
+  if (t.id === "fs") { setQuery("s", t.value); drawList(); }
+  if (t.id === "fr") { setQuery("r", t.value); drawList(); }
+  if (t.id === "fp") { setQuery("p", t.checked ? "1" : ""); drawList(); }
+  if (t.id === "fv") { setQuery("v", t.value); drawList(); }
+  if (t.name === "role" && t.closest("#formAdd")) $("#roomLabel").textContent = t.value === "instructor" ? "Classroom they teach" : "Classroom";
+  if (t.id === "roleSel") { const p = personOf(t.dataset.uid), role = t.value;
+    if (!await confirmDialog({ title: `Make ${p.name} ${role === "admin" ? "an admin" : role === "instructor" ? "an instructor" : "a student"}?`, body: role === "admin" ? "Admins can see every student, change settings and manage other staff." : role === "instructor" ? "Instructors see only the classrooms they are assigned to teach." : "They lose access to this dashboard.", action: "Change role" })) { t.value = p.role; return; }
+    await act(() => api(`/admin/users/${p.uid}`, { method: "PATCH", body: { role } }), "Role changed"); if ($("#drawer").open && personOf(p.uid)) personDrawer(p.uid); }
+  if (t.name === "cid" && t.closest("#formRooms")) { const f = t.closest("form");
+    await act(() => api(`/admin/users/${f.dataset.uid}`, { method: "PATCH", body: { classes: $$('input[name="cid"]:checked', f).map(x => x.value) } }), "Classrooms updated"); }
+});
+document.addEventListener("submit", e => {
+  const f = e.target; e.preventDefault();
+  const v = n => (f.elements[n] ? f.elements[n].value.trim() : "");
+  if (f.id === "formClass") submitting(f, async () => {
+    if (!v("name")) throw new Error("Give the classroom a name.");
+    const body = { name: v("name"), description: v("description"), budget: readBudget(f) }, cid = f.dataset.cid;
+    if (cid && isAdmin()) body.instructors = $$('input[name="inst"]:checked', f).map(x => x.value);
+    const out = await api(cid ? `/admin/classes/${cid}` : "/admin/classes", { method: cid ? "PATCH" : "POST", body });
+    closeDialog("modal"); await load(true); toast(cid ? "Classroom saved" : `${out.class.name} created — join code ${out.class.code}`);
+    if (!cid) go(`class/${out.class.cid}`);
+  });
+  if (f.id === "formTeam") submitting(f, async () => {
+    const picked = $$('input[name="mem"]:checked', f).map(x => x.value), tid = f.dataset.tid;
+    if (!v("name")) throw new Error("Give the team a name.");
+    if (!picked.length) throw new Error("Pick at least one student.");
+    if (picked.length > 5) throw new Error("A team has at most 5 people.");
+    if (tid) { const was = D.teams.find(x => x.tid === tid).members;
+      await api(`/admin/teams/${tid}`, { method: "PATCH", body: { name: v("name"), add: picked.filter(u => !was.includes(u)), remove: was.filter(u => !picked.includes(u)) } }); }
+    else await api("/admin/teams", { body: { name: v("name"), cid: f.dataset.cid, members: picked } });
+    closeDialog("modal"); await load(true); toast(tid ? "Team saved" : "Team created");
+  });
+  if (f.id === "formAdd") submitting(f, async () => {
+    const role = v("role") || "student", classes = v("cid") ? [v("cid")] : [];
+    let created = [], errors = [];
+    if (UI.addMode === "one") {
+      if (!v("name") || !v("email")) throw new Error("Enter a name and an email.");
+      created = [await api("/admin/users", { body: { name: v("name"), email: v("email"), role, classes } })];
+    } else {
+      const lines = parseList(f.elements.list.value), people = lines.filter(p => p.email);
+      if (!people.length) throw new Error("No email addresses found. Put one person per line.");
+      ({ created, errors } = await api("/admin/users/bulk", { body: { people, classes } }));
+      errors = errors.concat(lines.filter(p => !p.email).map(p => ({ email: p.name, error: "No email address on this line." })));
+    }
+    await load(true); linksDialog(created, errors);
+  });
+  if (f.id === "formBudget") (async () => {
+    const out = await act(() => api(`/admin/users/${f.dataset.uid}`, { method: "PATCH", body: { budget: readBudget(f) } }), "Allowance saved");
+    if (out && $("#drawer").open) personDrawer(f.dataset.uid);
+  })();
+  if (f.id === "formFb") submitting(f, async () => {
+    if (!v("text")) throw new Error("Write a note first.");
+    await api(`/admin/runs/${f.dataset.run}/feedback`, { body: { text: v("text") } });
+    await load(true); toast("Feedback sent"); runDrawer(f.dataset.run);
+  });
+  if (f.id === "formAnn") submitting(f, async () => {
+    if (!v("title") || !v("text")) throw new Error("Add a title and message.");
+    await api("/admin/announcements", { body: { title: v("title"), text: v("text"), cid: v("cid") } });
+    await load(true); toast("Announcement posted");
+  });
+  if (f.id === "formEditAnn") submitting(f, async () => {
+    if (!v("title") || !v("text")) throw new Error("Add a title and message.");
+    await api(`/admin/announcements/${f.dataset.id}`, { method: "PATCH", body: { title: v("title"), text: v("text"), cid: v("cid") } });
+    closeDialog("modal"); await load(true); toast("Announcement updated");
+  });
+  if (f.id === "formNotes") submitting(f, async () => {
+    await api(`/admin/users/${f.dataset.uid}`, { method: "PATCH", body: { notes: f.elements.notes.value } });
+    await load(true); toast("Notes saved");
+  });
+  if (f.id === "formBulkClass") submitting(f, async () => { closeDialog("modal"); await runBulk(f.dataset.mode, { cid: v("cid") }); });
+  if (f.id === "formBulkBudget") submitting(f, async () => { const b = readBudget(f); closeDialog("modal"); await runBulk("budget", { budget: b }); });
+  if (f.id === "formOrg") submitting(f, async () => {
+    await api("/admin/settings", { method: "PATCH", body: { name: v("name"), tagline: v("tagline"), support_email: v("support_email"), logo_url: v("logo_url") } });
+    await load(true); toast("Organization saved");
+  });
+  if (f.id === "formLimits") submitting(f, async () => {
+    await api("/admin/settings", { method: "PATCH", body: { token_budget: Math.max(0, Math.round(+v("token_budget") || 0)), runs_per_day: Math.max(0, Math.round(+v("runs_per_day") || 0)), monthly_cap: Math.max(0, Math.round(+v("monthly_cap") || 0)), email_domain: v("email_domain"), self_join: f.elements.self_join.checked } });
+    await load(true); toast("Limits saved");
+  });
+});
+["mouseover", "mouseout", "focusin", "focusout"].forEach(ev => document.addEventListener(ev, e => { if ($("#chart")) chartTip(e); }));
+window.addEventListener("hashchange", () => { ["drawer", "modal", "pal"].forEach(closeDialog); render(); window.scrollTo(0, 0); });
+window.addEventListener("focus", () => { if (D && Date.now() - loadedAt > 90000 && !document.querySelector("dialog[open]")) load(true); });
+try { if (localStorage.getItem("lacuna-theme") === "light") { document.body.classList.add("light"); $("#themeBtn").textContent = "Dark theme"; } } catch {}
+$("#orgName").textContent = ORG.name;
+load(true);
+</script>
+</body>
+</html>

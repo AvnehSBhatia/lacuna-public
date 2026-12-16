@@ -1,0 +1,26 @@
+.venv
+runs
+.arxiv_cache
+tests
+.env
+e.txt
+guardrails.json
+lacuna/static/mock-*.html
+lacuna/static/legacy-dashboard.html
+# local data and media that must not ship in the function bundle
+orgdata
+telemetry
+analysis
+autoresearch
+launch
+launch-video
+scripts
+.pytest_cache
+build_done.txt
+mcp_server_stub.py
+lacuna/mcp
+lacuna/USAGE_PATCH_NOTES.md
+# benchmark, paper and docs are not part of the app
+eval
+paper_coling
+docs

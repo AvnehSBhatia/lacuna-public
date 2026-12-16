@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#131110">
+<title>Lacuna — research ideation engine</title>
+<meta name="description" content="Lacuna turns a vague research interest into one rigorous, falsifiable proposal. It reads arXiv and OpenAlex, generates directions through ten lenses, checks each chosen idea for prior work, and drafts a pre-registered bet, with you steering every step.">
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #131110; --tx: #F2EBE0; --tx2: #B3A897; --tx3: #A89C8C;
+    --or: #E9B45B; --or2: #F4C97D; --or-ink: #221807;
+    --glass: rgba(255, 250, 240, 0.06); --gline: rgba(255, 243, 220, 0.17);
+    --paper: #F6EFE3; --paper2: #EFE6D4; --ink: #22201C; --ink2: #6B6154; --burnt: #C2622F;
+    --r: 5px;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--tx); overflow-x: clip;
+    font: 16px/1.6 "Inter Tight", -apple-system, "Segoe UI", sans-serif;
+    touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  ::selection { background: #E9B45B55; }
+  a { color: inherit; }
+  button, a { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--or); outline-offset: 3px; border-radius: 3px; }
+  .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+  .skip { position: fixed; left: 14px; top: -60px; z-index: 99; background: var(--or); color: var(--or-ink);
+    padding: 9px 16px; border-radius: var(--r); font-weight: 600; text-decoration: none; transition: top .2s; }
+  .skip:focus-visible { top: 14px; }
+
+  /* ---------- nav ---------- */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; align-items: center;
+    gap: 26px; padding: max(14px, env(safe-area-inset-top)) max(26px, env(safe-area-inset-right))
+      14px max(26px, env(safe-area-inset-left)); background: rgba(19,17,16,.78);
+    backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5);
+    border-bottom: 1px solid var(--gline); }
+  .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+    font-weight: 600; letter-spacing: .3em; font-size: 14px; color: var(--tx); }
+  .logo .by { font-weight: 400; letter-spacing: .02em; font-size: 12.5px; color: var(--tx3);
+    margin-left: 2px; text-transform: none; }
+  .logo svg { display: block; }
+  .navlinks { display: flex; gap: 22px; margin-left: auto; align-items: center; }
+  .navlinks a { text-decoration: none; color: var(--tx2); font-size: 14.5px; padding: 6px 2px; }
+  .navlinks a:hover { color: var(--tx); }
+  .cta { background: rgba(233,180,91,.92); color: var(--or-ink) !important; font-weight: 600;
+    padding: 9px 18px !important; border-radius: var(--r); border: 1px solid rgba(255,235,199,.5); }
+  .cta:hover { background: var(--or2); }
+  .burger { display: none; margin-left: auto; background: none; border: 1px solid var(--gline);
+    border-radius: var(--r); padding: 8px 10px; }
+  .burger svg { display: block; }
+  #mmenu { display: none; }
+  @media (max-width: 780px) {
+    .navlinks { display: none; }
+    .burger { display: block; }
+    #mmenu.open { display: flex; position: fixed; inset: 0; z-index: 49; flex-direction: column;
+      justify-content: center; align-items: center; gap: 8px; background: rgba(19,17,16,.94);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      overscroll-behavior: contain; }
+    #mmenu a { text-decoration: none; color: var(--tx); font-size: 24px; font-weight: 600; padding: 12px 24px; }
+    #mmenu .cta { margin-top: 14px; font-size: 18px; }
+  }
+
+  /* ---------- hero ---------- */
+  header { position: relative; min-height: 100svh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; padding: 110px 22px 70px; }
+  #heroShader { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .scrim { position: absolute; inset: 0; background:
+    radial-gradient(ellipse at 50% 42%, transparent 0%, rgba(19,17,16,.55) 62%, rgba(19,17,16,.92) 100%); }
+  .hwrap { position: relative; max-width: 780px; }
+  .bh { position: relative; width: 118px; height: 118px; margin: 0 auto 34px; }
+  .bh .band { position: absolute; left: -78%; right: -78%; top: 50%; height: 34px;
+    transform: translateY(-50%) rotate(-14deg);
+    background: radial-gradient(ellipse 62% 100% at 50% 50%, #FFF3DCD9 0%, #E8A85F80 40%, #83201F2E 68%, transparent 84%);
+    filter: blur(6px); animation: bhBreathe 6s ease-in-out infinite; }
+  .bh .disc { position: absolute; inset: 10px; border-radius: 50%; background: #0A0908;
+    box-shadow: 0 0 0 2px #FFF3DCD9, 0 0 24px 4px #FFEBC780, 0 0 70px 18px #C2622F40;
+    animation: bhGlow 6s ease-in-out infinite; }
+  .bh .slash { position: absolute; left: -12px; right: -12px; top: 50%; height: 4px;
+    transform: translateY(-50%) rotate(-14deg); border-radius: 3px;
+    background: linear-gradient(90deg, transparent, #FFF6E3 20%, #FFF6E3 80%, transparent);
+    box-shadow: 0 0 14px 2px #FFEBC766; }
+  /* gravitational lensing: the far side of the disk bends over the top and
+     under the bottom of the sphere — two masked conic arcs in the disk plane */
+  .bh .arcT { position: absolute; inset: -10px; border-radius: 50%;
+    transform: rotate(-14deg);
+    -webkit-mask: radial-gradient(closest-side, transparent 68%, #000 78% 90%, transparent 96%);
+    mask: radial-gradient(closest-side, transparent 68%, #000 78% 90%, transparent 96%);
+    background: conic-gradient(from 180deg, transparent 16%,
+      #E9B45B99 34%, #FFF6E3F5 50%, #E9B45B99 66%, transparent 84%);
+    filter: blur(1.4px) drop-shadow(0 0 11px #FFEBC7AA); }
+  .bh .arcB { position: absolute; inset: -4px; border-radius: 50%;
+    transform: rotate(-14deg);
+    -webkit-mask: radial-gradient(closest-side, transparent 76%, #000 84% 90%, transparent 95%);
+    mask: radial-gradient(closest-side, transparent 76%, #000 84% 90%, transparent 95%);
+    background: conic-gradient(from 0deg, transparent 30%,
+      #C2622F55 42%, #E9B45B77 50%, #C2622F55 58%, transparent 70%);
+    filter: blur(1.8px); opacity: .55; }
+  @keyframes bhBreathe { 50% { opacity: .72; filter: blur(12px); } }
+  @keyframes bhGlow {
+    50% { box-shadow: 0 0 0 2px #FFF3DCD9, 0 0 30px 6px #FFEBC796, 0 0 92px 26px #C2622F52; } }
+  @media (prefers-reduced-motion: reduce) { .bh .band, .bh .disc { animation: none; } }
+  h1 { font-size: clamp(38px, 6.4vw, 66px); line-height: 1.04; font-weight: 650; letter-spacing: -0.022em;
+    text-shadow: 0 2px 26px rgba(10,9,8,.85); text-wrap: balance; }
+  .sub { margin: 22px auto 0; max-width: 560px; color: #D9CFC0; font-size: clamp(16px, 2.2vw, 19px);
+    text-shadow: 0 1px 14px rgba(10,9,8,.95), 0 0 34px rgba(10,9,8,.8); }
+  .heroctas { margin-top: 34px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .go { display: inline-block; background: rgba(233,180,91,.92); color: var(--or-ink); font-weight: 650;
+    text-decoration: none; padding: 15px 30px; border-radius: var(--r); font-size: 17px;
+    border: 1px solid rgba(255,235,199,.5); min-height: 44px; }
+  .go:hover { background: var(--or2); }
+  .ghostbtn { display: inline-block; color: var(--tx); text-decoration: none; padding: 15px 26px;
+    border-radius: var(--r); border: 1px solid var(--gline); background: var(--glass);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); font-size: 17px; }
+  .ghostbtn:hover { border-color: rgba(255,243,220,.34); }
+  .stats { position: relative; margin-top: 58px; display: flex; gap: 0; justify-content: center; flex-wrap: wrap;
+    border: 1px solid var(--gline); border-radius: var(--r); background: var(--glass);
+    backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); }
+  .stat { flex: 1 1 0; min-width: 150px; padding: 18px 26px; text-align: center; }
+  .stat + .stat { border-left: 1px solid var(--gline); }
+  .stat b { display: block; font-size: 26px; line-height: 1.2; font-weight: 650; color: var(--or);
+    font-variant-numeric: tabular-nums; margin-bottom: 2px; }
+  .stat span { font-size: 12.5px; color: var(--tx2); letter-spacing: .06em; white-space: nowrap; }
+  @media (max-width: 640px) { .stat { min-width: 46%; padding: 14px 10px; }
+    .stat:nth-child(3) { border-left: none; border-top: 1px solid var(--gline); }
+    .stat:nth-child(4) { border-top: 1px solid var(--gline); } }
+
+  /* ---------- shared section chrome ---------- */
+  section { padding: 96px 22px; scroll-margin-top: 58px; }
+  .in { max-width: 1020px; margin: 0 auto; }
+  .kick { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--burnt); }
+  section.dark .kick { color: var(--or); }
+  h2 { font-size: clamp(28px, 4.4vw, 44px); font-weight: 650; letter-spacing: -0.018em;
+    line-height: 1.1; margin: 0 0 14px; text-wrap: balance; }
+  .lead { max-width: 640px; color: var(--tx2); font-size: 17px; }
+  .cream { background: var(--paper); color: var(--ink); }
+  .cream .lead { color: var(--ink2); }
+  .cream h2 { color: var(--ink); }
+
+  /* ---------- line art: draw-on-scroll ---------- */
+  .draw path, .draw circle, .draw line, .draw rect, .draw polyline {
+    fill: none; stroke-dasharray: 130; stroke-dashoffset: 130;
+    transition: stroke-dashoffset 1.4s cubic-bezier(.3,.7,.2,1); }
+  .draw.on path, .draw.on circle, .draw.on line, .draw.on rect, .draw.on polyline { stroke-dashoffset: 0; }
+  .gatesvg rect { fill: #2A2118; }
+  .draw .gnum { opacity: 0; transition: opacity .9s ease .8s; }
+  .draw.on .gnum { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .draw .gnum { opacity: 1; transition: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .draw path, .draw circle, .draw line, .draw rect, .draw polyline { stroke-dashoffset: 0; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ---------- how it works ---------- */
+  .steps { position: relative; margin-top: 46px; display: grid; grid-template-columns: 64px 1fr; gap: 0 26px; }
+  .spine { grid-column: 1; grid-row: 1 / span 6; justify-self: center; width: 64px; }
+  .step { grid-column: 2; padding: 20px 0 34px; max-width: 640px; }
+  .step h3 { font-size: 21px; font-weight: 650; letter-spacing: -0.01em; }
+  .step .n { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--burnt); letter-spacing: .1em; }
+  .step p { color: var(--ink2); margin-top: 6px; font-size: 15.5px; }
+  @media (max-width: 640px) { .steps { grid-template-columns: 34px 1fr; gap: 0 16px; } .spine { width: 34px; } }
+
+  /* ---------- rigor ---------- */
+  .gatesvg { display: block; width: 100%; max-width: 860px; margin: 40px auto 8px; height: auto; }
+  .gatelist { margin-top: 30px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .gate { border: 1px solid var(--gline); border-radius: var(--r); padding: 18px; background: var(--glass);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .gate b { display: block; font-size: 15.5px; margin-bottom: 5px; }
+  .gate p { font-size: 13.8px; color: var(--tx2); }
+  @media (max-width: 880px) { .gatelist { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .gatelist { grid-template-columns: 1fr; } }
+  .skel { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .skel code { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; padding: 6px 11px;
+    border: 1px solid var(--gline); border-radius: var(--r); color: var(--tx2); }
+  .auditnote { margin-top: 26px; color: var(--tx2); font-size: 15.5px; max-width: 620px; }
+  .auditnote b { color: var(--or); }
+
+  /* ---------- memory ---------- */
+  .memgrid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 50px; align-items: center; margin-top: 20px; }
+  .memgrid svg { width: 100%; height: auto; display: block; }
+  .mempts { display: grid; gap: 18px; margin-top: 26px; }
+  .mempt b { display: block; font-size: 16.5px; }
+  .mempt p { color: var(--ink2); font-size: 15px; margin-top: 3px; }
+  @media (max-width: 820px) { .memgrid { grid-template-columns: 1fr; } }
+
+  /* ---------- faq ---------- */
+  .faq { margin-top: 34px; max-width: 720px; }
+  .faq details { border: 1px solid var(--gline); border-radius: var(--r); background: var(--glass);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); margin-bottom: 10px; }
+  .faq summary { cursor: pointer; padding: 17px 20px; font-weight: 600; font-size: 15.5px; list-style: none;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: var(--or); font-size: 20px; font-weight: 400; }
+  .faq details[open] summary::after { content: "–"; }
+  .faq details p { padding: 0 20px 17px; color: var(--tx2); font-size: 14.8px; }
+
+  /* ---------- dictionary ---------- */
+  .dict { padding: 72px 22px 84px; }
+  .dictin { max-width: 560px; }
+  .dword { font-size: 34px; font-weight: 650; letter-spacing: -0.01em; }
+  .dpron { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13.5px;
+    color: var(--tx3); margin-top: 6px; }
+  .dpron i { font-style: italic; }
+  .dsenses { margin: 18px 0 0 1.2em; display: grid; gap: 10px; }
+  .dsenses li { color: var(--tx2); font-size: 15.5px; padding-left: 6px; }
+  .dsenses li::marker { color: var(--tx3); font-family: "IBM Plex Mono", monospace; font-size: 12px; }
+  .dtag { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: .06em;
+    color: var(--or); margin-right: 6px; }
+
+  /* ---------- footer ---------- */
+  footer { border-top: 1px solid var(--gline);
+    padding: 46px max(26px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom))
+      max(26px, env(safe-area-inset-left)); }
+  .fin { max-width: 1020px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 26px; align-items: center; }
+  .flinks { display: flex; gap: 22px; flex-wrap: wrap; margin-left: auto; }
+  .flinks a { color: var(--tx2); text-decoration: none; font-size: 14px; }
+  .flinks a:hover { color: var(--tx); }
+  .fmeta { max-width: 1020px; margin: 22px auto 0; color: var(--tx3); font-size: 13px;
+    display: flex; gap: 18px; flex-wrap: wrap; }
+
+  /* text entrance (JS-gated: visible by default) */
+  html.anim .rise { opacity: 0; transform: translateY(18px); }
+  html.anim .rise.on { opacity: 1; transform: none; transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav aria-label="Main">
+  <a class="logo" href="/" aria-label="Lacuna home">
+    <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="17" fill="#0A0908" stroke="#FFF3DC" stroke-width="3"/>
+      <rect x="4" y="29.4" width="56" height="4.6" rx="2.3" fill="#FFF6E3" transform="rotate(-14 32 32)"/>
+    </svg>
+    LACUNA <span class="by">by Exea Labs</span>
+  </a>
+  <div class="navlinks">
+    <a href="#how">How it works</a>
+    <a href="#rigor">Rigor</a>
+    <a href="#memory">Memory</a>
+    <a href="#faq">FAQ</a>
+    <a class="cta" href="/app">Open Lacuna →</a>
+  </div>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu">
+    <svg width="20" height="16" viewBox="0 0 20 16" aria-hidden="true"><path d="M1 2h18M1 8h18M1 14h18" stroke="#F2EBE0" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+</nav>
+<div id="mmenu" role="dialog" aria-modal="true" aria-label="Menu">
+  <a href="#how">How it works</a>
+  <a href="#rigor">Rigor</a>
+  <a href="#memory">Memory</a>
+  <a href="#faq">FAQ</a>
+  <a class="cta" href="/app">Open Lacuna →</a>
+</div>
+
+<main id="main">
+<header>
+  <canvas id="heroShader" aria-hidden="true"></canvas>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="hwrap">
+    <div class="bh" aria-hidden="true"><span class="band"></span><span class="disc"></span><span class="arcB"></span><span class="arcT"></span><span class="slash"></span></div>
+    <h1 class="rise">Find the gap worth working&nbsp;on.</h1>
+    <p class="sub rise">Lacuna takes a vague research interest, reads the literature around it on arXiv
+      and OpenAlex, and walks you to one falsifiable proposal. You steer every step.</p>
+    <div class="heroctas rise">
+      <a class="go" href="/app">Start a run →</a>
+      <a class="ghostbtn" href="#rigor">What makes it rigorous</a>
+    </div>
+    <div class="stats rise" role="group" aria-label="Live statistics" aria-live="polite">
+      <div class="stat"><b id="stPapers">991</b><span>papers indexed</span></div>
+      <div class="stat"><b id="stGuard">22</b><span>guardrails learned</span></div>
+      <div class="stat"><b id="stRuns">—</b><span>runs started</span></div>
+      <div class="stat"><b id="stProps">—</b><span>proposals drafted</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="how" class="cream">
+  <div class="in">
+    <h2 class="rise">Six steps, and nothing runs without you.</h2>
+    <p class="lead rise">Every stage produces something you can read, edit, or strike out before the
+      next one starts.</p>
+    <div class="steps">
+      <svg class="spine draw" viewBox="0 0 64 900" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+        <path d="M32 26 V 874" stroke="#C2622F" stroke-width="2" pathLength="130"/>
+        <circle cx="32" cy="46"  r="9" stroke="#22201C" stroke-width="2" pathLength="130"/>
+        <circle cx="32" cy="206" r="9" stroke="#22201C" stroke-width="2" pathLength="130"/>
+        <circle cx="32" cy="366" r="9" stroke="#22201C" stroke-width="2" pathLength="130"/>
+        <circle cx="32" cy="526" r="9" stroke="#22201C" stroke-width="2" pathLength="130"/>
+        <circle cx="32" cy="686" r="9" stroke="#22201C" stroke-width="2" pathLength="130"/>
+        <circle cx="32" cy="846" r="9" stroke="#C2622F" stroke-width="2.5" pathLength="130"/>
+      </svg>
+      <div class="step rise"><span class="n">01</span><h3>Ask</h3>
+        <p>Type the interest as vaguely as you actually hold it. Lacuna proposes the angles:
+          subtopics you can rewrite, delete, or add to before anything is searched.</p></div>
+      <div class="step rise"><span class="n">02</span><h3>Read</h3>
+        <p>It searches arXiv across your angles, filters keyword impostors with embeddings and an
+          LLM screen, and picks ten papers that each take a distinct approach.
+          Strike any paper and the slot refills.</p></div>
+      <div class="step rise"><span class="n">03</span><h3>Diverge</h3>
+        <p>Each paper is pushed through ten ideation lenses while your original question stays in
+          frame, so the ideas serve your question instead of drifting toward the papers. You watch
+          the model think, token by token.</p></div>
+      <div class="step rise"><span class="n">04</span><h3>Converge</h3>
+        <p>The directions are clustered by embedding and ranked on six factors, with fit to your
+          question weighted double. You swipe through the top ten and pick one.</p></div>
+      <div class="step rise"><span class="n">05</span><h3>Verify</h3>
+        <p>A deep dive retrieves the closest existing work and issues a novelty verdict. If
+          retrieval failed, confidence is forced low, because a failed search is not evidence
+          of novelty.</p></div>
+      <div class="step rise"><span class="n">06</span><h3>Commit</h3>
+        <p>The surviving idea is drafted as a pre-registered bet: a claim, a kill condition, and a
+          plan that fits your real budget and timeline.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="rigor" class="dark">
+  <div class="in">
+    <h2 class="rise">A proposal is a pre-registered bet.</h2>
+    <p class="lead rise">Before a single section is written, the idea has to survive six constraint
+      gates, run in order. A failed gate shrinks the idea, and the smaller version is checked
+      against all six again; anything it still fails is written into the proposal as a risk.</p>
+    <svg class="gatesvg draw" viewBox="0 0 860 120" aria-hidden="true">
+      <path d="M10 60 H 850" stroke="#7E7466" stroke-width="1.5" pathLength="130"/>
+      <rect x="40"  y="30" width="90" height="60" rx="5" stroke="#E9B45B" stroke-width="2" pathLength="130"/>
+      <rect x="170" y="30" width="90" height="60" rx="5" stroke="#E9B45B" stroke-width="2" pathLength="130"/>
+      <rect x="300" y="30" width="90" height="60" rx="5" stroke="#E9B45B" stroke-width="2" pathLength="130"/>
+      <rect x="430" y="30" width="90" height="60" rx="5" stroke="#E9B45B" stroke-width="2" pathLength="130"/>
+      <rect x="560" y="30" width="90" height="60" rx="5" stroke="#E9B45B" stroke-width="2" pathLength="130"/>
+      <rect x="690" y="30" width="90" height="60" rx="5" stroke="#E9B45B" stroke-width="2" pathLength="130"/>
+      <path d="M820 48 l14 12 l-14 12" stroke="#F2EBE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" pathLength="130"/>
+      <g class="gnum" fill="#B3A897" font-family="IBM Plex Mono, monospace" font-size="17" text-anchor="middle">
+        <text x="85"  y="66">1</text><text x="215" y="66">2</text><text x="345" y="66">3</text>
+        <text x="475" y="66">4</text><text x="605" y="66">5</text><text x="735" y="66">6</text>
+      </g>
+    </svg>
+    <div class="gatelist">
+      <div class="gate rise"><b>Resource reality</b><p>Does the method fit the stated budget, hardware, and hours, with arithmetic to show it?</p></div>
+      <div class="gate rise"><b>Falsifiability</b><p>Is there a numeric claim that a specific result would kill?</p></div>
+      <div class="gate rise"><b>Method fit</b><p>Does the technique actually address the mechanism the claim depends on?</p></div>
+      <div class="gate rise"><b>Non-circular evaluation</b><p>Is the thing being measured independent of the thing being optimized?</p></div>
+      <div class="gate rise"><b>Dependency decoupling</b><p>Can the riskiest component fail without taking the whole project down?</p></div>
+      <div class="gate rise"><b>Timeline honesty</b><p>Does week one start with the riskiest step, not the easiest?</p></div>
+    </div>
+    <p class="auditnote rise">The draft is then self-audited against <b>15 items, scored 0–2</b>. The
+      total is printed in the proposal header, out of 30. Four items are disqualifying: fail one and
+      the draft is rewritten before you ever see it.</p>
+    <div class="skel rise" aria-label="Proposal sections">
+      <code>claim</code><code>kill_condition</code><code>why_not_already_done</code><code>method</code>
+      <code>resources</code><code>data</code><code>evaluation</code><code>baselines</code>
+      <code>risks</code><code>timeline</code><code>expected_findings</code>
+    </div>
+  </div>
+</section>
+
+<section id="memory" class="cream">
+  <div class="in">
+    <h2 class="rise">It gets faster and stricter the more it's used.</h2>
+    <div class="memgrid">
+      <div>
+        <div class="mempts">
+          <div class="mempt rise"><b>A growing paper corpus</b>
+            <p>Every paper any run touches is embedded and indexed locally. New runs pull semantic
+              matches from this corpus with no network calls and no rate limits, then merge them
+              with fresh arXiv results. If arXiv is unreachable, the corpus can carry a run alone.</p></div>
+          <div class="mempt rise"><b>Guardrails distilled from real reviews</b>
+            <p>Paste an outside review of any proposal and Lacuna revises it. When classroom staff
+              paste one, Lacuna also extracts its domain-general failure modes, strips their subject
+              matter, and adds them to the rules every later draft follows, in every field. A battery
+              review makes the next aerodynamics proposal better.</p></div>
+          <div class="mempt rise"><b>Caches at every layer</b>
+            <p>arXiv queries are cached on disk with stale-fallback, embeddings are computed once
+              per paper, and pages are served from memory. Repeat topics run in seconds.</p></div>
+        </div>
+      </div>
+      <svg class="draw" viewBox="0 0 360 320" aria-hidden="true">
+        <path d="M180 160 L 70 60"   stroke="#C2622F" stroke-width="1.4" pathLength="130"/>
+        <path d="M180 160 L 300 74"  stroke="#C2622F" stroke-width="1.4" pathLength="130"/>
+        <path d="M180 160 L 60 240"  stroke="#C2622F" stroke-width="1.4" pathLength="130"/>
+        <path d="M180 160 L 292 250" stroke="#C2622F" stroke-width="1.4" pathLength="130"/>
+        <path d="M70 60 L 300 74"    stroke="#22201C" stroke-width="1" opacity=".35" pathLength="130"/>
+        <path d="M60 240 L 292 250"  stroke="#22201C" stroke-width="1" opacity=".35" pathLength="130"/>
+        <path d="M70 60 L 60 240"    stroke="#22201C" stroke-width="1" opacity=".35" pathLength="130"/>
+        <circle cx="180" cy="160" r="14" stroke="#22201C" stroke-width="2.4" pathLength="130"/>
+        <circle cx="70"  cy="60"  r="9"  stroke="#22201C" stroke-width="2" pathLength="130"/>
+        <circle cx="300" cy="74"  r="9"  stroke="#22201C" stroke-width="2" pathLength="130"/>
+        <circle cx="60"  cy="240" r="9"  stroke="#22201C" stroke-width="2" pathLength="130"/>
+        <circle cx="292" cy="250" r="9"  stroke="#22201C" stroke-width="2" pathLength="130"/>
+        <path d="M180 160 m -6 0 a 6 6 0 1 0 12 0 a 6 6 0 1 0 -12 0" stroke="#C2622F" stroke-width="2" pathLength="130"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="dark">
+  <div class="in">
+    <h2 class="rise">Common questions.</h2>
+    <div class="faq rise">
+      <details><summary>Where do the papers come from?</summary>
+        <p>arXiv's public API, paced to their three-second rule and cached locally. Every paper
+          Lacuna ever sees also joins a persistent semantic index, so retrieval deepens with use.</p></details>
+      <details><summary>Will it just agree that my idea is novel?</summary>
+        <p>No. The novelty verdict is anchored to the closest retrieved work, and if fewer than
+          five related papers could be retrieved the confidence is forced to Low. A failed search
+          counts as missing evidence, never as proof of a gap.</p></details>
+      <details><summary>How is the proposal kept honest?</summary>
+        <p>Six constraint gates run before drafting and shrink the idea when it fails one; the
+          draft is then audited against fifteen failure modes with the score printed in the header.
+          Budgets come from your stated level, Colab-tier through A100-hours.</p></details>
+      <details><summary>What do I control?</summary>
+        <p>Everything advances one step at a time. Angles are editable chips, papers can be struck
+          and refilled, direction text is rewritable, and drafting never starts until you have
+          picked a direction and seen its novelty verdict.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="dict dark" aria-label="Definition">
+  <div class="in dictin">
+    <div class="dword">la·cu·na</div>
+    <div class="dpron">/ləˈkjuːnə/ · <i>noun</i> · plural <i>lacunae</i></div>
+    <ol class="dsenses">
+      <li>An unfilled space; a gap.</li>
+      <li><span class="dtag">microscopy</span> A space visible between cells, allowing free passage of light.</li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="fin">
+    <a class="logo" href="/" aria-label="Lacuna home">
+      <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="17" fill="#0A0908" stroke="#FFF3DC" stroke-width="3"/>
+        <rect x="4" y="29.4" width="56" height="4.6" rx="2.3" fill="#FFF6E3" transform="rotate(-14 32 32)"/>
+      </svg>
+      LACUNA
+    </a>
+    <div class="flinks">
+      <a href="/app">Open Lacuna</a>
+      <a href="#how">How it works</a>
+      <a href="#rigor">Rigor</a>
+      <a href="#faq">FAQ</a>
+      <a href="mailto:info@exealabs.org">info@exealabs.org</a>
+    </div>
+  </div>
+  <div class="fmeta">
+    <span>© <span id="yr">2026</span> Lacuna</span>
+    <span>Paper metadata from <a href="https://arxiv.org" style="color:inherit">arXiv.org</a></span>
+    <span>Free beta · runs and usage are recorded to improve Lacuna</span>
+  </div>
+</footer>
+
+<script src="/static/shader.js"></script>
+<script>
+(function () {
+  var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (window.initShader) {
+    try { initShader(document.getElementById("heroShader"),
+      { saturation: 0.88, brightness: -0.1, grain: 0.07, timeScale: reduced ? 0 : 0.5 }); } catch (e) {}
+  }
+
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  // Live stats; baked numbers stay if the fetch fails.
+  fetch("/api/stats").then(function (r) { return r.json(); }).then(function (s) {
+    var set = function (id, v) { if (typeof v === "number") document.getElementById(id).textContent = v.toLocaleString(); };
+    set("stPapers", s.papers_indexed); set("stGuard", s.guardrails_learned);
+    set("stRuns", s.runs); set("stProps", s.proposals);
+  }).catch(function () {
+    document.getElementById("stRuns").parentNode.style.display = "none";
+    document.getElementById("stProps").parentNode.style.display = "none";
+  });
+
+  // Mobile menu.
+  var burger = document.getElementById("burger"), menu = document.getElementById("mmenu");
+  function setMenu(open) {
+    menu.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    document.body.style.overflow = open ? "hidden" : "";
+    if (open) {
+      var first = menu.querySelector("a");
+      if (first) first.focus();
+    } else {
+      burger.focus();
+    }
+  }
+  burger.addEventListener("click", function () { setMenu(!menu.classList.contains("open")); });
+  menu.addEventListener("click", function (e) {
+    if (e.target.tagName === "A" || e.target === menu) setMenu(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (!menu.classList.contains("open")) return;
+    if (e.key === "Escape") { e.preventDefault(); setMenu(false); return; }
+    if (e.key !== "Tab") return;
+    var links = [].slice.call(menu.querySelectorAll("a"));
+    if (!links.length) return;
+    var i = links.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); links[links.length - 1].focus(); }
+    else if (!e.shiftKey && i === links.length - 1) { e.preventDefault(); links[0].focus(); }
+  });
+
+  // Scroll-drawn line art + text rises. Content is visible by default; the
+  // hidden start state only exists once we know we'll animate it in.
+  if (!reduced && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("anim");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        if (el.classList.contains("rise")) {
+          var sibs = el.parentNode ? [].slice.call(el.parentNode.children).filter(function (c) {
+            return c.classList && c.classList.contains("rise"); }) : [el];
+          var idx = Math.max(0, sibs.indexOf(el));
+          setTimeout(function () { el.classList.add("on"); }, Math.min(idx * 90, 450));
+        } else {
+          el.classList.add("on");
+        }
+        io.unobserve(el);
+      });
+    }, { threshold: 0.25, rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".draw, .rise").forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll(".draw").forEach(function (el) { el.classList.add("on"); });
+  }
+})();
+
+// Beta funnel: which CTA converts a visit into a run.
+(function () {
+  const send = (e, props) => {
+    const body = JSON.stringify({ events: [Object.assign({ e }, props || {})] });
+    if (navigator.sendBeacon) navigator.sendBeacon("/api/t", new Blob([body], { type: "application/json" }));
+    else fetch("/api/t", { method: "POST", headers: { "content-type": "application/json" }, body }).catch(() => {});
+  };
+  send("land", { ref: document.referrer.slice(0, 80), vw: innerWidth,
+    qs: location.search.slice(0, 120), lang: navigator.language });
+  document.querySelectorAll('a[href="/app"]').forEach(a =>
+    a.addEventListener("click", () => send("cta", { where: a.className || a.textContent.slice(0, 24) })));
+  document.addEventListener("click", (ev) => {
+    const s = ev.target.closest && ev.target.closest(".faq summary");
+    if (s) send("faq", { q: s.textContent.trim().slice(0, 60) });
+  }, true);
+})();
+</script>
+<script>
+  // Vercel Web Analytics + Speed Insights: served by the platform, so only
+  // load them when we're actually on it (local/LAN would 404).
+  (function () {
+    if (/^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname)) return;
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+    ["/_vercel/insights/script.js", "/_vercel/speed-insights/script.js"].forEach(function (src) {
+      var s = document.createElement("script"); s.defer = true; s.src = src;
+      document.head.appendChild(s);
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lacuna — Mock 4 · Index</title>
+<style>
+  :root { --bg: #FFFFFF; --ink: #111111; --ink2: #6A6A6A; --ink3: #9C9C9C;
+    --line: #E4E4E4; --blue: #0A33C4; }
+  * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
+  em, i { font-style: normal; }
+  body { background: var(--bg); color: var(--ink);
+    font: 14px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .micro { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink2); font-weight: 500; }
+
+  header { display: flex; justify-content: space-between; align-items: baseline; padding: 20px 48px;
+    border-bottom: 1px solid var(--ink); }
+  .wordmark { font-size: 15px; font-weight: 700; letter-spacing: .02em; }
+  .wordmark i { color: var(--blue); font-weight: 700; }
+
+  .band { display: grid; grid-template-columns: 260px 1fr; gap: 40px; padding: 42px 48px 52px;
+    border-bottom: 1px solid var(--ink); }
+  .band .num { font-size: 104px; font-weight: 700; line-height: .82; letter-spacing: -0.04em; }
+  .band .num small { display: block; font-size: 10px; font-weight: 500; letter-spacing: .16em;
+    margin-top: 14px; color: var(--ink2); }
+  .band.accent .num { color: var(--blue); }
+
+  .ask h1 { font-size: 42px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.06; max-width: 780px; }
+  .ask .meta { margin-top: 18px; display: flex; gap: 34px; }
+  .ask .meta div b { display: block; font-size: 21px; font-weight: 700; }
+  .ask .meta div span { font-size: 11px; color: var(--ink2); letter-spacing: .08em; text-transform: uppercase; }
+
+  .read .row { display: grid; grid-template-columns: 44px 110px 1fr 200px 60px; gap: 18px;
+    padding: 11px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .read .row:first-of-type { border-top: 1px solid var(--ink); }
+  .read .n  { color: var(--ink3); font-size: 12px; }
+  .read .id { font-size: 11px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+  .read .t  { font-size: 15px; font-weight: 500; }
+  .read .a  { font-size: 12px; color: var(--ink2); }
+  .read .s  { text-align: right; font-variant-numeric: tabular-nums; font-size: 12px; }
+  .read .row.src .t::after { content: "SOURCE"; color: var(--blue); font-size: 9px; letter-spacing: .14em;
+    font-weight: 700; margin-left: 10px; position: relative; top: -2px; }
+
+  .choose .item { display: grid; grid-template-columns: 30px 1fr 130px 70px; gap: 22px; align-items: start;
+    padding: 17px 0; border-bottom: 1px solid var(--line); }
+  .choose .item:first-of-type { border-top: 1px solid var(--ink); }
+  .choose .tick { width: 17px; height: 17px; border: 1.5px solid var(--ink); margin-top: 2px; }
+  .choose .item.sel .tick { background: var(--blue); border-color: var(--blue); }
+  .choose .txt { font-size: 17px; font-weight: 500; line-height: 1.35; max-width: 720px; }
+  .choose .item.sel .txt { color: var(--blue); }
+  .choose .ev { font-size: 11px; color: var(--ink2); padding-top: 4px; }
+  .choose .sc { font-size: 21px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .choose .foot { display: flex; align-items: center; gap: 28px; padding-top: 22px; }
+  .btn { background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; padding: 14px 30px; border: none; cursor: pointer; }
+  .btn.blue { background: var(--blue); }
+
+  .verdict-strip { background: var(--ink); color: #fff; padding: 34px 48px; border-bottom: 1px solid var(--ink); }
+  .verdict-strip .micro { color: #9C9C9C; }
+  .verdict-strip p { font-size: 24px; font-weight: 500; letter-spacing: -0.01em; max-width: 900px; margin-top: 10px;
+    line-height: 1.3; }
+  .verdict-strip p b { color: #7D96F1; font-weight: 500; }
+
+  .props { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+  .prop { border-right: 1px solid var(--line); padding: 26px 28px 30px; }
+  .prop:last-child { border-right: none; }
+  .prop .micro { color: var(--blue); }
+  .prop h3 { font-size: 18px; font-weight: 700; line-height: 1.25; margin: 10px 0 12px; letter-spacing: -0.01em; }
+  .prop p { font-size: 13px; color: var(--ink2); margin-bottom: 14px; }
+  .prop .links { display: flex; gap: 18px; font-size: 11px; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; }
+  .prop .links a { color: var(--ink); text-decoration: none; border-bottom: 2px solid var(--blue); padding-bottom: 2px; }
+  footer { padding: 16px 48px 40px; border-top: 1px solid var(--ink); margin-top: 0; }
+</style>
+</head>
+<body>
+<header>
+  <span class="wordmark">Lacuna<i>.</i></span>
+  <span class="micro">Run 02210b43 · 25 Aug 2026 · 2m 04s end to end</span>
+</header>
+
+<section class="band ask">
+  <div class="num">01<small>The question</small></div>
+  <div>
+    <h1>“Diffusion for airfoil generation.”</h1>
+    <div class="meta">
+      <div><b>9</b><span>papers kept</span></div>
+      <div><b>90</b><span>directions</span></div>
+      <div><b>2</b><span>clusters</span></div>
+      <div><b>34</b><span>works checked</span></div>
+      <div><b>3</b><span>proposals</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band read">
+  <div class="num">02<small>The reading</small></div>
+  <div>
+    <div class="row src"><span class="n">1</span><span class="id">2408.15898</span><span class="t">Airfoil Diffusion: Denoising Diffusion for Conditional Airfoil Generation</span><span class="a">Graves, Barati Farimani</span><span class="s">0.71</span></div>
+    <div class="row"><span class="n">2</span><span class="id">2605.20303</span><span class="t">AirfoilGen: valid-by-construction latent diffusion</span><span class="a">Yang, Tang et al.</span><span class="s">0.66</span></div>
+    <div class="row"><span class="n">3</span><span class="id">2601.16228</span><span class="t">Diffusion Model Driven Airfoil Design</span><span class="a">Geng, Wang et al.</span><span class="s">0.64</span></div>
+    <div class="row"><span class="n">4</span><span class="id">2312.05320</span><span class="t">Uncertainty-aware Surrogates with DDPMs</span><span class="a">Liu, Thuerey</span><span class="s">0.58</span></div>
+    <div class="row"><span class="n">5</span><span class="id">2110.00212</span><span class="t">Inverse airfoil design with conditional WGAN-gp</span><span class="a">Yonekura, Miyamoto</span><span class="s">0.55</span></div>
+    <div class="row"><span class="n">6</span><span class="id">2501.17590</span><span class="t">High-order WENO extrapolation on NACA profiles</span><span class="a">Baeza, Mulet et al.</span><span class="s">0.44</span></div>
+  </div>
+</section>
+
+<section class="band choose accent">
+  <div class="num">03<small>The choice</small></div>
+  <div>
+    <div class="item sel"><span class="tick"></span>
+      <span class="txt">Benchmark conditioning strategies — concat, FiLM, cross-attention — for joint lift and thickness targets.</span>
+      <span class="ev">81 related ideas · 9 papers · benchmark lens</span><span class="sc">62.5</span></div>
+    <div class="item sel"><span class="tick"></span>
+      <span class="txt">Augment training with 10,000 synthetic Bezier airfoils labeled by XFOIL at Re 5.0e5.</span>
+      <span class="ev">44 related ideas · 6 papers · limitation lens</span><span class="sc">62.5</span></div>
+    <div class="item sel"><span class="tick"></span>
+      <span class="txt">Replace the U-Net denoiser with a ViT adapted to ordered 1-D coordinate sequences.</span>
+      <span class="ev">18 related ideas · 4 papers · architecture lens</span><span class="sc">62.5</span></div>
+    <div class="item"><span class="tick"></span>
+      <span class="txt">Distill the diffusion model to a one-step generator for interactive design.</span>
+      <span class="ev">12 related ideas · 5 papers · efficiency lens</span><span class="sc">58.1</span></div>
+    <div class="foot">
+      <button class="btn blue">Develop 3 proposals</button>
+      <span class="micro">Each pick: novelty check against retrieved literature, then a reviewed draft · ~90s, concurrent</span>
+    </div>
+  </div>
+</section>
+
+<section class="verdict-strip">
+  <span class="micro">04 · The verdict, before any drafting</span>
+  <p>A <b>modest extension</b> of Airfoil Diffusion: joint multi-metric conditioning appears in none of the
+  34 retrieved works, but conditional-GAN literature since 2020 conditions on lift, drag and geometry together.
+  The defensible claim is the benchmark, not the conditioning. Confidence: <b>Medium-High</b>.</p>
+</section>
+
+<section class="props">
+  <div class="prop"><span class="micro">Proposal A · reviewed</span>
+    <h3>Benchmarking conditioning strategies for joint-target airfoil diffusion</h3>
+    <p>Replication-first plan; kNN and CMA-ES/PARSEC floors; per-metric errors with XFOIL convergence rates;
+    12 GPU-hours on one RTX 3090.</p>
+    <div class="links"><a href="#">Read</a><a href="#">.md</a><a href="#">Review intake</a></div></div>
+  <div class="prop"><span class="micro">Proposal B · reviewed</span>
+    <h3>Synthetic Bezier augmentation under a fixed XFOIL protocol</h3>
+    <p>Re = 5.0e5, M = 0, Ncrit = 9 stated up front; pilot 100 shapes in week 3 before committing to 10,000;
+    diversity measured in shape space, not image space.</p>
+    <div class="links"><a href="#">Read</a><a href="#">.md</a><a href="#">Review intake</a></div></div>
+  <div class="prop"><span class="micro">Proposal C · reviewed</span>
+    <h3>ViT denoisers for ordered airfoil sequences</h3>
+    <p>Sequence-aware attention against U-Net baseline at equal parameter count; ablation over patching of the
+    coordinate curve; compute plan shown with its arithmetic.</p>
+    <div class="links"><a href="#">Read</a><a href="#">.md</a><a href="#">Review intake</a></div></div>
+</section>
+
+<footer class="micro">Lacuna · novelty claims are literature-based estimates, not guarantees</footer>
+</body>
+</html>

@@ -1,0 +1,112 @@
+[
+  {
+    "name": "define-achievable-targets",
+    "rule": "Ensure the proposed target is physically attainable given domain constraints and rewrite the research question to precisely match.",
+    "learned_from": "run promptqa2"
+  },
+  {
+    "name": "avoid-lossy-targets",
+    "rule": "When conditioning on derived or aggregated metrics like ratios, use the full set of underlying variables or explicitly justify the choice.",
+    "learned_from": "run promptqa2"
+  },
+  {
+    "name": "preempt-lit-review",
+    "rule": "Conduct and cite a thorough literature review before drafting to accurately frame novelty and gaps.",
+    "learned_from": "run promptqa2"
+  },
+  {
+    "name": "avoid-binning-continuous",
+    "rule": "Avoid discretizing continuous variables into bins; embed them continuously such as with sinusoidal encodings.",
+    "learned_from": "run promptqa2"
+  },
+  {
+    "name": "define-gen-tests",
+    "rule": "Define generalization test sets explicitly, clarifying held-out combinations or regimes.",
+    "learned_from": "run promptqa2"
+  },
+  {
+    "name": "domain-appropriate-reps",
+    "rule": "Use input representations and post-processing appropriate to the domain, including validity filters for generated outputs.",
+    "learned_from": "run promptqa2"
+  },
+  {
+    "name": "justify-fixed-params",
+    "rule": "Explicitly justify fixed parameters across varying conditions and plan sensitivity analyses.",
+    "learned_from": "run promptqa2"
+  },
+  {
+    "name": "include-broad-baselines",
+    "rule": "Include a diverse set of baselines, including non-generative methods like optimization or retrieval.",
+    "learned_from": "run promptqa2"
+  },
+  {
+    "name": "domain-metrics",
+    "rule": "Select evaluation metrics semantically relevant to the domain instead of generic ones from unrelated fields.",
+    "learned_from": "run promptqa2"
+  },
+  {
+    "name": "match-compute-budget",
+    "rule": "Verify that the full experimental plan, including cross-validation, fits the stated compute budget.",
+    "learned_from": "run promptqa2"
+  },
+  {
+    "name": "report-with-validity",
+    "rule": "Report primary metrics alongside domain validity indicators like convergence or feasibility rates.",
+    "learned_from": "run promptqa2"
+  },
+  {
+    "name": "replicate-first",
+    "rule": "First replicate and report baseline performance before extending to novel methods.",
+    "learned_from": "run promptqa2"
+  },
+  {
+    "name": "budget-data-cleaning",
+    "rule": "Budget time for cleaning raw data sources, including handling inconsistencies and non-convergences.",
+    "learned_from": "run promptqa2"
+  },
+  {
+    "name": "clean-citations",
+    "rule": "Remove irrelevant or erroneous citations to maintain reviewer trust.",
+    "learned_from": "run promptqa2"
+  },
+  {
+    "name": "fair-baseline-comparisons",
+    "rule": "Ensure baselines receive equivalent conditioning or information advantages as the proposed method to enable fair performance comparisons.",
+    "learned_from": "run 02210b43"
+  },
+  {
+    "name": "separate-metric-reporting",
+    "rule": "Report performance separately for each evaluation metric rather than using composite averages for primary claims.",
+    "learned_from": "run 02210b43"
+  },
+  {
+    "name": "substantiate-predictions",
+    "rule": "Justify any quantitative predictions of performance improvements with evidence or analysis rather than speculation.",
+    "learned_from": "run 02210b43"
+  },
+  {
+    "name": "specify-processing-parameters",
+    "rule": "Explicitly specify all parameters and assumptions in data generation, simulation, or preprocessing pipelines.",
+    "learned_from": "run 02210b43"
+  },
+  {
+    "name": "pilot-estimate-validation",
+    "rule": "Conduct pilot experiments early to validate time and compute estimates before committing to the full plan.",
+    "learned_from": "run 02210b43"
+  },
+  {
+    "name": "precise-metric-definitions",
+    "rule": "Define evaluation metrics precisely using standard terminology without conflating distinct methods.",
+    "learned_from": "run 02210b43"
+  },
+  {
+    "name": "recompute-augmentation-labels",
+    "rule": "Recompute all derived labels accurately whenever data augmentations alter underlying properties.",
+    "learned_from": "run 02210b43"
+  },
+  {
+    "name": "per-instance-training",
+    "rule": "Base training epochs and batches on unique instances rather than total derived samples when data are highly correlated across instances.",
+    "learned_from": "run 02210b43"
+  }
+]

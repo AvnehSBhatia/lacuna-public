@@ -1,0 +1,55 @@
+# secrets
+.env
+
+# environment
+.venv/
+.worktrees/
+.superpowers/
+__pycache__/
+*.pyc
+*.egg-info/
+
+# runtime state (user research data + learned rules + caches)
+runs/
+.arxiv_cache/
+guardrails.json
+
+# os
+.DS_Store
+
+# scratch notes with real keys
+e.txt
+.vercel
+
+# vercel local build output
+.vercel
+
+# local telemetry stream
+telemetry/
+
+# self-contained generated research chunk
+autoresearch/
+
+# stale explainer-video artifacts
+launch/
+scripts/render_launch.py
+
+# launch-film render output
+launch-video/out/
+
+# local organization store (accounts, classrooms, token ledger)
+orgdata/
+
+# prior-work benchmark: arXiv/OpenAlex response cache (rebuilt on rerun); the model's
+# query plans are kept so a rerun searches with the same queries
+eval/cache/*
+!eval/cache/plans/
+# demo-video recordings and renders
+paper_coling/video/raw/
+paper_coling/video/*.mp4
+# LaTeX build output
+paper_coling/*.aux
+paper_coling/*.log
+paper_coling/*.out
+paper_coling/*.bbl
+paper_coling/*.blg

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161616">
+  <title>Announcements | Lacuna</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/org-skin.css">
+  <style>
+    body { min-height:100vh; }
+    #heroBg { opacity:.65; }
+    .wrap { position:relative; z-index:1; max-width:900px; margin:0 auto; padding:0 28px 100px; }
+    .brand { position:fixed; top:max(22px, env(safe-area-inset-top)); left:0; right:0; text-align:center; z-index:30; pointer-events:none; }
+    .brand a { pointer-events:auto; text-decoration:none; font:600 15px "Inter Tight", sans-serif; letter-spacing:.34em; color:var(--tx2); text-shadow:0 1px 16px #000c; }
+    .brand b { color:var(--or); }
+    .chrome-tr { position:fixed; top:max(16px, env(safe-area-inset-top)); right:max(18px, env(safe-area-inset-right)); z-index:45; display:flex; gap:8px; }
+    .chrome-tr button, .chrome-tr .search-link { font:12px var(--mono); color:var(--tx2); padding:7px 11px; border-radius:5px; min-height:44px; min-width:44px; background:var(--glass); backdrop-filter:blur(14px); border:1px solid var(--gline); }
+    .chrome-tr .search-link { display:grid; place-items:center; text-decoration:none; }
+    .chrome-tr button:hover, .chrome-tr .search-link:hover { color:var(--or-tx); border-color:var(--gline2); }
+    @media (max-width:700px) { .brand { left:18px; right:auto; top:24px; text-align:left; } .brand a { font-size:12px; letter-spacing:.12em; } .chrome-tr { right:10px; gap:4px; } .chrome-tr button, .chrome-tr .search-link { padding:6px; } }
+    @media (max-width:430px) { .brand a { font-size:10px; letter-spacing:.04em; } #ocBtn .oc-t { display:none; } }
+    .intro { padding:130px 0 36px; }
+    .eyebrow { color:var(--or-tx); font:500 10px/1.4 var(--mono); text-transform:uppercase; letter-spacing:.17em; }
+    h1 { font-size:clamp(36px,6vw,52px); line-height:1.1; letter-spacing:-.025em; font-weight:650; margin:15px 0 10px; }
+    .muted { color:var(--tx2); font-size:15px; }
+    #feed { display:grid; gap:12px; }
+    article { min-width:0; }
+    article button { display:block; width:100%; text-align:left; padding:22px 24px; border:1px solid var(--gline); border-radius:8px; background:var(--glass); box-shadow:var(--gshadow); transition:border-color .18s, background .18s; }
+    article button:hover { border-color:var(--gline2); background:var(--glass2); }
+    article h2 { font-size:19px; line-height:1.3; letter-spacing:-.01em; font-weight:600; margin-bottom:8px; overflow-wrap:anywhere; }
+    article button:hover h2 { color:var(--or-tx); }
+    article p { color:var(--tx2); font-size:14px; white-space:pre-wrap; overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .meta { color:var(--tx3); font-size:12px; margin-top:16px; }
+    dialog { width:min(600px, calc(100% - 32px)); max-height:85vh; margin:auto; padding:30px; border:1px solid var(--gline2); border-radius:10px; background:var(--over-solid); color:var(--tx); box-shadow:var(--gshadow); }
+    dialog::backdrop { background:rgba(0,0,0,.65); backdrop-filter:blur(5px); }
+    .dialog-head { display:flex; align-items:flex-start; justify-content:space-between; gap:20px; }
+    .dialog-head h2 { font-size:26px; letter-spacing:-.02em; line-height:1.2; overflow-wrap:anywhere; }
+    .dialog-close { flex:none; font-size:24px; line-height:1; padding:2px 6px; color:var(--tx2); border-radius:5px; }
+    .dialog-close:hover { color:var(--tx); background:var(--glass2); }
+    .dialog-body { white-space:pre-wrap; overflow-wrap:anywhere; margin-top:26px; line-height:1.65; }
+    #more { border:1px solid var(--gline); background:var(--glass); border-radius:5px; padding:10px 16px; margin-top:20px; font-size:14px; }
+    #more:hover { border-color:var(--gline2); } #status { padding:18px 0; }
+    @media (max-width:600px) { .wrap { padding:0 18px 64px; } .topbar { min-height:70px; } .wm { font-size:12px; letter-spacing:.13em; } .wm .org { font-size:12px; } .wm .x { margin:0 5px; } .top-actions { gap:10px; } .research { font-size:12px; } .intro { padding:115px 0 28px; } article button { padding:19px; } }
+    @media (max-width:400px) { .wm .org, .wm .x { display:none; } }
+  </style>
+  <script src="/static/org-chrome.js?v=2" defer></script>
+  <script src="/static/announcement-home.js?v=4" defer></script>
+</head>
+<body>
+<div id="heroBg" class="dim" aria-hidden="true"><canvas id="heroShader"></canvas><div class="bh-scrim"></div></div>
+<div class="brand"><a href="/" aria-label="Lacuna landing page">LACUNA<b>.</b></a></div>
+<div class="chrome-tr"><a class="search-link" id="research" href="#" aria-label="Search past runs" title="Search past runs">&#8984;K</a><button id="themeBtn" type="button" aria-label="Switch to light theme" title="Switch theme" aria-pressed="false">&#9789;</button></div>
+<main class="wrap">
+  <div class="intro"><div class="eyebrow" id="orgName"></div><h1>Announcements</h1><p class="muted">Updates from your organization and classrooms.</p></div>
+  <section id="feed" aria-label="Announcements"></section><p id="status" class="muted" role="status">Loading announcements…</p>
+  <button type="button" id="more" hidden>Load more</button>
+</main>
+<dialog id="announcementDialog" aria-labelledby="dialogTitle">
+  <div class="dialog-head"><h2 id="dialogTitle"></h2><button id="dialogClose" class="dialog-close" type="button" aria-label="Close announcement">&times;</button></div>
+  <div id="dialogMeta" class="meta"></div><p id="dialogBody" class="dialog-body"></p>
+</dialog>
+<script src="/static/shader.js"></script>
+<script>
+  (() => {
+    const button = document.getElementById("themeBtn");
+    try { if (localStorage.getItem("lacuna-theme") === "light") document.body.classList.add("light"); } catch {}
+    function paint() {
+      const light = document.body.classList.contains("light");
+      button.textContent = light ? "\u2600" : "\u263e";
+      button.setAttribute("aria-pressed", String(light));
+      button.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
+    }
+    button.addEventListener("click", () => {
+      const light = document.body.classList.toggle("light");
+      try { localStorage.setItem("lacuna-theme", light ? "light" : "dark"); } catch {}
+      paint();
+    });
+    paint();
+    if (window.initShader) window.initShader(document.getElementById("heroShader"), { saturation: .88, brightness: -.1, grain: .07, timeScale: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : .5 });
+  })();
+</script>
+</body></html>

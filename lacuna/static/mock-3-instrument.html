@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lacuna — Mock 3 · Instrument</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0F110F; --panel: #141714; --line: #262B26; --line2: #333A33;
+    --tx: #C9CEC2; --tx2: #7E857A; --tx3: #565C53; --grn: #86C88E; --amb: #D9AE5F; --red: #C96A55; }
+  * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0; }
+  em, i { font-style: normal; }
+  body { background: var(--bg); color: var(--tx); font: 12.5px/1.55 "IBM Plex Mono", monospace; min-height: 100vh; }
+  .cap { font-size: 9.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--tx2); }
+
+  header { display: flex; align-items: center; border-bottom: 1px solid var(--line2); height: 46px; padding: 0 18px; gap: 26px; }
+  .wordmark { font-weight: 600; letter-spacing: .3em; font-size: 13px; }
+  .wordmark::after { content: " ·"; color: var(--grn); }
+  header .kv { display: flex; gap: 6px; font-size: 11px; color: var(--tx2); }
+  header .kv b { color: var(--tx); font-weight: 500; }
+  header .right { margin-left: auto; display: flex; gap: 22px; }
+
+  .frame { display: grid; grid-template-columns: 252px 1fr; min-height: calc(100vh - 46px - 54px); }
+
+  /* procedure register: the flow, one phase active at a time */
+  .register { border-right: 1px solid var(--line2); padding: 18px 0; }
+  .register .cap { padding: 0 18px 12px; display: block; }
+  .ph { display: flex; align-items: baseline; gap: 12px; padding: 9px 18px; border-left: 2px solid transparent; }
+  .ph .st { width: 34px; font-size: 10px; color: var(--tx3); }
+  .ph .nm { flex: 1; color: var(--tx2); }
+  .ph .tm { font-size: 10.5px; color: var(--tx3); }
+  .ph.done .st { color: var(--grn); } .ph.done .nm { color: var(--tx); }
+  .ph.now { border-left-color: var(--amb); background: #171A15; }
+  .ph.now .st { color: var(--amb); } .ph.now .nm { color: var(--tx); font-weight: 600; }
+  .register .sum { margin: 22px 18px 0; border-top: 1px solid var(--line); padding-top: 14px;
+    font-size: 11px; color: var(--tx2); line-height: 1.8; }
+  .register .sum b { color: var(--tx); font-weight: 500; }
+
+  /* main: the single decision screen */
+  .decide { padding: 26px 30px; }
+  .decide h1 { font-size: 17px; font-weight: 600; letter-spacing: .02em; }
+  .decide h1 .n { color: var(--amb); }
+  .decide .sub { color: var(--tx2); margin: 6px 0 22px; font-size: 12px; max-width: 720px; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 9.5px; letter-spacing: .14em; color: var(--tx3); text-transform: uppercase;
+    border-bottom: 1px solid var(--line2); padding: 8px 10px; font-weight: 500; }
+  td { border-bottom: 1px solid var(--line); padding: 11px 10px; vertical-align: top; }
+  tr.sel td { background: #161B15; }
+  td.pick { width: 34px; }
+  .box { display: inline-block; width: 13px; height: 13px; border: 1px solid var(--line2); position: relative; top: 2px; }
+  tr.sel .box { border-color: var(--grn); }
+  tr.sel .box::after { content: "■"; color: var(--grn); font-size: 9px; position: absolute; top: -3px; left: 1.5px; }
+  td.rk { width: 40px; color: var(--tx3); }
+  td.idea { max-width: 560px; }
+  td.idea .why { display: block; color: var(--tx2); font-size: 11px; margin-top: 3px; }
+  td.num { text-align: right; font-size: 11.5px; color: var(--tx2); white-space: nowrap; }
+  td.num b { color: var(--tx); font-weight: 500; }
+  tr.sel td.num b { color: var(--grn); }
+  .lens { color: var(--tx3); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+
+  /* footer action bar */
+  .actionbar { border-top: 1px solid var(--line2); height: 54px; display: flex; align-items: center;
+    padding: 0 30px; gap: 26px; position: sticky; bottom: 0; background: var(--bg); }
+  .actionbar .cap b { color: var(--grn); }
+  .go { margin-left: auto; border: 1px solid var(--grn); color: var(--grn); padding: 9px 22px;
+    font: 600 11px "IBM Plex Mono", monospace; letter-spacing: .14em; text-transform: uppercase; background: none; cursor: pointer; }
+  .go:hover { background: #16211785; }
+  .ghost { border: 1px solid var(--line2); color: var(--tx2); padding: 9px 16px;
+    font: 500 11px "IBM Plex Mono", monospace; letter-spacing: .1em; text-transform: uppercase; background: none; }
+</style>
+</head>
+<body>
+<header>
+  <span class="wordmark">LACUNA</span>
+  <span class="kv"><span>run</span><b>02210b43</b></span>
+  <span class="kv"><span>query</span><b>“diffusion for airfoil generation”</b></span>
+  <div class="right">
+    <span class="kv"><span>arxiv cache</span><b>41 hit</b></span>
+    <span class="kv"><span>guardrails</span><b>22</b></span>
+    <span class="kv"><span>spend</span><b>$0.04</b></span>
+  </div>
+</header>
+
+<div class="frame">
+  <aside class="register">
+    <span class="cap">Procedure</span>
+    <div class="ph done"><span class="st">DONE</span><span class="nm">01 · Ask</span><span class="tm">20:01:00</span></div>
+    <div class="ph done"><span class="st">DONE</span><span class="nm">02 · Survey</span><span class="tm">22.7s</span></div>
+    <div class="ph done"><span class="st">DONE</span><span class="nm">03 · Summarize</span><span class="tm">3.7s</span></div>
+    <div class="ph done"><span class="st">DONE</span><span class="nm">04 · Ideate</span><span class="tm">8.1s</span></div>
+    <div class="ph done"><span class="st">DONE</span><span class="nm">05 · Cluster</span><span class="tm">1.3s</span></div>
+    <div class="ph now"><span class="st">HERE</span><span class="nm">06 · Choose</span><span class="tm">—</span></div>
+    <div class="ph"><span class="st"></span><span class="nm">07 · Verify novelty</span><span class="tm">~30s</span></div>
+    <div class="ph"><span class="st"></span><span class="nm">08 · Draft + review</span><span class="tm">~60s</span></div>
+    <div class="sum">
+      <b>9</b> papers kept of 41<br>
+      <b>90</b> directions · 10 lenses<br>
+      <b>2</b> clusters · 6 outliers<br>
+      screened out: <b>1</b> keyword impostor<br>
+      (cross-diffusion population model)
+    </div>
+  </aside>
+
+  <main class="decide">
+    <h1><span class="n">06 · CHOOSE</span> — mark up to three directions for full development</h1>
+    <p class="sub">Everything before this ran unattended. This is the run's one human decision:
+      each mark triggers a 34-work novelty check, then a drafted and skeptically-reviewed proposal.</p>
+    <table>
+      <tr><th></th><th>#</th><th>direction</th><th>lens</th><th>evidence</th><th>score</th></tr>
+      <tr class="sel"><td class="pick"><span class="box"></span></td><td class="rk">01</td>
+        <td class="idea">Benchmark conditioning strategies — concat vs FiLM vs cross-attention — for joint Cl and t/c targets on UIUC geometry.
+          <span class="why">81 related ideas converge here; the corpus disagrees on injection mechanics.</span></td>
+        <td><span class="lens">benchmark</span></td><td class="num">9 papers · 81 ideas</td><td class="num"><b>62.5</b></td></tr>
+      <tr class="sel"><td class="pick"><span class="box"></span></td><td class="rk">02</td>
+        <td class="idea">Augment training with 10,000 synthetic Bezier airfoils labeled by XFOIL at Re 5.0e5.
+          <span class="why">Attacks the stated UIUC data-scarcity limitation of the source paper.</span></td>
+        <td><span class="lens">limitation</span></td><td class="num">6 papers · 44 ideas</td><td class="num"><b>62.5</b></td></tr>
+      <tr class="sel"><td class="pick"><span class="box"></span></td><td class="rk">03</td>
+        <td class="idea">Replace the U-Net denoiser with a ViT adapted to ordered 1-D airfoil coordinate sequences.
+          <span class="why">Untested for coordinate sequences anywhere in the retrieved corpus.</span></td>
+        <td><span class="lens">architecture</span></td><td class="num">4 papers · 18 ideas</td><td class="num"><b>62.5</b></td></tr>
+      <tr><td class="pick"><span class="box"></span></td><td class="rk">04</td>
+        <td class="idea">Distill the diffusion model into a one-step generator for interactive design loops.
+          <span class="why">Sampling under 50ms per candidate; enables human-in-the-loop shaping.</span></td>
+        <td><span class="lens">efficiency</span></td><td class="num">5 papers · 12 ideas</td><td class="num"><b>58.1</b></td></tr>
+      <tr><td class="pick"><span class="box"></span></td><td class="rk">05</td>
+        <td class="idea">Add camber-line and thickness constraints as hard projection steps during sampling.
+          <span class="why">Physics-constraint lens over [2]'s validity-by-construction claim.</span></td>
+        <td><span class="lens">constraints</span></td><td class="num">3 papers · 9 ideas</td><td class="num"><b>55.0</b></td></tr>
+      <tr><td class="pick"><span class="box"></span></td><td class="rk">06</td>
+        <td class="idea">Challenge the Gaussian-noise assumption with structured aerodynamic-mode noise.
+          <span class="why">Contrarian lens; no retrieved work perturbs in modal coordinates.</span></td>
+        <td><span class="lens">contrarian</span></td><td class="num">2 papers · 7 ideas</td><td class="num"><b>51.2</b></td></tr>
+    </table>
+  </main>
+</div>
+
+<div class="actionbar">
+  <span class="cap">marked <b>3 / 3</b></span>
+  <span class="cap">est. 34 works scanned per mark · ~90s total, concurrent</span>
+  <button class="ghost">back · rankings</button>
+  <button class="go">verify novelty →</button>
+</div>
+</body>
+</html>

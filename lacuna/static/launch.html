@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introducing Lacuna</title>
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --or: #E9B45B; --burnt: #C2622F; --cream: #F4EEE2; --ink: #1C1916;
+    --dark: #141414;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #000; overflow: hidden; color: #fff;
+    font: 16px/1.35 "Inter Tight", -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+  #letter { height: 100%; display: flex; align-items: center; justify-content: center; }
+  #stage { width: 1920px; height: 1080px; position: relative; overflow: hidden;
+    transform: scale(var(--fit, 1)); transform-origin: center; background: var(--dark); }
+
+  #heroBg { position: absolute; inset: 0; z-index: 0; opacity: 0; }
+  #heroShader { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .scrim { position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 48%, transparent 0%, #141414AA 72%, #141414 100%); }
+
+  .layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .cx { position: absolute; left: 50%; top: 50%; }
+
+  .mark { width: 76px; height: 76px; border-radius: 20px; display: grid; place-items: center; overflow: hidden; flex-shrink: 0; }
+  .mark img { width: 58%; height: 58%; filter: brightness(0) invert(1); object-fit: contain; display: block; }
+  .mark.openai { background: #10A37E; }
+  .mark.claude { background: #D97757; }
+  .mark.pplx { background: #20808D; }
+  .mark.elicit { background: #0B4F54; }
+  .mark.elicit img { width: 100%; height: 100%; filter: none; }
+  .mark.lg { width: 92px; height: 92px; border-radius: 24px; }
+  .mark.sm { width: 42px; height: 42px; border-radius: 11px; }
+  .mark.sm img { width: 56%; height: 56%; }
+  .mark.sm.elicit img { width: 100%; height: 100%; }
+
+  .pill { width: 820px; height: 78px; margin: -39px 0 0 -410px;
+    background: #1C1C1C; border: 1px solid #FFFFFF1A; border-radius: 39px;
+    display: flex; align-items: center; padding: 0 10px 0 32px;
+    font-size: 26px; color: #8A8276; box-shadow: 0 18px 50px #00000066; }
+  .pill .btns { margin-left: auto; display: flex; gap: 8px; }
+  .pill .btn { border-radius: 24px; padding: 10px 18px; font-size: 15px; font-weight: 600; }
+  .pill .btn.ghost { background: #2A2A2A; color: #C9C0B4; }
+  .pill .btn.ask { background: #0E0E0E; color: #F4EEE2; }
+
+  .killed { width: max-content; margin: -64px 0 0 -240px; background: #1C1C1C;
+    border-radius: 36px; display: flex; align-items: center; gap: 22px;
+    padding: 22px 28px 22px 40px; font-size: 52px; font-weight: 650; letter-spacing: -0.035em;
+    box-shadow: 0 18px 50px #00000066; }
+
+  .dock { display: flex; gap: 16px; padding: 18px 20px; margin: -64px 0 0 -232px;
+    background: #1A1A1ACC; border: 1px solid #FFFFFF14; border-radius: 32px;
+    box-shadow: 0 22px 60px #00000055; }
+
+  .line { margin: 0; font-size: 56px; font-weight: 650; letter-spacing: -0.045em; white-space: nowrap; }
+  #pReel { font-size: 56px; font-weight: 650; letter-spacing: -0.045em; }
+  .reel-clip { height: 1.12em; overflow: hidden; width: 480px; text-align: center; }
+  .reel-inner span { display: block; height: 1.12em; line-height: 1.12em; }
+
+  .chat { width: 640px; margin-left: -320px; }
+  .bub { background: #242424; color: #E8E0D4; border-radius: 18px; padding: 16px 22px;
+    font-size: 24px; font-weight: 500; width: fit-content; margin: 12px 0;
+    box-shadow: 0 10px 28px #00000044; }
+  .bub.user { background: none; color: #8A8276; padding: 0; font-size: 20px; box-shadow: none; }
+
+  .bh { position: relative; width: 118px; height: 118px; }
+  .bh .band { position: absolute; left: -78%; right: -78%; top: 50%; height: 34px;
+    transform: translateY(-50%) rotate(-14deg);
+    background: radial-gradient(ellipse 62% 100% at 50% 50%, #FFF3DCD9 0%, #E8A85F80 40%, #83201F2E 68%, transparent 84%);
+    filter: blur(6px); }
+  .bh .disc { position: absolute; inset: 10px; border-radius: 50%; background: #0A0908;
+    box-shadow: 0 0 0 2px #FFF3DCD9, 0 0 24px 4px #FFEBC780, 0 0 70px 18px #C2622F40; }
+  .bh .slash { position: absolute; left: -12px; right: -12px; top: 50%; height: 4px;
+    transform: translateY(-50%) rotate(-14deg); border-radius: 3px;
+    background: linear-gradient(90deg, transparent, #FFF6E3 20%, #FFF6E3 80%, transparent); }
+  .bh .arcT { position: absolute; inset: -10px; border-radius: 50%; transform: rotate(-14deg);
+    -webkit-mask: radial-gradient(closest-side, transparent 68%, #000 78% 90%, transparent 96%);
+    mask: radial-gradient(closest-side, transparent 68%, #000 78% 90%, transparent 96%);
+    background: conic-gradient(from 180deg, transparent 16%, #E9B45B99 34%, #FFF6E3F5 50%, #E9B45B99 66%, transparent 84%);
+    filter: blur(1.4px) drop-shadow(0 0 11px #FFEBC7AA); }
+  .bh .arcB { position: absolute; inset: -4px; border-radius: 50%; transform: rotate(-14deg);
+    -webkit-mask: radial-gradient(closest-side, transparent 76%, #000 84% 90%, transparent 95%);
+    mask: radial-gradient(closest-side, transparent 76%, #000 84% 90%, transparent 95%);
+    background: conic-gradient(from 0deg, transparent 30%, #C2622F55 42%, #E9B45B77 50%, #C2622F55 58%, transparent 70%);
+    filter: blur(1.8px); opacity: .55; }
+  html.render .bh .band, html.render .bh .arcT, html.render .bh .arcB { filter: none; }
+
+  .word { font-weight: 650; letter-spacing: -0.045em; color: #FFF8EE; white-space: nowrap; }
+  .wipe { position: absolute; inset: 0; background: var(--cream); transform-origin: 50% 100%; }
+
+  #sol { background: var(--cream); color: var(--ink); overflow: hidden; }
+  #cam { position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform; }
+  #world { position: absolute; left: 0; top: 0; width: 1920px; height: 3800px; }
+  .tick { position: absolute; left: 72px; top: 120px; bottom: 120px; width: 2px; background: #E3D9C8; z-index: 3; }
+  .tick .bead { position: absolute; left: -7px; width: 16px; height: 16px; border-radius: 50%;
+    background: var(--or); box-shadow: 0 0 18px 4px #E9B45BAA; }
+
+  .blk { position: absolute; left: 50%; width: 920px; margin-left: -460px; }
+  #blkField { top: 260px; text-align: center; }
+  #blkField .mini { width: 72px; height: 72px; margin: 0 auto 40px; }
+  .field { background: #fff; border-radius: 40px; padding: 28px 40px; font-size: 32px;
+    text-align: left; min-height: 96px; color: var(--ink);
+    box-shadow: 0 28px 70px #2218071A; }
+  .caret { display: inline-block; width: 2px; height: 1.05em; background: var(--or);
+    margin-left: 2px; vertical-align: text-bottom; }
+
+  #blkTree { top: 1460px; }
+  .tline { position: absolute; left: 18px; top: 16px; width: 3px; background: var(--or);
+    transform-origin: top; border-radius: 2px; box-shadow: 0 0 16px #E9B45B88; }
+  .tnode { position: relative; padding: 0 0 48px 72px; }
+  .tnode .dot { position: absolute; left: 7px; top: 10px; width: 24px; height: 24px; border-radius: 50%;
+    background: #fff; border: 3px solid var(--or); box-shadow: 0 0 0 6px #E9B45B22; }
+  .tnode .lab { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--burnt); margin-bottom: 6px; }
+  .tnode .txt { font-size: 32px; font-weight: 600; letter-spacing: -0.03em; }
+
+  #blkSheet { top: 2660px; }
+  .sheet { background: #fff; border-radius: 18px; padding: 56px 64px; text-align: left;
+    box-shadow: 0 36px 90px #22180722; }
+  .sheet .k { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .14em;
+    text-transform: uppercase; color: #8A7F6E; margin-bottom: 22px; }
+  .sheet h5 { font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--burnt); margin: 20px 0 8px; }
+  .sheet p { font-size: 26px; line-height: 1.45; color: #2A261F; }
+
+  .chart-wrap { position: absolute; left: 160px; right: 160px; top: 150px; }
+  .chart-wrap h2 { font-size: 40px; font-weight: 650; letter-spacing: -0.035em; margin-bottom: 8px; }
+  .chart-wrap .sub { font-size: 16px; color: #8A8276; margin-bottom: 48px; }
+  .barrow { display: grid; grid-template-columns: 48px 210px 1fr 90px; gap: 16px; align-items: center; margin: 20px 0; }
+  .barrow .nm { font-size: 22px; color: #C9C0B4; }
+  .track { height: 36px; background: #1C1C1C; border-radius: 18px; overflow: hidden; }
+  .fill { height: 100%; width: 0; border-radius: 18px; background: #3A3A3A; }
+  .fill.hero { background: var(--or); box-shadow: 0 0 28px 6px #E9B45BCC, 0 0 70px 16px #C2622F66; }
+  .barrow.hero .nm, .barrow.hero .pct { color: var(--or); font-weight: 650; }
+  .pct { font-variant-numeric: tabular-nums; font-size: 22px; text-align: right; }
+
+  .kin { display: flex; flex-direction: column; align-items: center; gap: 0;
+    -webkit-mask-image: linear-gradient(#0000, #000 28%, #000 72%, #0000);
+    mask-image: linear-gradient(#0000, #000 28%, #000 72%, #0000); }
+  .kin span { display: block; height: 1.2em; line-height: 1.2em; font-size: 62px; font-weight: 650;
+    letter-spacing: -0.045em; white-space: nowrap; }
+  .url { font-size: 52px; font-weight: 550; letter-spacing: -0.03em; }
+
+  #hud { position: fixed; left: 14px; bottom: 12px; z-index: 9; color: #8A8276;
+    font-family: "IBM Plex Mono", monospace; font-size: 11px; }
+  #hud.off { display: none; }
+</style>
+</head>
+<body>
+<div id="letter">
+<div id="stage">
+  <div id="heroBg">
+    <canvas id="heroShader"></canvas>
+    <div class="scrim"></div>
+  </div>
+
+  <div class="layer" id="problem">
+    <div class="cx pill" id="pSearch">Search for…<span class="btns"><span class="btn ghost">Search</span><span class="btn ask">Ask AI</span></span></div>
+    <div class="cx killed" id="pKilled">
+      We killed
+      <div class="mark lg openai"><img src="/static/logo-openai.svg" alt=""></div>
+    </div>
+    <div class="cx line" id="pThey">They bury you in</div>
+    <div class="cx" id="pReel">
+      <div class="reel-clip">
+        <div class="reel-inner" id="reelInner">
+          <span>PDFs</span><span>tabs</span><span>prompts</span><span>citations</span>
+        </div>
+      </div>
+    </div>
+    <div class="cx dock" id="pDock">
+      <div class="mark lg openai" data-home="-186"><img src="/static/logo-openai.svg" alt=""></div>
+      <div class="mark lg claude" data-home="-62"><img src="/static/logo-claude.svg" alt=""></div>
+      <div class="mark lg pplx" data-home="62"><img src="/static/logo-perplexity.svg" alt=""></div>
+      <div class="mark lg elicit" data-home="186"><img src="/static/logo-elicit.png" alt=""></div>
+    </div>
+    <div class="cx chat" id="pChat">
+      <div class="bub user" id="b0">is generative airfoils novel?</div>
+      <div class="bub" id="b1">I can’t retrieve that paper.</div>
+      <div class="bub" id="b2">This citation may be fabricated.</div>
+      <div class="bub" id="b3">Sounds novel!</div>
+    </div>
+    <div class="cx" id="pHole" style="margin:-90px 0 0 -90px">
+      <div class="bh" style="width:180px;height:180px"><span class="band"></span><span class="disc"></span><span class="arcB"></span><span class="arcT"></span><span class="slash"></span></div>
+    </div>
+  </div>
+
+  <div class="layer" id="reveal">
+    <div class="wipe" id="wipe"></div>
+    <div class="cx word" id="rIntro" style="font-size:72px;color:#1C1916">Introducing</div>
+    <div class="cx word" id="rName" style="font-size:120px;color:#1C1916">Lacuna</div>
+  </div>
+
+  <div class="layer" id="sol">
+    <div class="tick"><div class="bead" id="bead"></div></div>
+    <div id="cam">
+      <div id="world">
+        <div class="blk" id="blkField">
+          <div class="bh mini"><span class="band"></span><span class="disc"></span><span class="slash"></span></div>
+          <div class="field"><span id="typed"></span><span class="caret" id="caret"></span></div>
+        </div>
+        <div class="blk" id="blkTree">
+          <div class="tline" id="tLine"></div>
+          <div class="tnode" data-i="0"><div class="dot"></div><div class="lab">Retrieve</div><div class="txt">Ten papers. One per approach.</div></div>
+          <div class="tnode" data-i="1"><div class="dot"></div><div class="lab">Ideate</div><div class="txt">A hundred directions. Ten lenses.</div></div>
+          <div class="tnode" data-i="2"><div class="dot"></div><div class="lab">Check</div><div class="txt">Fresh arXiv. Failed search ≠ novelty.</div></div>
+          <div class="tnode" data-i="3"><div class="dot"></div><div class="lab">Gate</div><div class="txt">Six constraints, in order.</div></div>
+          <div class="tnode" data-i="4"><div class="dot"></div><div class="lab">Commit</div><div class="txt">A kill condition you can actually run.</div></div>
+        </div>
+        <div class="blk" id="blkSheet">
+          <div class="sheet">
+            <div class="k">pre-registered · self-audited · 26 / 30</div>
+            <h5>Claim</h5>
+            <p>Given a target Cl/Cd and Reynolds range, generate airfoil geometries whose XFOIL scores match the target across that range.</p>
+            <h5>Kill condition</h5>
+            <p>If %MAE versus the Airfoil Diffusion baseline does not drop, the extension is dead.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="layer" id="flex">
+    <div class="chart-wrap">
+      <h2>From a vague interest to a kill condition</h2>
+      <div class="sub">Stages of the pipeline you actually finish</div>
+      <div class="barrow" data-w="0.16">
+        <div class="mark sm openai"><img src="/static/logo-openai.svg" alt=""></div>
+        <div class="nm">ChatGPT</div><div class="track"><div class="fill"></div></div><div class="pct">1 / 6</div>
+      </div>
+      <div class="barrow" data-w="0.16">
+        <div class="mark sm pplx"><img src="/static/logo-perplexity.svg" alt=""></div>
+        <div class="nm">Perplexity</div><div class="track"><div class="fill"></div></div><div class="pct">1 / 6</div>
+      </div>
+      <div class="barrow" data-w="0.33">
+        <div class="mark sm elicit"><img src="/static/logo-elicit.png" alt=""></div>
+        <div class="nm">Elicit</div><div class="track"><div class="fill"></div></div><div class="pct">2 / 6</div>
+      </div>
+      <div class="barrow" data-w="0.16">
+        <div class="mark sm claude"><img src="/static/logo-claude.svg" alt=""></div>
+        <div class="nm">Claude</div><div class="track"><div class="fill"></div></div><div class="pct">1 / 6</div>
+      </div>
+      <div class="barrow hero" data-w="1">
+        <div class="bh" style="width:42px;height:42px;transform:scale(.38);transform-origin:left center"><span class="disc"></span><span class="slash"></span></div>
+        <div class="nm">Lacuna</div><div class="track"><div class="fill hero"></div></div><div class="pct">6 / 6</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="layer" id="kin">
+    <div class="cx kin" id="kReel">
+      <span>you steer every step</span>
+      <span>failed search ≠ novelty</span>
+      <span>a kill condition</span>
+    </div>
+  </div>
+
+  <div class="layer" id="out">
+    <div class="cx" id="oMark" style="margin:-90px 0 0 -59px;top:42%">
+      <div class="bh"><span class="band"></span><span class="disc"></span><span class="arcB"></span><span class="arcT"></span><span class="slash"></span></div>
+    </div>
+    <div class="cx url" id="oUrl">lacuna.exealabs.org</div>
+  </div>
+</div>
+</div>
+<div id="hud">space · ← → · R</div>
+
+<script src="/static/shader.js"></script>
+<script>
+"use strict";
+const DURATION = 86000;
+const ASK = "Diffusion for airfoil generation";
+const params = new URLSearchParams(location.search);
+const RENDER = params.has("render");
+const AUTO = !params.has("pause") && !RENDER;
+const startAt = parseFloat(params.get("t") || "0") * 1000;
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const seg = (t, a, b) => clamp((t - a) / Math.max(1, b - a), 0, 1);
+const smooth = (t) => { t = clamp(t, 0, 1); return t * t * t * (t * (t * 6 - 15) + 10); };
+
+function springStep(dt, pos, vel, target, stiff, damp) {
+  if (dt <= 0) return { pos, vel };
+  const w = Math.sqrt(stiff);
+  const z = damp / (2 * Math.sqrt(stiff));
+  const x = pos - target;
+  if (z < 0.98) {
+    const wd = w * Math.sqrt(Math.max(1e-6, 1 - z * z));
+    const A = x, B = (vel + z * w * x) / wd;
+    const e = Math.exp(-z * w * dt);
+    const c = Math.cos(wd * dt), s = Math.sin(wd * dt);
+    const nx = e * (A * c + B * s);
+    const nv = -z * w * nx + e * (-A * wd * s + B * wd * c);
+    return { pos: target + nx, vel: nv };
+  }
+  const e = Math.exp(-w * dt);
+  const A = x, B = vel + w * x;
+  return { pos: target + e * (A + B * dt), vel: e * (B * (1 - w * dt) - w * A) };
+}
+
+function follow(tMs, keys, stiff, damp) {
+  const out = {};
+  const axes = Object.keys(keys[0]).filter((k) => k !== "t");
+  const state = {};
+  axes.forEach((k) => { state[k] = { pos: keys[0][k], vel: 0 }; });
+  for (let i = 0; i < keys.length; i++) {
+    const t0 = keys[i].t;
+    const t1 = i + 1 < keys.length ? keys[i + 1].t : Math.max(tMs, t0);
+    const dt = (Math.min(tMs, t1) - t0) / 1000;
+    if (dt > 0) {
+      axes.forEach((k) => {
+        state[k] = springStep(dt, state[k].pos, state[k].vel, keys[i][k], stiff, damp);
+      });
+    }
+    if (tMs < t1) break;
+  }
+  axes.forEach((k) => { out[k] = state[k].pos; });
+  return out;
+}
+
+function spring01(tMs, start, stiff, damp) {
+  return springStep(Math.max(0, tMs - start) / 1000, 0, 0, 1, stiff || 110, damp || 16).pos;
+}
+function pop(t, at, stiff, damp) {
+  const p = spring01(t, at, stiff || 110, damp || 16);
+  return { o: clamp(p * 1.45, 0, 1), s: 0.90 + 0.10 * p, y: lerp(36, 0, clamp(p, 0, 1)) };
+}
+function xf(el, o) {
+  if (!el) return;
+  const t = [];
+  if (o.cx) t.push("translateX(-50%)");
+  if (o.cy) t.push("translateY(-50%)");
+  t.push(`translate3d(${o.x || 0}px, ${o.y || 0}px, 0) scale(${o.s == null ? 1 : o.s}) rotate(${o.r || 0}deg)`);
+  el.style.transform = t.join(" ");
+  if (o.o != null) el.style.opacity = o.o;
+}
+function layer(id, t, a, b, fadeIn, fadeOut) {
+  const el = $(id);
+  let o = (t >= a && t < b) ? 1 : 0;
+  if (fadeIn && t >= a && t < a + fadeIn) o = smooth(seg(t, a, a + fadeIn));
+  if (fadeOut && t > b - fadeOut && t < b) o = 1 - smooth(seg(t, b - fadeOut, b));
+  el.style.opacity = o;
+  el.style.visibility = o > 0.002 ? "visible" : "hidden";
+}
+
+const CAM = [
+  { t: 21600, y: 0, s: 1.0 },
+  { t: 24800, y: 0, s: 1.07 },
+  { t: 32800, y: 1200, s: 1.0 },
+  { t: 43800, y: 1200, s: 1.0 },
+  { t: 45600, y: 2400, s: 1.04 },
+  { t: 52000, y: 2400, s: 1.04 }
+];
+const REEL = [
+  { t: 0, y: 0 },
+  { t: 7000, y: 0 },
+  { t: 7800, y: -63 },
+  { t: 8600, y: -126 },
+  { t: 9400, y: -189 }
+];
+const KIN = [
+  { t: 62800, y: 74 },
+  { t: 66800, y: 0 },
+  { t: 70800, y: -74 },
+  { t: 74800, y: -74 }
+];
+
+function seek(t) {
+  t = clamp(t, 0, DURATION);
+  window.__T = t;
+
+  const cream = t >= 17600 && t < 51800;
+  const darkAtmo = t < 17600 || t >= 74800;
+  $("#heroBg").style.opacity = darkAtmo ? (RENDER ? 0.22 : 0.38) : 0;
+  $("#stage").style.background = cream ? "var(--cream)" : "var(--dark)";
+
+  layer("#problem", t, 0, 18400, 1, 900);
+  layer("#reveal", t, 16800, 23200, 400, 500);
+  layer("#sol", t, 21600, 52200, 800, 600);
+  layer("#flex", t, 51000, 63800, 500, 400);
+  layer("#kin", t, 62400, 76800, 400, 400);
+  layer("#out", t, 75200, DURATION, 500, 1);
+
+  const s1 = pop(t, 80, 100, 16);
+  xf($("#pSearch"), { o: s1.o * (1 - smooth(seg(t, 1900, 2500))), y: s1.y, s: s1.s });
+
+  const s2 = pop(t, 2000, 100, 16);
+  xf($("#pKilled"), { o: s2.o * (1 - smooth(seg(t, 4200, 4800))), y: s2.y, s: s2.s });
+
+  const dockIn = pop(t, 4400, 90, 16);
+  const dockDown = follow(t, [
+    { t: 0, y: 0 },
+    { t: 4400, y: 0 },
+    { t: 6600, y: 268 }
+  ], 70, 14).y;
+  const suck = smooth(seg(t, 13600, 16400));
+  xf($("#pDock"), {
+    o: dockIn.o * (1 - suck),
+    y: dockDown - suck * 80,
+    s: dockIn.s * (1 - suck * 0.9)
+  });
+  $$("#pDock .mark").forEach((el, i) => {
+    const home = [-186, -62, 62, 186][i];
+    const sk = smooth(seg(t, 13700 + i * 70, 16200 + i * 70));
+    el.style.transform = `translate3d(${lerp(0, -home, sk)}px, ${-sk * 40}px, 0) scale(${1 - sk})`;
+  });
+
+  const they = pop(t, 6400, 90, 16);
+  const typeOut = 1 - smooth(seg(t, 10200, 11000));
+  xf($("#pThey"), { cx: true, cy: true, o: they.o * typeOut, y: they.y - 118, s: they.s });
+  const reel = follow(t, REEL, 140, 18);
+  xf($("#pReel"), {
+    cx: true, cy: true,
+    o: (t >= 6400 && t < 11000) ? they.o * typeOut : 0,
+    y: 36
+  });
+  $("#reelInner").style.transform = `translate3d(0, ${reel.y}px, 0)`;
+
+  const chatOn = t >= 10400 && t < 14400;
+  xf($("#pChat"), {
+    cy: true,
+    o: chatOn ? smooth(seg(t, 10400, 11200)) * (1 - smooth(seg(t, 13600, 14400))) : 0,
+    y: -70
+  });
+  [0, 1, 2, 3].forEach((i) => {
+    const p = pop(t, 10700 + i * 680, 120, 16);
+    xf($("#b" + i), { o: chatOn ? p.o : 0, x: (1 - p.o) * -24, y: p.y, s: p.s });
+  });
+
+  const holeP = spring01(t, 13600, 55, 14);
+  const holeBack = smooth(seg(t, 17200, 18600));
+  xf($("#pHole"), {
+    o: t >= 13600 ? clamp(holeP * 2.4, 0, 1) * (1 - holeBack) : 0,
+    s: lerp(0.2, 2.8, clamp(holeP, 0, 1.08)) * (1 - holeBack * 0.45)
+  });
+
+  const wipeP = smooth(seg(t, 16800, 18800));
+  $("#wipe").style.transform = `scaleY(${wipeP})`;
+  $("#wipe").style.opacity = t >= 16800 && t < 21800 ? 1 : 0;
+  const intro = pop(t, 18400, 70, 14);
+  xf($("#rIntro"), { cx: true, cy: true, o: intro.o * (1 - smooth(seg(t, 20400, 21400))), s: intro.s, y: intro.y });
+  const nm = pop(t, 20600, 65, 14);
+  xf($("#rName"), { cx: true, cy: true, o: nm.o * (1 - smooth(seg(t, 22400, 23200))), s: nm.s, y: nm.y });
+
+  const cam = follow(t, CAM, 48, 12);
+  $("#cam").style.transform = `translate3d(0, ${-cam.y}px, 0) scale(${cam.s})`;
+  $("#bead").style.top = (lerp(0, 86, clamp(cam.y / 2400, 0, 1))) + "%";
+
+  const typed = t < 23600 ? "" : ASK.slice(0, Math.min(ASK.length, Math.floor((t - 23600) / 1000 * 18)));
+  $("#typed").textContent = typed;
+  $("#caret").style.opacity = (t >= 23600 && t < 33000 && (typed.length < ASK.length || Math.floor(t / 530) % 2)) ? 1 : 0;
+
+  const treeOn = t >= 31800;
+  $("#tLine").style.height = (treeOn ? 16 + smooth(seg(t, 32200, 43000)) * 380 : 0) + "px";
+  $$("#blkTree .tnode").forEach((el, i) => {
+    const p = pop(t, 32600 + i * 1400, 80, 15);
+    xf(el, { o: treeOn ? p.o : 0, y: p.y, s: p.s });
+  });
+
+  $$("#flex .barrow").forEach((row, i) => {
+    const p = clamp(spring01(t, 51800 + i * 180, 70, 14), 0, 1.05);
+    row.querySelector(".fill").style.width = (parseFloat(row.dataset.w) * Math.min(p, 1) * 100) + "%";
+    xf(row, { o: pop(t, 51400 + i * 180, 90, 16).o });
+  });
+
+  const creamKin = t >= 70800 && t < 75600;
+  $("#kin").style.background = creamKin ? "var(--cream)" : "transparent";
+  const kMove = follow(t, KIN, 90, 16);
+  const kShow = pop(t, 62800, 80, 15);
+  const kOut = 1 - smooth(seg(t, 74800, 76400));
+  xf($("#kReel"), { cx: true, cy: true, o: kShow.o * kOut, y: kMove.y, s: kShow.s });
+  $$("#kReel span").forEach((el, i) => {
+    el.style.color = (creamKin && i === 2) ? "#1C1916" : (i === Math.round(-kMove.y / 74) ? "#FFF8EE" : "#5A564E");
+  });
+
+  const mark = pop(t, 75600, 70, 14);
+  xf($("#oMark"), { o: mark.o * (1 - smooth(seg(t, 77800, 78800))), s: mark.s, y: mark.y });
+  const url = pop(t, 78200, 65, 14);
+  xf($("#oUrl"), { cx: true, cy: true, o: url.o, s: url.s, y: url.y + 90 });
+}
+
+let playing = AUTO, acc = startAt, last = 0;
+function frame(now) {
+  if (!last) last = now;
+  const dt = Math.min(32, now - last);
+  last = now;
+  if (playing) acc = Math.min(DURATION, acc + dt);
+  seek(acc);
+  if (playing && acc >= DURATION) playing = false;
+  if (!RENDER) requestAnimationFrame(frame);
+}
+window.__LACUNA_SEEK = (ms) => { acc = ms; last = 0; seek(ms); };
+window.__LACUNA_DURATION = DURATION;
+window.__LACUNA_READY = false;
+
+function fit() {
+  document.documentElement.style.setProperty("--fit", Math.min(innerWidth / 1920, innerHeight / 1080));
+}
+addEventListener("resize", fit); fit();
+if (RENDER) {
+  document.documentElement.classList.add("render");
+  $("#hud").classList.add("off");
+}
+if (window.initShader) {
+  initShader($("#heroShader"), {
+    saturation: 0.88, brightness: -0.12, grain: 0.07,
+    timeScale: RENDER ? 0 : 0.45, cursorEnabled: false
+  });
+}
+Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1800))]).then(() => {
+  window.__LACUNA_READY = true;
+  seek(acc);
+  if (!RENDER) requestAnimationFrame(frame);
+});
+addEventListener("keydown", (e) => {
+  if (RENDER) return;
+  if (e.code === "Space") { e.preventDefault(); playing = !playing; last = 0; }
+  if (e.key === "r" || e.key === "R") { acc = 0; playing = true; last = 0; }
+  if (e.key === "ArrowRight") { playing = false; acc = Math.min(DURATION, acc + 250); seek(acc); }
+  if (e.key === "ArrowLeft") { playing = false; acc = Math.max(0, acc - 250); seek(acc); }
+});
+</script>
+</body>
+</html>
