@@ -110,6 +110,9 @@ The scripts behind each result file:
 | `rsi.py`, `rsi2.py` | the self-improvement loop, without and with the acceptance test (`rsi.json`, `rsi2.json`) |
 | `rsi_xjudge.py`, `rsi_cjudge.py` | blind pairwise judges from two other model families (`rsi_xjudge.json`, `rsi_cjudge.json`) |
 | `rsi_lenmatch.py` | the same comparison with every draft held to 600 words (`rsi_lenmatch.json`) |
+| `rsi3.py` | the larger outside-judge test of the round-one rules on 184 ideas, planned in `RSI3_PREREG.md` (`rsi3.json`, `rsi3.jsonl`) |
+| `rsi3b.py` | the same test with claims of work not done barred in both arms, planned in `RSI3B_PREREG.md` (`rsi3b.json`, `rsi3b.jsonl`, spot check in `rsi3b_spotcheck.json`) |
+| `check_links.py` | HTTP check of every URL in the rsi3b drafts; dead means 404 or 410 (`rsi3b_links.json`) |
 | `live_usage.py` | use of the public instance as totals only, with lower and upper bounds (`live_usage.json`); it reads production storage read-only, so only the maintainers can rerun it |
 
 Rerunning the scripts themselves needs the keys in `.env.example` and makes paid model calls.

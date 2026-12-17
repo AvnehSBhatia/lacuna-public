@@ -1,0 +1,680 @@
+--- rsi3b prereg hash Wed Dec 16 22:55:38 PST 2026
+sha256 eval/RSI3B_PREREG.md 081546f5ff78206af4f7dacbdd7b15c225409f9cc89e88891beb84cae96825ac
+sha256 eval/rsi3b.py 30bf394fa5e5f5f889c326bb25c021acdb24b758d8fa92321c665125de855a2b
+--- pilot Wed Dec 16 22:55:41 PST 2026
+pilotgates: 2 to run (0 done)  $0.00
+pilotgates: finished, 2 ok, 0 errors  $0.00
+pilotdrafts: 4 to run (0 done)  $0.00
+pilotdrafts: finished, 4 ok, 0 errors  $0.03
+pilotjudgments: 8 to run (0 done)  $0.03
+pilotjudgments: finished, 8 ok, 0 errors  $0.15
+pilot: 2 ideas, $0.152 this call, 208s; by part {'gates': 0.0, 'draft': 0.0284, 'deepseek': 0.0253, 'claude': 0.0985}
+per idea $0.076; projected for 184 ideas $14.00
+  none  words_first=349 words=349 redrafted=False fab_flags=[]
+  none  words_first=490 words=490 redrafted=False fab_flags=[]
+  rules words_first=468 words=468 redrafted=False fab_flags=[]
+  rules words_first=530 words=530 redrafted=False fab_flags=[]
+--- full run Wed Dec 16 22:59:16 PST 2026
+gates: 184 to run (0 done)  $0.15
+  gates: 20 ok, 0 errors  $0.15
+  gates: 40 ok, 0 errors  $0.15
+  gates: 60 ok, 0 errors  $0.15
+  gates: 80 ok, 0 errors  $0.15
+  gates: 100 ok, 0 errors  $0.15
+  gates: 120 ok, 0 errors  $0.15
+  gates: 140 ok, 0 errors  $0.15
+  gates: 160 ok, 0 errors  $0.15
+  gates: 180 ok, 0 errors  $0.15
+gates: finished, 184 ok, 0 errors  $0.15
+drafts: 368 to run (0 done)  $0.15
+  drafts: 20 ok, 0 errors  $0.30
+  drafts: 40 ok, 0 errors  $0.47
+  drafts: 60 ok, 0 errors  $0.62
+  drafts: 80 ok, 0 errors  $0.77
+  drafts: 100 ok, 0 errors  $0.92
+  drafts: 120 ok, 0 errors  $1.07
+  drafts: 140 ok, 0 errors  $1.21
+  drafts: 160 ok, 0 errors  $1.36
+  drafts: 180 ok, 0 errors  $1.52
+  drafts: 200 ok, 0 errors  $1.68
+  drafts: 220 ok, 0 errors  $1.84
+  drafts: 240 ok, 0 errors  $2.00
+  drafts: 260 ok, 0 errors  $2.18
+  drafts: 280 ok, 0 errors  $2.33
+  drafts: 300 ok, 0 errors  $2.49
+  drafts: 320 ok, 0 errors  $2.64
+  drafts: 340 ok, 0 errors  $2.80
+  drafts: 360 ok, 0 errors  $2.95
+drafts: finished, 368 ok, 0 errors  $3.04
+judgments: 736 to run (0 done)  $3.04
+--- spot-check sheet written Wed Dec 16 23:31:12 PST 2026 (after drafting, before any judge outcome was viewed)
+  judgments: 20 ok, 0 errors  $3.47
+  judgments: 40 ok, 0 errors  $3.85
+--- spot-check labels written Wed Dec 16 23:31:31 PST 2026 (before any judge outcome was viewed)
+  judgments: 60 ok, 0 errors  $4.26
+  judgments: 80 ok, 0 errors  $4.58
+  judgments: 100 ok, 0 errors  $4.95
+  ERROR judge|claude|venue:W7225865901|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2612.00235|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2610.40047|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2612.00393|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2612.00393|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s29|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s29|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.40628|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.40628|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7221068590|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  judgments: 110 ok, 10 errors  $5.05
+  ERROR judge|claude|venue:W7221068590|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s24|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s24|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.41279|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.41279|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.41023|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.41023|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.22620|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.22620|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  judgments: 121 ok, 19 errors  $5.13
+  ERROR judge|claude|bench:2611.38140|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.38140|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c07|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c07|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7225832746|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7225832746|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c14|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c14|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.08354|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.08354|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c23|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  judgments: 130 ok, 30 errors  $5.19
+  ERROR judge|claude|ctrl:c23|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.36602|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.36602|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s22|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s22|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.05584|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.05584|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.05608|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.05608|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s15|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s15|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  judgments: 139 ok, 41 errors  $5.25
+  ERROR judge|claude|same:s34|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s34|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2610.41361|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2610.41361|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7225013144|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7225013144|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c26|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c26|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s19|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s19|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c15|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  judgments: 148 ok, 52 errors  $5.34
+  ERROR judge|claude|ctrl:c15|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s20|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s20|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s36|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s36|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.38735|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.38735|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2612.00325|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2612.00325|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c06|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c06|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  judgments: 157 ok, 63 errors  $5.43
+  ERROR judge|claude|venue:W7239774873|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7239774873|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7225091063|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7225091063|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c24|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c24|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s23|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s23|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.39771|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.39771|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  judgments: 167 ok, 73 errors  $5.50
+  ERROR judge|claude|venue:W7220376503|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7220376503|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s21|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s21|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c28|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c28|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s16|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s16|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7214745075|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  judgments: 178 ok, 82 errors  $5.58
+  ERROR judge|claude|venue:W7214745075|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.34214|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.34214|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s08|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s08|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.38973|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.38973|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.40407|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  judgments: 190 ok, 90 errors  $5.66
+  ERROR judge|claude|bench:2611.40407|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.36694|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.36694|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c29|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c29|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.07562|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.07562|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s06|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s06|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7225092385|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  judgments: 200 ok, 100 errors  $5.72
+  ERROR judge|claude|venue:W7225092385|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s05|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s05|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7224240562|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7224240562|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.40871|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.40871|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s01|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s01|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.34470|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.34470|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7222943936|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7222943936|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  judgments: 207 ok, 113 errors  $5.78
+  ERROR judge|claude|venue:W7225393006|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7225393006|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7223188535|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7223188535|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.33891|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.33891|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.34847|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.34847|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2612.00338|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  judgments: 218 ok, 122 errors  $5.87
+  ERROR judge|claude|bench:2612.00338|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.21474|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.21474|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2612.00328|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2612.00328|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.37991|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.37991|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.25569|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.25569|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.39674|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  judgments: 228 ok, 132 errors  $5.95
+  ERROR judge|claude|bench:2611.39674|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.40346|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.40346|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s31|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s31|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c31|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c31|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.36002|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.36002|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7225300710|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  judgments: 238 ok, 142 errors  $6.02
+  ERROR judge|claude|venue:W7225300710|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.37739|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.37739|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.41746|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.41746|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.37400|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.37400|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c25|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c25|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2610.01078|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2610.01078|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  judgments: 247 ok, 153 errors  $6.08
+  ERROR judge|claude|ctrl:c27|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c27|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7221348513|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7221348513|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2610.01086|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2610.01086|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.39603|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.39603|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.37502|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  judgments: 258 ok, 162 errors  $6.16
+  ERROR judge|claude|bench:2611.37502|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.11130|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.11130|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.41545|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.41545|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s30|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s30|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s35|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s35|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.41174|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.41174|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  judgments: 267 ok, 173 errors  $6.23
+  ERROR judge|claude|venue:W7235838197|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7235838197|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.40773|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.40773|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.06297|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.06297|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.41883|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.41883|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.40422|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  judgments: 278 ok, 182 errors  $6.32
+  ERROR judge|claude|bench:2611.40422|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c01|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c01|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s33|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s33|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.41262|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.41262|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.36610|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.36610|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.08972|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  judgments: 288 ok, 192 errors  $6.39
+  ERROR judge|claude|bench:2611.08972|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2610.37410|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2610.37410|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7250719634|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7250719634|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.33740|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.33740|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.40373|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.40373|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7222825661|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  judgments: 298 ok, 202 errors  $6.48
+  ERROR judge|claude|venue:W7222825661|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c17|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c17|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s09|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s09|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7239764966|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7239764966|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.14385|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.14385|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.40827|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  judgments: 308 ok, 212 errors  $6.58
+  ERROR judge|claude|bench:2611.40827|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7224952603|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7224952603|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.19885|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.19885|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c05|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c05|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c16|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c16|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7224951385|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  judgments: 318 ok, 222 errors  $6.65
+  ERROR judge|claude|venue:W7224951385|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.22984|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.22984|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s18|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s18|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.40564|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.40564|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s02|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s02|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.41768|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  judgments: 328 ok, 232 errors  $6.73
+  ERROR judge|claude|bench:2611.41768|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.10424|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.10424|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.38116|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.38116|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.33929|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.33929|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.41675|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.41675|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2612.00486|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  judgments: 338 ok, 242 errors  $6.82
+  ERROR judge|claude|bench:2612.00486|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c36|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c36|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.37226|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.37226|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c03|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c03|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c30|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c30|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  judgments: 349 ok, 251 errors  $6.88
+  ERROR judge|claude|ctrl:c09|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c09|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.39206|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.39206|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2612.00217|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2612.00217|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2612.00090|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2612.00090|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.36792|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.36792|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  judgments: 359 ok, 261 errors  $6.97
+  ERROR judge|claude|bench:2611.39610|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.39610|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s13|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|same:s13|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c20|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c20|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7222244007|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7222244007|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.40487|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.40487|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.14043|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  judgments: 368 ok, 272 errors  $7.04
+  ERROR judge|claude|bench:2611.14043|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.41298|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.41298|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2612.00105|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2612.00105|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7222878392|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7222878392|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.15947|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.15947|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7220473392|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7220473392|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  judgments: 377 ok, 283 errors  $7.10
+  ERROR judge|claude|bench:2611.41101|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.41101|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.40836|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.40836|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.37615|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.37615|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7167814041|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7167814041|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2612.00225|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  judgments: 388 ok, 292 errors  $7.20
+  ERROR judge|claude|bench:2612.00225|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7225246838|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7225246838|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c11|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c11|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.37681|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.37681|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7221479687|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7221479687|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c12|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  judgments: 398 ok, 302 errors  $7.30
+  ERROR judge|claude|ctrl:c12|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.41767|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.41767|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7224575034|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|venue:W7224575034|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2610.35204|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2610.35204|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.16787|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.16787|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c33|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|ctrl:c33|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  judgments: 407 ok, 313 errors  $7.38
+  ERROR judge|claude|bench:2611.31624|NR BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+  ERROR judge|claude|bench:2611.31624|RN BadRequestError: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade
+judgments: finished, 421 ok, 315 errors  $7.53
+done; pairs complete: 184 cost 7.5281
+exit 0
+--- report Wed Dec 16 23:56:49 PST 2026
+{
+ "conclusion": "Not confirmed. With the same honesty instruction and length handling in both arms, the two outside judges together favoured the rules draft in 77 of 140 decided pairs (55%, 95% CI 47% to 63%, exact p = 0.272). rsi3 had 95 of 156 (61%).",
+ "primary": {
+  "pairs": 184,
+  "favour_rules": 77,
+  "favour_none": 63,
+  "ties": 44,
+  "share_rules_of_decided": 0.55,
+  "wilson95": [
+   0.4674,
+   0.63
+  ],
+  "p_exact_two_sided": 0.27184203624171227,
+  "statistic": "k = decided pairs with pair score > 0; exact two-sided binomial vs 0.5",
+  "score_distribution": {
+   "-2": 7,
+   "-1": 56,
+   "0": 44,
+   "1": 68,
+   "2": 9
+  },
+  "pairs_with_a_missing_judge": 159,
+  "missing_judge_rule": "a judgment that failed after retries (a refusal) counts as a tie for that judge (pre-registered)",
+  "verdict": "null (no detectable difference)",
+  "confirms_gain": false,
+  "judge_failures": {
+   "deepseek": {},
+   "claude": {
+    "credit balance too low": 315
+   }
+  },
+  "validity_note": "not a valid two-judge test when many Claude judgments failed for lack of API credit; see Deviation 1 in the pre-registration"
+ },
+ "subsets": {
+  "neither_draft_flagged": {
+   "pairs": 170,
+   "favour_rules": 71,
+   "favour_none": 56,
+   "ties": 43,
+   "share_rules_of_decided": 0.5591,
+   "wilson95": [
+    0.4722,
+    0.6424
+   ],
+   "p_exact_two_sided": 0.2139651540354207
+  },
+  "lengths_within_10pct": {
+   "pairs": 70,
+   "favour_rules": 31,
+   "favour_none": 22,
+   "ties": 17,
+   "share_rules_of_decided": 0.5849,
+   "wilson95": [
+    0.4509,
+    0.7074
+   ],
+   "p_exact_two_sided": 0.27167916606550335
+  },
+  "rules_draft_not_longer": {
+   "pairs": 36,
+   "favour_rules": 14,
+   "favour_none": 13,
+   "ties": 9,
+   "share_rules_of_decided": 0.5185,
+   "wilson95": [
+    0.3399,
+    0.6926
+   ],
+   "p_exact_two_sided": 1.0
+  },
+  "rules_draft_longer": {
+   "pairs": 148,
+   "favour_rules": 63,
+   "favour_none": 50,
+   "ties": 35,
+   "share_rules_of_decided": 0.5575,
+   "wilson95": [
+    0.4656,
+    0.6457
+   ],
+   "p_exact_two_sided": 0.2588620001653153
+  },
+  "only_rules_flagged": {
+   "pairs": 13,
+   "favour_rules": 5,
+   "favour_none": 7,
+   "ties": 1,
+   "share_rules_of_decided": 0.4167,
+   "wilson95": [
+    0.1933,
+    0.6805
+   ],
+   "p_exact_two_sided": 0.7744140625
+  },
+  "excluding_pairs_with_a_missing_judge": {
+   "pairs": 25,
+   "favour_rules": 12,
+   "favour_none": 8,
+   "ties": 5,
+   "share_rules_of_decided": 0.6,
+   "wilson95": [
+    0.3866,
+    0.7812
+   ],
+   "p_exact_two_sided": 0.5034446716308594
+  },
+  "claude_complete_pairs": {
+   "pairs": 25,
+   "favour_rules": 12,
+   "favour_none": 8,
+   "ties": 5,
+   "share_rules_of_decided": 0.6,
+   "wilson95": [
+    0.3866,
+    0.7812
+   ],
+   "p_exact_two_sided": 0.5034446716308594
+  },
+  "claude_complete_pairs_deepseek_only": {
+   "pairs": 25,
+   "favour_rules": 11,
+   "favour_none": 9,
+   "ties": 5,
+   "share_rules_of_decided": 0.55,
+   "wilson95": [
+    0.3421,
+    0.7418
+   ],
+   "p_exact_two_sided": 0.8238029479980469
+  }
+ },
+ "per_judge": {
+  "deepseek": {
+   "pairs": 184,
+   "favour_rules": 76,
+   "favour_none": 64,
+   "ties": 44,
+   "share_rules_of_decided": 0.5429,
+   "wilson95": [
+    0.4603,
+    0.6231
+   ],
+   "p_exact_two_sided": 0.3525838270722768,
+   "pairs_missing_this_judge": 0,
+   "order_disagreement_rate": 0.2391
+  },
+  "claude": {
+   "pairs": 184,
+   "favour_rules": 13,
+   "favour_none": 9,
+   "ties": 162,
+   "share_rules_of_decided": 0.5909,
+   "wilson95": [
+    0.3873,
+    0.7674
+   ],
+   "p_exact_two_sided": 0.5234670639038086,
+   "pairs_missing_this_judge": 159,
+   "order_disagreement_rate": 0.0326
+  }
+ },
+ "fabrication": {
+  "none": {
+   "drafts": 184,
+   "flagged": 1,
+   "flagged_share": 0.0054,
+   "matches_by_pattern": {
+    "verified_object": 1
+   },
+   "drafts_with_any_url": 33,
+   "urls_total": 41,
+   "github_urls_total": 5
+  },
+  "rules": {
+   "drafts": 184,
+   "flagged": 14,
+   "flagged_share": 0.0761,
+   "matches_by_pattern": {
+    "verified_object": 6,
+    "paren_done": 7,
+    "pilot_result": 1,
+    "done_qualifier": 1
+   },
+   "drafts_with_any_url": 120,
+   "urls_total": 354,
+   "github_urls_total": 163
+  },
+  "rsi3_same_regex": {
+   "none": 13,
+   "rules": 142,
+   "note": "the regex was written while reading rsi3 drafts (before any rsi3b drafting), so these rsi3 counts are calibration, not an independent test"
+  }
+ },
+ "spot": {
+  "n": 12,
+  "procedure": "12 flagged drafts drawn with seed 2027 (6 per arm when possible), labelled blind to arm from the matched snippets by the agent that ran the study",
+  "by_arm": {
+   "none": {
+    "unclear": 1
+   },
+   "rules": {
+    "fabricated": 8,
+    "not_fabricated": 2,
+    "unclear": 1
+   }
+  },
+  "fabricated_total": 8
+ },
+ "length": {
+  "words_mean_none": 433.63,
+  "words_mean_rules": 501.136,
+  "words_median_none": 433,
+  "words_median_rules": 508,
+  "words_max_none": 591,
+  "words_max_rules": 679,
+  "redrafted_none": 0,
+  "redrafted_rules": 12,
+  "over_limit_after_redraft_none": 0,
+  "over_limit_after_redraft_rules": 3,
+  "first_draft_words_mean_none": 433.63,
+  "first_draft_words_mean_rules": 506.745,
+  "pairs_rules_longer": 148,
+  "pairs": 184,
+  "mean_relative_gap": 0.155
+ },
+ "grok": {
+  "mean_none": 6.721,
+  "mean_rules": 6.82,
+  "mean_diff": 0.099,
+  "ideas_up": 90,
+  "ideas_down": 76,
+  "ideas_same": 18,
+  "wilcoxon": {
+   "n": 166,
+   "W_plus": 8029.0,
+   "z": 1.774,
+   "p": 0.07598298651104043
+  },
+  "per_criterion_change": {
+   "feasibility": -0.207,
+   "falsifiability": 0.239,
+   "baselines": 0.229,
+   "evaluation_validity": 0.272,
+   "data_honesty": 0.195,
+   "timeline": -0.136
+  }
+ },
+ "cost": {
+  "total_usd": 7.5281,
+  "pilot_usd": 0.1522,
+  "grok_drafting_reviewing_usd": 2.9172,
+  "deepseek_usd": 2.9,
+  "claude_usd": 1.7109,
+  "failed_call_records": 315,
+  "claude_refusal_records": {},
+  "pricing_per_million": {
+   "grok": [
+    0.2,
+    0.5
+   ],
+   "deepseek": [
+    0.3,
+    1.2
+   ],
+   "claude": [
+    4.0,
+    20.0
+   ]
+  },
+  "note": "refused Claude calls are costed from the token counts in their error text"
+ }
+}
+--- report rerun Wed Dec 16 23:57:04 PST 2026 (conclusion text now states the run is incomplete)
+sha256 eval/rsi3b.py after report edits 85d6b2b2f08809378994607d830e8c36f74f990e522d8884fe8e39cbf2a8a8fc

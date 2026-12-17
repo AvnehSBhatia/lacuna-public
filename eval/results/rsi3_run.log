@@ -1,0 +1,108 @@
+gates: 184 to run (0 done)  $0.17
+  gates: 20 ok, 0 errors  $0.24
+  gates: 40 ok, 0 errors  $0.30
+  gates: 60 ok, 0 errors  $0.36
+  gates: 80 ok, 0 errors  $0.43
+  gates: 100 ok, 0 errors  $0.50
+  gates: 120 ok, 0 errors  $0.56
+  gates: 140 ok, 0 errors  $0.63
+  gates: 160 ok, 0 errors  $0.70
+  gates: 180 ok, 0 errors  $0.77
+gates: finished, 184 ok, 0 errors  $0.79
+drafts: 368 to run (0 done)  $0.79
+  drafts: 20 ok, 0 errors  $0.95
+  drafts: 40 ok, 0 errors  $1.12
+--- restart Wed Dec 16 21:37:14 PST 2026
+gates: 0 to run (184 done)  $1.19
+gates: finished, 0 ok, 0 errors  $1.19
+drafts: 320 to run (48 done)  $1.19
+  drafts: 20 ok, 0 errors  $1.32
+  drafts: 40 ok, 0 errors  $1.47
+  drafts: 60 ok, 0 errors  $1.63
+  drafts: 80 ok, 0 errors  $1.78
+  drafts: 100 ok, 0 errors  $1.93
+  drafts: 120 ok, 0 errors  $2.08
+  drafts: 140 ok, 0 errors  $2.23
+  drafts: 160 ok, 0 errors  $2.40
+  drafts: 180 ok, 0 errors  $2.55
+  drafts: 200 ok, 0 errors  $2.71
+  drafts: 220 ok, 0 errors  $2.87
+  drafts: 240 ok, 0 errors  $3.03
+  drafts: 260 ok, 0 errors  $3.17
+  drafts: 280 ok, 0 errors  $3.32
+  drafts: 300 ok, 0 errors  $3.47
+  drafts: 320 ok, 0 errors  $3.64
+drafts: finished, 320 ok, 0 errors  $3.64
+judgments: 736 to run (0 done)  $3.64
+  judgments: 20 ok, 0 errors  $4.05
+  judgments: 40 ok, 0 errors  $4.43
+  judgments: 60 ok, 0 errors  $4.83
+  judgments: 80 ok, 0 errors  $5.29
+  ERROR judge|claude|bench:2610.17108|NR RuntimeError: refusal: bio|4164|0
+  judgments: 99 ok, 1 errors  $5.65
+  judgments: 119 ok, 1 errors  $5.93
+  judgments: 139 ok, 1 errors  $6.35
+  judgments: 159 ok, 1 errors  $6.73
+  judgments: 179 ok, 1 errors  $7.06
+  judgments: 199 ok, 1 errors  $7.47
+  judgments: 219 ok, 1 errors  $7.87
+  judgments: 239 ok, 1 errors  $8.23
+  judgments: 259 ok, 1 errors  $8.69
+  judgments: 279 ok, 1 errors  $9.02
+  judgments: 299 ok, 1 errors  $9.45
+  judgments: 319 ok, 1 errors  $9.80
+  ERROR judge|claude|venue:W7223188535|RN RuntimeError: refusal: bio|3996|0
+  judgments: 338 ok, 2 errors  $10.06
+  judgments: 358 ok, 2 errors  $10.44
+  ERROR judge|claude|bench:2611.37991|RN RuntimeError: refusal: bio|3883|0
+  judgments: 377 ok, 3 errors  $10.84
+  judgments: 397 ok, 3 errors  $11.29
+  judgments: 417 ok, 3 errors  $11.69
+  ERROR judge|claude|bench:2611.37502|RN RuntimeError: refusal: cyber|3755|0
+  judgments: 436 ok, 4 errors  $12.02
+  judgments: 456 ok, 4 errors  $12.43
+  judgments: 476 ok, 4 errors  $12.82
+  ERROR judge|claude|bench:2610.37410|NR RuntimeError: refusal: bio|4062|0
+  ERROR judge|claude|bench:2610.37410|RN RuntimeError: refusal: bio|4062|0
+  judgments: 494 ok, 6 errors  $13.08
+  judgments: 514 ok, 6 errors  $13.46
+  ERROR judge|claude|venue:W7224952603|NR RuntimeError: refusal: bio|4100|0
+  ERROR judge|claude|venue:W7224952603|RN RuntimeError: refusal: bio|4100|0
+  judgments: 532 ok, 8 errors  $13.78
+  ERROR judge|claude|same:s18|NR RuntimeError: refusal: bio|4005|0
+  ERROR judge|claude|same:s18|RN RuntimeError: refusal: bio|4005|0
+  judgments: 550 ok, 10 errors  $14.14
+  ERROR judge|claude|bench:2611.10424|NR RuntimeError: refusal: bio|3917|0
+  ERROR judge|claude|bench:2611.10424|RN RuntimeError: refusal: bio|3917|0
+  judgments: 568 ok, 12 errors  $14.53
+  judgments: 588 ok, 12 errors  $14.91
+  judgments: 608 ok, 12 errors  $15.31
+  judgments: 628 ok, 12 errors  $15.67
+  judgments: 648 ok, 12 errors  $16.03
+  judgments: 668 ok, 12 errors  $16.42
+  judgments: 688 ok, 12 errors  $16.81
+  judgments: 708 ok, 12 errors  $17.12
+  ERROR judge|claude|ctrl:c33|NR RuntimeError: refusal: bio|3906|0
+judgments: finished, 723 ok, 13 errors  $17.34
+done; pairs complete: 184 cost 17.3362
+--- retry errors Wed Dec 16 22:43:38 PST 2026
+gates: 0 to run (184 done)  $17.34
+gates: finished, 0 ok, 0 errors  $17.34
+drafts: 0 to run (368 done)  $17.34
+drafts: finished, 0 ok, 0 errors  $17.34
+judgments: 13 to run (723 done)  $17.34
+  ERROR judge|claude|bench:2610.17108|NR RuntimeError: refusal: bio|4164|0
+  ERROR judge|claude|venue:W7224952603|NR RuntimeError: refusal: bio|4100|0
+  ERROR judge|claude|bench:2611.37502|RN RuntimeError: refusal: cyber|3755|0
+  ERROR judge|claude|same:s18|NR RuntimeError: refusal: bio|4005|0
+  ERROR judge|claude|bench:2611.37991|RN RuntimeError: refusal: bio|3883|0
+  ERROR judge|claude|venue:W7224952603|RN RuntimeError: refusal: bio|4100|0
+  ERROR judge|claude|same:s18|RN RuntimeError: refusal: bio|4005|0
+  ERROR judge|claude|venue:W7223188535|RN RuntimeError: refusal: bio|3996|0
+  ERROR judge|claude|bench:2610.37410|RN RuntimeError: refusal: bio|4062|0
+  ERROR judge|claude|ctrl:c33|NR RuntimeError: refusal: bio|3906|50
+  ERROR judge|claude|bench:2611.10424|NR RuntimeError: refusal: bio|3917|0
+  ERROR judge|claude|bench:2611.10424|RN RuntimeError: refusal: bio|3917|0
+  ERROR judge|claude|bench:2610.37410|NR RuntimeError: refusal: bio|4062|0
+judgments: finished, 0 ok, 13 errors  $17.34
+done; pairs complete: 184 cost 17.3362

@@ -500,6 +500,85 @@ else:
     for k in ("LiveRuns", "LiveProposals", "LivePapers", "LiveDate"):
         mac(k, "--")
 
+# Larger review-loop test with two outside judges (eval/rsi3.py, plan eval/RSI3_PREREG.md) and its
+# rerun with claims of work not done forbidden in both arms (eval/rsi3b.py, plan eval/RSI3B_PREREG.md).
+_r3f, _r3bf = RES / "rsi3.json", RES / "rsi3b.json"
+if _r3f.exists() and _r3bf.exists():
+    _r3, _r3b = json.loads(_r3f.read_text()), json.loads(_r3bf.read_text())
+
+    def _share(c):
+        return f"{100 * c['favour_rules'] / (c['favour_rules'] + c['favour_none']):.0f}\\%"
+
+    def _wins(c):
+        return f"{c['favour_rules']} of {c['favour_rules'] + c['favour_none']}"
+
+    def _jud(tag, c):
+        mac(f"{tag}Pct", _share(c)); mac(f"{tag}Win", _wins(c))
+        mac(f"{tag}CI", _ci(c["wilson95"])); mac(f"{tag}P", fmt_p(c["p_exact_two_sided"]))
+
+    _s3, _s3b = _r3["settings"], _r3b["settings"]
+    assert _s3["rules_text"] == _s3b["rules_text"] and _r3["ideas"]["n"] == _r3b["ideas"]["n"]
+    mac("RtN", str(_r3["ideas"]["n"])); mac("RtRules", str(_s3["n_rules"])); mac("RtLimit", str(_s3["word_limit"]))
+    mac("RtSeed", str(_s3["seed"]))
+    _jud("Rt", _r3["primary"])
+    _jud("RtDs", _r3["secondary_exploratory"]["per_judge"]["deepseek"])
+    _jud("RtCl", _r3["secondary_exploratory"]["per_judge"]["claude"])
+    _jud("RtbDs", _r3b["secondary_exploratory"]["per_judge"]["deepseek"])
+    _jud("RtbPrim", _r3b["primary"])
+    _jud("RtbCl", _r3b["subsets"]["claude_complete_pairs"])
+    _jud("RtbNeither", _r3b["subsets"]["neither_draft_flagged"])
+    mac("RtbClPairs", str(_r3b["subsets"]["claude_complete_pairs"]["pairs"]))
+    _clj = _r3b["secondary_exploratory"]["per_judge"]["claude"]
+    mac("RtbClJudged", f"{_clj['single_judgments']} of {2 * _r3b['ideas']['n']}")
+    mac("RtMissing", str(_r3["primary"]["pairs_with_a_missing_judge"]))
+    # DeepSeek at equal length (logistic fit on the log length ratio, rsi3).
+    _lg = _r3["secondary_exploratory"]["length"]["logistic_on_log_length_ratio"]["deepseek"]
+    mac("RtDsEqLen", f"{100 * _lg['p_rules_at_equal_length']:.0f}\\%")
+    # Claims of work not done, by the fixed text pattern (written while reading rsi3 drafts).
+    _fb = _r3b["fabrication"]
+    mac("RtFlagRules", str(_fb["rsi3_same_regex"]["rules"])); mac("RtFlagNone", str(_fb["rsi3_same_regex"]["none"]))
+    mac("RtbFlagRules", str(_fb["rules"]["flagged"])); mac("RtbFlagNone", str(_fb["none"]["flagged"]))
+    # Links in the rerun's final drafts, HTTP-checked by eval/check_links.py (dead = 404/410; a lower bound).
+    _lkf = RES / "rsi3b_links.json"
+    if _lkf.exists():
+        _lk = json.loads(_lkf.read_text())
+        _lr, _ln0 = _lk["arms"]["rules"], _lk["arms"]["none"]
+        mac("RtbDeadRules", str(_lr["drafts_with_a_dead_url"])); mac("RtbDeadNone", str(_ln0["drafts_with_a_dead_url"]))
+        mac("RtbUrlRules", str(_lr["drafts_with_any_url"])); mac("RtbUrlNone", str(_ln0["drafts_with_any_url"]))
+        mac("RtbGitRules", str(_lr["github_mentions"])); mac("RtbGitNone", str(_ln0["github_mentions"]))
+        mac("RtbGitDead", str(_lr["github_mentions_dead"]))
+        mac("RtbUrlsChecked", str(_lk["unique_urls_checked"]))
+        mac("RtbLinkDate", "{} December {}".format(int(_lk["checked_at_utc"][8:10]), _lk["checked_at_utc"][:4]))
+    else:
+        print("WARNING: rsi3b_links.json missing; link macros not written")
+    _sp = _fb["spot_check"]["by_arm"]["rules"]
+    mac("RtbSpotFab", f"{_sp.get('fabricated', 0)} of {sum(_sp.values())}")
+    # Per idea, how DeepSeek's pair result moved from rsi3 to rsi3b (exact two-sided sign test).
+    _a = {q["idea"]: q["judges"]["deepseek"]["result"] for q in _r3["pairs_detail"]}
+    _b = {q["idea"]: q["judges"]["deepseek"]["result"] for q in _r3b["pairs_detail"]}
+    _up = sum(1 for k in _a if _b[k] > _a[k]); _dn = sum(1 for k in _a if _b[k] < _a[k])
+    _n, _k = _up + _dn, min(_up, _dn)
+    _ps = min(1.0, 2 * sum(math.comb(_n, i) for i in range(_k + 1)) / 2 ** _n)
+    mac("RtShiftUp", str(_up)); mac("RtShiftDown", str(_dn)); mac("RtShiftP", fmt_p(_ps))
+    # In-family Grok reviewer and lengths.
+    for _tag, _d in (("Rt", _r3), ("Rtb", _r3b)):
+        _g = _d["secondary_exploratory"]["grok_in_family_reviewer"]
+        mac(f"{_tag}GrokNone", f"{_g['mean_none']:.2f}"); mac(f"{_tag}GrokRules", f"{_g['mean_rules']:.2f}")
+        mac(f"{_tag}GrokGain", f"{_g['mean_diff']:+.2f}"); mac(f"{_tag}GrokP", fmt_p(_g["wilcoxon"]["p"]))
+        mac(f"{_tag}GrokUp", f"{_g['ideas_up']} of {_d['ideas']['n']}")
+        _ln = _d["secondary_exploratory"]["length"]
+        mac(f"{_tag}WordsNone", f"{_ln['words_mean_none']:.0f}"); mac(f"{_tag}WordsRules", f"{_ln['words_mean_rules']:.0f}")
+        mac(f"{_tag}Longer", f"{_ln['pairs_rules_longer']} of {_ln['pairs']}")
+        mac(f"{_tag}Cost", f"\\${_d['cost']['total_usd']:.0f}")
+    mac("RtbRedraft", str(_r3b["secondary_exploratory"]["length"]["redrafted_rules"]))
+    mac("RtbOverLimit", str(_r3b["secondary_exploratory"]["length"]["over_limit_after_redraft_rules"]))
+    mac("RtOverLimit", str(_r3["secondary_exploratory"]["length"]["over_limit_rules"]))
+    _src = _r3["ideas"]["by_source"]
+    mac("RtBench", str(_src["benchmark"])); mac("RtVenue", str(_src["venue"]))
+    mac("RtCtl", str(_src["control_same"] + _src["control_cross"]))
+else:
+    print("WARNING: rsi3/rsi3b results missing; larger review-loop macros not written")
+
 # Outside use of the public instance: totals only, from eval/live_usage.py (eval/results/live_usage.json).
 # Lower bound drops the team's browsers, launch-day browsers and browsers with 8+ runs; upper bound drops only the team's.
 _uf = RES / "live_usage.json"

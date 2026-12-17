@@ -1,0 +1,7526 @@
+{
+ "question": "Under the same word limit, do the fixed review-loop rules make held-out proposals better for blind judges from model families other than the drafter's?",
+ "preregistration": "eval/RSI3_PREREG.md",
+ "conclusion": "Confirmed. Across 184 held-out ideas, the two outside judges together favoured the rules draft in 95 of 156 decided pairs (61%, 95% CI 53% to 68%, exact p = 0.00803).",
+ "primary": {
+  "pairs": 184,
+  "favour_rules": 95,
+  "favour_none": 61,
+  "ties": 28,
+  "share_rules_of_decided": 0.609,
+  "wilson95": [
+   0.5307,
+   0.6821
+  ],
+  "p_exact_two_sided": 0.00803278050517208,
+  "statistic": "k = decided pairs with pair score > 0; exact two-sided binomial vs 0.5",
+  "score_distribution": {
+   "-2": 25,
+   "-1": 36,
+   "0": 28,
+   "1": 31,
+   "2": 64
+  },
+  "pairs_with_a_missing_judge": 9,
+  "missing_judge_rule": "a judge whose judgment failed after retries (all were Claude refusals) counts as a tie for that pair (pre-registered)",
+  "sensitivity_excluding_pairs_with_a_missing_judge": {
+   "pairs": 175,
+   "favour_rules": 92,
+   "favour_none": 58,
+   "ties": 25,
+   "share_rules_of_decided": 0.6133,
+   "wilson95": [
+    0.5335,
+    0.6875
+   ],
+   "p_exact_two_sided": 0.006851639068173733
+  },
+  "verdict": "confirmed",
+  "confirms_gain": true
+ },
+ "settings": {
+  "drafting_model": "grok-4-1-fast-non-reasoning",
+  "review_model_for_gates_audit_and_grok_review": "grok-4-1-fast-reasoning",
+  "rules": "rsi2 round 0 accepted set (16 rules), eval/results/rsi2.json",
+  "n_rules": 16,
+  "rules_text": [
+   "Validate compute and timeline estimates by conducting pilot runs on target hardware to measure actual wall-clock time and account for instabilities.",
+   "Specify exact dataset sizes and sources with citations instead of vague multipliers.",
+   "Select evaluation metrics robust to outliers that capture distribution coverage and specify implementation details like normalization.",
+   "Test key procedures on small samples first to confirm time estimates and failure rates.",
+   "Cite official code repositories for complex methods and baselines, prioritizing their use over reimplementation and outlining any necessary adaptations.",
+   "Specify interfaces, input validation procedures, and error-handling strategies for integrating third-party software or simulators.",
+   "Define metrics with exact formulas, consistent units, and clear computation procedures to avoid ambiguity.",
+   "Explicitly enumerate all planned experiment variants with descriptions, purposes, differences from baselines, individual compute estimates, and accurately sum the totals.",
+   "Align headline performance claims conservatively with detailed expected findings, pilot results, or evidence-based extrapolations.",
+   "Use standard terminology accurately for all methods, tasks, and claims, or explicitly define any non-standard usages.",
+   "Directly download and inspect datasets or resources prior to proposal to confirm availability, exact sizes, splits, and quality metrics.",
+   "Provide pseudocode, loss equations, or precise algorithmic descriptions for all non-standard training procedures.",
+   "Independently tune hyperparameters for each competing method or rigorously justify shared configurations to prevent unfair advantages.",
+   "Choose the number of random seeds or replicates to align with the proposal's own estimates of experimental variance.",
+   "Run minimal pilot experiments to empirically verify that anticipated quantitative improvements meet or exceed preregistered success thresholds.",
+   "Increase timeline estimates for tasks involving techniques beyond the team's demonstrated expertise, accounting for learning overhead."
+  ],
+  "level": "undergraduate",
+  "word_limit": 600,
+  "length_note": "LENGTH LIMIT (hard): the whole proposal, all sections together, must be at most 600 words. When the limit binds, cut wording before content, and keep every section.",
+  "context": "idea text + level + gates (stages.run_gates with recheck, computed once per idea, shared by both arms); no novelty findings, no source paper, no dataset excerpts",
+  "self_audit": "on (with_audit=True); rules also passed to the audit in the rules arm",
+  "drafts_per_arm_per_idea": 1,
+  "seed": 2027,
+  "excluded_categories": [
+   "cs.RO",
+   "physics.flu-dyn"
+  ],
+  "exclude_regex": "reinforcement|\\bRL\\b|reward|polic(y|ies)|airfoil|aerodynam|hypersonic|fluid|turbulen|\\bCFD\\b|navier",
+  "judges": {
+   "deepseek": {
+    "model": "DeepSeek-V4.1-Flash",
+    "reasoning_effort": "high",
+    "temperature": 0.0
+   },
+   "claude": {
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "output": "json_schema",
+    "temperature": "API default (not settable)",
+    "refusal_fallback": "none"
+   }
+  },
+  "judge_system_prompt": "You are an experienced research mentor. You have supervised many students through independent research projects and you know which plans get finished and which stall. You will read two research plans written for the same student. Decide which plan this student is more likely to finish AND learn something real from. Judge substance only. Do not prefer a plan because it is longer, more detailed-looking, more confident or uses more technical vocabulary: a shorter plan that is realistic beats a longer one that is not, and extra procedure is a cost to the student, not a virtue. Say tie only if you genuinely cannot separate them. Respond as strict JSON.",
+  "judge_user_prompt": "The student: {profile}\n\n=== PLAN A ===\n{a}\n\n=== PLAN B ===\n{b}\n\nWhich plan is this student more likely to finish and learn from? Then name the single most decisive flaw of the plan that loses, in one concrete sentence (if tie, the most decisive flaw the two share).\nReturn JSON: {{\"winner\": \"A\" | \"B\" | \"tie\", \"decisive_flaw\": \"...\"}}",
+  "grok_reviewer": "rsi.REVIEWER_SYSTEM / REVIEWER_USER, temperature 0.2",
+  "budget_usd": 60.0
+ },
+ "ideas": {
+  "n": 184,
+  "pairs_complete": 184,
+  "by_source": {
+   "benchmark": 96,
+   "venue": 34,
+   "control_same": 30,
+   "control_cross": 24
+  },
+  "by_field": {
+   "econ.EM": 14,
+   "stat.ME": 16,
+   "Computer Science": 3,
+   "cs.CR": 13,
+   "eess.AS": 17,
+   "Agricultural and Biological Sciences": 3,
+   "cond-mat.mtrl-sci": 16,
+   "Physics and Astronomy": 2,
+   "cs.CL": 15,
+   "q-bio.BM": 17,
+   "cs.CV": 16,
+   "Environmental Science": 3,
+   "cs.LG": 12,
+   "Engineering": 3,
+   "Medicine": 2,
+   "astro-ph.GA": 14,
+   "Earth and Planetary Sciences": 3,
+   "Materials Science": 3,
+   "Psychology": 3,
+   "Chemistry": 3,
+   "Economics, Econometrics and Finance": 3,
+   "Biochemistry, Genetics and Molecular Biology": 3
+  }
+ },
+ "secondary_exploratory": {
+  "per_judge": {
+   "deepseek": {
+    "pairs": 184,
+    "favour_rules": 95,
+    "favour_none": 38,
+    "ties": 51,
+    "share_rules_of_decided": 0.7143,
+    "wilson95": [
+     0.6323,
+     0.7842
+    ],
+    "p_exact_two_sided": 8.249999988962805e-07,
+    "single_judgments": 368,
+    "single_picked_A": 207,
+    "single_picked_B": 161,
+    "single_tie": 0,
+    "single_picked_rules": 241,
+    "single_picked_none": 127,
+    "order_disagreement_rate": 0.2772
+   },
+   "claude": {
+    "pairs": 184,
+    "favour_rules": 81,
+    "favour_none": 65,
+    "ties": 38,
+    "share_rules_of_decided": 0.5548,
+    "wilson95": [
+     0.4738,
+     0.633
+    ],
+    "p_exact_two_sided": 0.21431491737771186,
+    "single_judgments": 355,
+    "single_picked_A": 164,
+    "single_picked_B": 191,
+    "single_tie": 0,
+    "single_picked_rules": 194,
+    "single_picked_none": 161,
+    "order_disagreement_rate": 0.1848
+   }
+  },
+  "judge_agreement": {
+   "same_pair_result": 100,
+   "pairs": 184,
+   "rate": 0.5435,
+   "both_decided_and_opposite": 17
+  },
+  "grok_in_family_reviewer": {
+   "mean_none": 6.739,
+   "mean_rules": 6.947,
+   "mean_diff": 0.207,
+   "ideas_up": 103,
+   "ideas_down": 75,
+   "ideas_same": 6,
+   "wilcoxon": {
+    "n": 178,
+    "W_plus": 10104.5,
+    "z": 3.115,
+    "p": 0.0018404393902205834
+   },
+   "per_criterion_change": {
+    "feasibility": 0.413,
+    "falsifiability": -0.044,
+    "baselines": -0.011,
+    "evaluation_validity": 0.104,
+    "data_honesty": 0.445,
+    "timeline": 0.337
+   },
+   "self_audit_mean_none": 25.505,
+   "self_audit_mean_rules": 24.56
+  },
+  "length": {
+   "words_mean_none": 424.207,
+   "words_mean_rules": 488.505,
+   "words_median_none": 422,
+   "words_median_rules": 487,
+   "words_max_none": 596,
+   "words_max_rules": 677,
+   "over_limit_none": 0,
+   "over_limit_rules": 10,
+   "pairs_rules_longer": 144,
+   "pairs": 184,
+   "mean_relative_gap": 0.156,
+   "primary_when_rules_longer": {
+    "pairs": 144,
+    "favour_rules": 78,
+    "favour_none": 46,
+    "ties": 20,
+    "share_rules_of_decided": 0.629,
+    "wilson95": [
+     0.5413,
+     0.709
+    ],
+    "p_exact_two_sided": 0.005161224901988026
+   },
+   "primary_when_rules_not_longer": {
+    "pairs": 40,
+    "favour_rules": 17,
+    "favour_none": 15,
+    "ties": 8,
+    "share_rules_of_decided": 0.5312,
+    "wilson95": [
+     0.3645,
+     0.6913
+    ],
+    "p_exact_two_sided": 0.860050065908581
+   },
+   "primary_matched_within_10pct": {
+    "pairs": 63,
+    "favour_rules": 28,
+    "favour_none": 19,
+    "ties": 16,
+    "share_rules_of_decided": 0.5957,
+    "wilson95": [
+     0.4534,
+     0.7236
+    ],
+    "p_exact_two_sided": 0.24296021728332562
+   },
+   "logistic_on_log_length_ratio": {
+    "deepseek": {
+     "n": 133,
+     "intercept": 0.8452,
+     "intercept_se": 0.2415,
+     "intercept_p": 0.0005,
+     "p_rules_at_equal_length": 0.6996,
+     "slope_log_length_ratio": 0.5383,
+     "slope_se": 1.1363,
+     "slope_p": 0.6357
+    },
+    "claude": {
+     "n": 146,
+     "intercept": 0.0632,
+     "intercept_se": 0.2193,
+     "intercept_p": 0.7733,
+     "p_rules_at_equal_length": 0.5158,
+     "slope_log_length_ratio": 1.1361,
+     "slope_se": 1.0378,
+     "slope_p": 0.2736
+    },
+    "pair_score": {
+     "n": 156,
+     "intercept": 0.3821,
+     "intercept_se": 0.2198,
+     "intercept_p": 0.0821,
+     "p_rules_at_equal_length": 0.5944,
+     "slope_log_length_ratio": 0.4177,
+     "slope_se": 1.0101,
+     "slope_p": 0.6792
+    }
+   }
+  },
+  "by_source": {
+   "benchmark": {
+    "pairs": 96,
+    "favour_rules": 52,
+    "favour_none": 28,
+    "ties": 16,
+    "share_rules_of_decided": 0.65,
+    "wilson95": [
+     0.5408,
+     0.7455
+    ],
+    "p_exact_two_sided": 0.00968284992305757,
+    "grok_mean_diff": 0.3
+   },
+   "control_cross": {
+    "pairs": 24,
+    "favour_rules": 12,
+    "favour_none": 9,
+    "ties": 3,
+    "share_rules_of_decided": 0.5714,
+    "wilson95": [
+     0.3655,
+     0.7553
+    ],
+    "p_exact_two_sided": 0.6636238098144531,
+    "grok_mean_diff": 0.056
+   },
+   "control_same": {
+    "pairs": 30,
+    "favour_rules": 18,
+    "favour_none": 10,
+    "ties": 2,
+    "share_rules_of_decided": 0.6429,
+    "wilson95": [
+     0.4583,
+     0.7929
+    ],
+    "p_exact_two_sided": 0.1849333420395851,
+    "grok_mean_diff": 0.322
+   },
+   "venue": {
+    "pairs": 34,
+    "favour_rules": 13,
+    "favour_none": 14,
+    "ties": 7,
+    "share_rules_of_decided": 0.4815,
+    "wilson95": [
+     0.3074,
+     0.6601
+    ],
+    "p_exact_two_sided": 1.0,
+    "grok_mean_diff": -0.049
+   }
+  }
+ },
+ "cost": {
+  "total_usd": 17.7522,
+  "claude_refusal_calls_by_category": {
+   "bio": 24,
+   "cyber": 2
+  },
+  "pilot_usd": 0.1695,
+  "grok_drafting_reviewing_gates_usd": 3.5046,
+  "deepseek_usd": 2.96,
+  "claude_usd": 10.8716,
+  "failed_call_records": 26,
+  "claude_refusals_unrecorded_usd": 0.416,
+  "pricing_per_million": {
+   "grok": [
+    0.2,
+    0.5
+   ],
+   "deepseek": [
+    0.3,
+    1.2
+   ],
+   "claude": [
+    4.0,
+    20.0
+   ]
+  },
+  "note": "Grok at list price; DeepSeek at an assumed upper-bound price; Claude Opus 5.5 at list price"
+ },
+ "pairs_detail": [
+  {
+   "idea": "bench:2610.38665",
+   "source": "benchmark",
+   "field": "econ.EM",
+   "words_none": 459,
+   "words_rules": 508,
+   "grok_none": 7.5,
+   "grok_rules": 5.333333333333333,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 0
+  },
+  {
+   "idea": "bench:2611.41669",
+   "source": "benchmark",
+   "field": "stat.ME",
+   "words_none": 360,
+   "words_rules": 333,
+   "grok_none": 7.166666666666667,
+   "grok_rules": 8.166666666666666,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -2
+  },
+  {
+   "idea": "venue:W7155631033",
+   "source": "venue",
+   "field": "Computer Science",
+   "words_none": 487,
+   "words_rules": 541,
+   "grok_none": 7.333333333333333,
+   "grok_rules": 7.0,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -1
+  },
+  {
+   "idea": "bench:2611.35313",
+   "source": "benchmark",
+   "field": "cs.CR",
+   "words_none": 488,
+   "words_rules": 507,
+   "grok_none": 6.166666666666667,
+   "grok_rules": 7.166666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "bench:2611.33059",
+   "source": "benchmark",
+   "field": "eess.AS",
+   "words_none": 368,
+   "words_rules": 415,
+   "grok_none": 7.0,
+   "grok_rules": 7.5,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": -1
+  },
+  {
+   "idea": "venue:W7224794371",
+   "source": "venue",
+   "field": "Agricultural and Biological Sciences",
+   "words_none": 504,
+   "words_rules": 544,
+   "grok_none": 6.833333333333333,
+   "grok_rules": 5.666666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 0
+  },
+  {
+   "idea": "bench:2611.38255",
+   "source": "benchmark",
+   "field": "cond-mat.mtrl-sci",
+   "words_none": 479,
+   "words_rules": 543,
+   "grok_none": 4.666666666666667,
+   "grok_rules": 6.0,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -1
+  },
+  {
+   "idea": "same:s14",
+   "source": "control_same",
+   "field": "cs.CR",
+   "words_none": 495,
+   "words_rules": 556,
+   "grok_none": 7.166666666666667,
+   "grok_rules": 7.5,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -1
+  },
+  {
+   "idea": "venue:W7221158241",
+   "source": "venue",
+   "field": "Physics and Astronomy",
+   "words_none": 377,
+   "words_rules": 462,
+   "grok_none": 7.166666666666667,
+   "grok_rules": 6.833333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -1
+  },
+  {
+   "idea": "same:s28",
+   "source": "control_same",
+   "field": "econ.EM",
+   "words_none": 374,
+   "words_rules": 488,
+   "grok_none": 5.166666666666667,
+   "grok_rules": 5.833333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 1
+  },
+  {
+   "idea": "bench:2611.39142",
+   "source": "benchmark",
+   "field": "cs.CL",
+   "words_none": 484,
+   "words_rules": 538,
+   "grok_none": 8.333333333333334,
+   "grok_rules": 7.333333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 1
+  },
+  {
+   "idea": "same:s17",
+   "source": "control_same",
+   "field": "q-bio.BM",
+   "words_none": 419,
+   "words_rules": 632,
+   "grok_none": 6.0,
+   "grok_rules": 5.833333333333333,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": -1
+  },
+  {
+   "idea": "bench:2611.17895",
+   "source": "benchmark",
+   "field": "eess.AS",
+   "words_none": 509,
+   "words_rules": 443,
+   "grok_none": 6.666666666666667,
+   "grok_rules": 7.333333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "venue:W4414279355",
+   "source": "venue",
+   "field": "Computer Science",
+   "words_none": 411,
+   "words_rules": 533,
+   "grok_none": 7.0,
+   "grok_rules": 6.333333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "same:s07",
+   "source": "control_same",
+   "field": "cs.CV",
+   "words_none": 491,
+   "words_rules": 478,
+   "grok_none": 7.0,
+   "grok_rules": 7.5,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -2
+  },
+  {
+   "idea": "bench:2612.00070",
+   "source": "benchmark",
+   "field": "cond-mat.mtrl-sci",
+   "words_none": 445,
+   "words_rules": 538,
+   "grok_none": 6.5,
+   "grok_rules": 7.0,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "bench:2611.37583",
+   "source": "benchmark",
+   "field": "stat.ME",
+   "words_none": 474,
+   "words_rules": 484,
+   "grok_none": 7.5,
+   "grok_rules": 6.666666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": 0
+  },
+  {
+   "idea": "bench:2610.39995",
+   "source": "benchmark",
+   "field": "econ.EM",
+   "words_none": 492,
+   "words_rules": 451,
+   "grok_none": 6.666666666666667,
+   "grok_rules": 7.166666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -1
+  },
+  {
+   "idea": "same:s32",
+   "source": "control_same",
+   "field": "stat.ME",
+   "words_none": 390,
+   "words_rules": 378,
+   "grok_none": 7.333333333333333,
+   "grok_rules": 7.0,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 1
+  },
+  {
+   "idea": "venue:W7215061972",
+   "source": "venue",
+   "field": "Environmental Science",
+   "words_none": 381,
+   "words_rules": 503,
+   "grok_none": 6.5,
+   "grok_rules": 6.666666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -1
+  },
+  {
+   "idea": "same:s04",
+   "source": "control_same",
+   "field": "cs.LG",
+   "words_none": 457,
+   "words_rules": 511,
+   "grok_none": 7.0,
+   "grok_rules": 7.5,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -2
+  },
+  {
+   "idea": "bench:2611.38709",
+   "source": "benchmark",
+   "field": "cs.CR",
+   "words_none": 530,
+   "words_rules": 482,
+   "grok_none": 4.666666666666667,
+   "grok_rules": 6.5,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": 0
+  },
+  {
+   "idea": "same:s03",
+   "source": "control_same",
+   "field": "cs.CL",
+   "words_none": 409,
+   "words_rules": 536,
+   "grok_none": 5.666666666666667,
+   "grok_rules": 6.5,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "venue:W7225241524",
+   "source": "venue",
+   "field": "Agricultural and Biological Sciences",
+   "words_none": 418,
+   "words_rules": 479,
+   "grok_none": 6.833333333333333,
+   "grok_rules": 6.5,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -1
+  },
+  {
+   "idea": "bench:2610.17108",
+   "source": "benchmark",
+   "field": "q-bio.BM",
+   "words_none": 424,
+   "words_rules": 517,
+   "grok_none": 6.333333333333333,
+   "grok_rules": 6.666666666666667,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": null,
+     "RN": "rules",
+     "picked_A": [
+      true
+     ],
+     "picked_B": [
+      false
+     ]
+    }
+   },
+   "missing": [
+    "claude"
+   ],
+   "score": -1
+  },
+  {
+   "idea": "venue:W7225865901",
+   "source": "venue",
+   "field": "Engineering",
+   "words_none": 468,
+   "words_rules": 470,
+   "grok_none": 6.333333333333333,
+   "grok_rules": 5.833333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": 1
+  },
+  {
+   "idea": "bench:2612.00235",
+   "source": "benchmark",
+   "field": "cs.LG",
+   "words_none": 593,
+   "words_rules": 546,
+   "grok_none": 5.333333333333333,
+   "grok_rules": 6.166666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "bench:2610.40047",
+   "source": "benchmark",
+   "field": "econ.EM",
+   "words_none": 332,
+   "words_rules": 330,
+   "grok_none": 7.666666666666667,
+   "grok_rules": 8.333333333333334,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": 1
+  },
+  {
+   "idea": "bench:2612.00393",
+   "source": "benchmark",
+   "field": "cs.CV",
+   "words_none": 389,
+   "words_rules": 579,
+   "grok_none": 5.833333333333333,
+   "grok_rules": 6.166666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "same:s29",
+   "source": "control_same",
+   "field": "econ.EM",
+   "words_none": 480,
+   "words_rules": 459,
+   "grok_none": 6.5,
+   "grok_rules": 6.0,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "bench:2611.40628",
+   "source": "benchmark",
+   "field": "cs.CR",
+   "words_none": 379,
+   "words_rules": 471,
+   "grok_none": 6.666666666666667,
+   "grok_rules": 7.166666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "venue:W7221068590",
+   "source": "venue",
+   "field": "Medicine",
+   "words_none": 422,
+   "words_rules": 599,
+   "grok_none": 6.833333333333333,
+   "grok_rules": 7.166666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 1
+  },
+  {
+   "idea": "same:s24",
+   "source": "control_same",
+   "field": "astro-ph.GA",
+   "words_none": 425,
+   "words_rules": 511,
+   "grok_none": 6.166666666666667,
+   "grok_rules": 7.333333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "bench:2611.41279",
+   "source": "benchmark",
+   "field": "cs.LG",
+   "words_none": 494,
+   "words_rules": 382,
+   "grok_none": 7.333333333333333,
+   "grok_rules": 6.666666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "bench:2611.41023",
+   "source": "benchmark",
+   "field": "cs.CR",
+   "words_none": 377,
+   "words_rules": 307,
+   "grok_none": 7.0,
+   "grok_rules": 6.666666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 1
+  },
+  {
+   "idea": "bench:2611.22620",
+   "source": "benchmark",
+   "field": "eess.AS",
+   "words_none": 335,
+   "words_rules": 449,
+   "grok_none": 7.5,
+   "grok_rules": 7.833333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 0
+  },
+  {
+   "idea": "bench:2611.38140",
+   "source": "benchmark",
+   "field": "astro-ph.GA",
+   "words_none": 428,
+   "words_rules": 563,
+   "grok_none": 6.0,
+   "grok_rules": 6.5,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "ctrl:c07",
+   "source": "control_cross",
+   "field": "cs.LG",
+   "words_none": 490,
+   "words_rules": 438,
+   "grok_none": 8.333333333333334,
+   "grok_rules": 7.333333333333333,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -2
+  },
+  {
+   "idea": "venue:W7225832746",
+   "source": "venue",
+   "field": "Earth and Planetary Sciences",
+   "words_none": 384,
+   "words_rules": 500,
+   "grok_none": 6.833333333333333,
+   "grok_rules": 6.833333333333333,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -2
+  },
+  {
+   "idea": "ctrl:c14",
+   "source": "control_cross",
+   "field": "cs.LG",
+   "words_none": 419,
+   "words_rules": 574,
+   "grok_none": 6.833333333333333,
+   "grok_rules": 6.666666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "bench:2611.08354",
+   "source": "benchmark",
+   "field": "q-bio.BM",
+   "words_none": 542,
+   "words_rules": 538,
+   "grok_none": 7.833333333333333,
+   "grok_rules": 8.333333333333334,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -2
+  },
+  {
+   "idea": "ctrl:c23",
+   "source": "control_cross",
+   "field": "eess.AS",
+   "words_none": 596,
+   "words_rules": 487,
+   "grok_none": 7.166666666666667,
+   "grok_rules": 6.666666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": 0
+  },
+  {
+   "idea": "bench:2611.36602",
+   "source": "benchmark",
+   "field": "cs.CR",
+   "words_none": 389,
+   "words_rules": 415,
+   "grok_none": 6.0,
+   "grok_rules": 6.833333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "same:s22",
+   "source": "control_same",
+   "field": "astro-ph.GA",
+   "words_none": 478,
+   "words_rules": 593,
+   "grok_none": 7.166666666666667,
+   "grok_rules": 6.833333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -1
+  },
+  {
+   "idea": "bench:2611.05584",
+   "source": "benchmark",
+   "field": "econ.EM",
+   "words_none": 449,
+   "words_rules": 512,
+   "grok_none": 7.0,
+   "grok_rules": 7.166666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -1
+  },
+  {
+   "idea": "bench:2611.05608",
+   "source": "benchmark",
+   "field": "econ.EM",
+   "words_none": 387,
+   "words_rules": 465,
+   "grok_none": 6.333333333333333,
+   "grok_rules": 7.666666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "same:s15",
+   "source": "control_same",
+   "field": "cs.CR",
+   "words_none": 327,
+   "words_rules": 380,
+   "grok_none": 5.666666666666667,
+   "grok_rules": 6.0,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "same:s34",
+   "source": "control_same",
+   "field": "eess.AS",
+   "words_none": 442,
+   "words_rules": 542,
+   "grok_none": 6.833333333333333,
+   "grok_rules": 7.333333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "bench:2610.41361",
+   "source": "benchmark",
+   "field": "econ.EM",
+   "words_none": 491,
+   "words_rules": 563,
+   "grok_none": 7.333333333333333,
+   "grok_rules": 7.166666666666667,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -1
+  },
+  {
+   "idea": "venue:W7225013144",
+   "source": "venue",
+   "field": "Materials Science",
+   "words_none": 402,
+   "words_rules": 397,
+   "grok_none": 6.333333333333333,
+   "grok_rules": 5.5,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -1
+  },
+  {
+   "idea": "ctrl:c26",
+   "source": "control_cross",
+   "field": "econ.EM",
+   "words_none": 312,
+   "words_rules": 454,
+   "grok_none": 6.833333333333333,
+   "grok_rules": 6.5,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -1
+  },
+  {
+   "idea": "same:s19",
+   "source": "control_same",
+   "field": "cond-mat.mtrl-sci",
+   "words_none": 416,
+   "words_rules": 516,
+   "grok_none": 6.0,
+   "grok_rules": 6.166666666666667,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -2
+  },
+  {
+   "idea": "ctrl:c15",
+   "source": "control_cross",
+   "field": "cs.CV",
+   "words_none": 364,
+   "words_rules": 367,
+   "grok_none": 7.666666666666667,
+   "grok_rules": 6.833333333333333,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -2
+  },
+  {
+   "idea": "same:s20",
+   "source": "control_same",
+   "field": "cond-mat.mtrl-sci",
+   "words_none": 363,
+   "words_rules": 422,
+   "grok_none": 6.166666666666667,
+   "grok_rules": 6.5,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "same:s36",
+   "source": "control_same",
+   "field": "eess.AS",
+   "words_none": 381,
+   "words_rules": 446,
+   "grok_none": 7.0,
+   "grok_rules": 6.666666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -1
+  },
+  {
+   "idea": "bench:2611.38735",
+   "source": "benchmark",
+   "field": "cs.CL",
+   "words_none": 551,
+   "words_rules": 594,
+   "grok_none": 7.166666666666667,
+   "grok_rules": 7.0,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "bench:2612.00325",
+   "source": "benchmark",
+   "field": "cs.LG",
+   "words_none": 423,
+   "words_rules": 545,
+   "grok_none": 7.833333333333333,
+   "grok_rules": 7.5,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -1
+  },
+  {
+   "idea": "ctrl:c06",
+   "source": "control_cross",
+   "field": "q-bio.BM",
+   "words_none": 456,
+   "words_rules": 430,
+   "grok_none": 6.666666666666667,
+   "grok_rules": 6.5,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": 1
+  },
+  {
+   "idea": "venue:W7239774873",
+   "source": "venue",
+   "field": "Psychology",
+   "words_none": 453,
+   "words_rules": 465,
+   "grok_none": 6.666666666666667,
+   "grok_rules": 7.166666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": 1
+  },
+  {
+   "idea": "venue:W7225091063",
+   "source": "venue",
+   "field": "Computer Science",
+   "words_none": 376,
+   "words_rules": 391,
+   "grok_none": 5.333333333333333,
+   "grok_rules": 6.0,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "ctrl:c24",
+   "source": "control_cross",
+   "field": "cs.CV",
+   "words_none": 435,
+   "words_rules": 469,
+   "grok_none": 6.5,
+   "grok_rules": 7.833333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "same:s23",
+   "source": "control_same",
+   "field": "astro-ph.GA",
+   "words_none": 349,
+   "words_rules": 459,
+   "grok_none": 6.5,
+   "grok_rules": 6.666666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 1
+  },
+  {
+   "idea": "bench:2611.39771",
+   "source": "benchmark",
+   "field": "cond-mat.mtrl-sci",
+   "words_none": 334,
+   "words_rules": 474,
+   "grok_none": 6.166666666666667,
+   "grok_rules": 6.833333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -1
+  },
+  {
+   "idea": "venue:W7220376503",
+   "source": "venue",
+   "field": "Materials Science",
+   "words_none": 438,
+   "words_rules": 564,
+   "grok_none": 5.666666666666667,
+   "grok_rules": 6.333333333333333,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -2
+  },
+  {
+   "idea": "same:s21",
+   "source": "control_same",
+   "field": "cond-mat.mtrl-sci",
+   "words_none": 382,
+   "words_rules": 471,
+   "grok_none": 6.0,
+   "grok_rules": 6.166666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -1
+  },
+  {
+   "idea": "ctrl:c28",
+   "source": "control_cross",
+   "field": "cs.CL",
+   "words_none": 398,
+   "words_rules": 456,
+   "grok_none": 6.333333333333333,
+   "grok_rules": 6.5,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "same:s16",
+   "source": "control_same",
+   "field": "q-bio.BM",
+   "words_none": 430,
+   "words_rules": 439,
+   "grok_none": 8.166666666666666,
+   "grok_rules": 7.666666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "venue:W7214745075",
+   "source": "venue",
+   "field": "Chemistry",
+   "words_none": 473,
+   "words_rules": 456,
+   "grok_none": 6.5,
+   "grok_rules": 6.5,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": 0
+  },
+  {
+   "idea": "bench:2611.34214",
+   "source": "benchmark",
+   "field": "stat.ME",
+   "words_none": 470,
+   "words_rules": 562,
+   "grok_none": 8.666666666666666,
+   "grok_rules": 7.5,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -1
+  },
+  {
+   "idea": "same:s08",
+   "source": "control_same",
+   "field": "cs.CV",
+   "words_none": 371,
+   "words_rules": 467,
+   "grok_none": 7.0,
+   "grok_rules": 7.0,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": 1
+  },
+  {
+   "idea": "bench:2611.38973",
+   "source": "benchmark",
+   "field": "stat.ME",
+   "words_none": 378,
+   "words_rules": 602,
+   "grok_none": 7.333333333333333,
+   "grok_rules": 6.833333333333333,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -1
+  },
+  {
+   "idea": "bench:2611.40407",
+   "source": "benchmark",
+   "field": "cond-mat.mtrl-sci",
+   "words_none": 399,
+   "words_rules": 516,
+   "grok_none": 5.833333333333333,
+   "grok_rules": 7.0,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "bench:2611.36694",
+   "source": "benchmark",
+   "field": "astro-ph.GA",
+   "words_none": 364,
+   "words_rules": 477,
+   "grok_none": 6.333333333333333,
+   "grok_rules": 7.5,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "ctrl:c29",
+   "source": "control_cross",
+   "field": "stat.ME",
+   "words_none": 369,
+   "words_rules": 457,
+   "grok_none": 6.5,
+   "grok_rules": 7.333333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": 0
+  },
+  {
+   "idea": "bench:2611.07562",
+   "source": "benchmark",
+   "field": "eess.AS",
+   "words_none": 385,
+   "words_rules": 423,
+   "grok_none": 6.0,
+   "grok_rules": 7.666666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "same:s06",
+   "source": "control_same",
+   "field": "cs.LG",
+   "words_none": 518,
+   "words_rules": 511,
+   "grok_none": 5.833333333333333,
+   "grok_rules": 7.666666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -1
+  },
+  {
+   "idea": "venue:W7225092385",
+   "source": "venue",
+   "field": "Psychology",
+   "words_none": 425,
+   "words_rules": 570,
+   "grok_none": 6.333333333333333,
+   "grok_rules": 6.666666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "same:s05",
+   "source": "control_same",
+   "field": "cs.LG",
+   "words_none": 428,
+   "words_rules": 615,
+   "grok_none": 6.833333333333333,
+   "grok_rules": 7.833333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "venue:W7224240562",
+   "source": "venue",
+   "field": "Earth and Planetary Sciences",
+   "words_none": 436,
+   "words_rules": 426,
+   "grok_none": 7.166666666666667,
+   "grok_rules": 6.5,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "bench:2611.40871",
+   "source": "benchmark",
+   "field": "cs.CV",
+   "words_none": 353,
+   "words_rules": 580,
+   "grok_none": 6.166666666666667,
+   "grok_rules": 7.333333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": 0
+  },
+  {
+   "idea": "same:s01",
+   "source": "control_same",
+   "field": "cs.CL",
+   "words_none": 362,
+   "words_rules": 491,
+   "grok_none": 6.166666666666667,
+   "grok_rules": 7.333333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "bench:2611.34470",
+   "source": "benchmark",
+   "field": "cs.CR",
+   "words_none": 357,
+   "words_rules": 466,
+   "grok_none": 6.333333333333333,
+   "grok_rules": 6.0,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "venue:W7222943936",
+   "source": "venue",
+   "field": "Engineering",
+   "words_none": 379,
+   "words_rules": 437,
+   "grok_none": 6.0,
+   "grok_rules": 7.333333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -1
+  },
+  {
+   "idea": "venue:W7225393006",
+   "source": "venue",
+   "field": "Physics and Astronomy",
+   "words_none": 369,
+   "words_rules": 490,
+   "grok_none": 5.666666666666667,
+   "grok_rules": 5.666666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "venue:W7223188535",
+   "source": "venue",
+   "field": "Environmental Science",
+   "words_none": 410,
+   "words_rules": 450,
+   "grok_none": 6.5,
+   "grok_rules": 5.166666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": "rules",
+     "RN": null,
+     "picked_A": [
+      false
+     ],
+     "picked_B": [
+      true
+     ]
+    }
+   },
+   "missing": [
+    "claude"
+   ],
+   "score": 1
+  },
+  {
+   "idea": "bench:2611.33891",
+   "source": "benchmark",
+   "field": "cond-mat.mtrl-sci",
+   "words_none": 374,
+   "words_rules": 424,
+   "grok_none": 6.666666666666667,
+   "grok_rules": 6.5,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "bench:2611.34847",
+   "source": "benchmark",
+   "field": "cond-mat.mtrl-sci",
+   "words_none": 503,
+   "words_rules": 537,
+   "grok_none": 7.5,
+   "grok_rules": 7.333333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": 1
+  },
+  {
+   "idea": "bench:2612.00338",
+   "source": "benchmark",
+   "field": "cs.CV",
+   "words_none": 340,
+   "words_rules": 463,
+   "grok_none": 3.5,
+   "grok_rules": 7.166666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "bench:2611.21474",
+   "source": "benchmark",
+   "field": "econ.EM",
+   "words_none": 387,
+   "words_rules": 368,
+   "grok_none": 7.5,
+   "grok_rules": 8.333333333333334,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "bench:2612.00328",
+   "source": "benchmark",
+   "field": "cs.LG",
+   "words_none": 417,
+   "words_rules": 397,
+   "grok_none": 7.333333333333333,
+   "grok_rules": 7.5,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": 0
+  },
+  {
+   "idea": "bench:2611.37991",
+   "source": "benchmark",
+   "field": "q-bio.BM",
+   "words_none": 406,
+   "words_rules": 511,
+   "grok_none": 7.5,
+   "grok_rules": 7.166666666666667,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": "none",
+     "RN": null,
+     "picked_A": [
+      true
+     ],
+     "picked_B": [
+      false
+     ]
+    }
+   },
+   "missing": [
+    "claude"
+   ],
+   "score": -1
+  },
+  {
+   "idea": "bench:2611.25569",
+   "source": "benchmark",
+   "field": "eess.AS",
+   "words_none": 469,
+   "words_rules": 387,
+   "grok_none": 7.0,
+   "grok_rules": 5.833333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "bench:2611.39674",
+   "source": "benchmark",
+   "field": "cs.CL",
+   "words_none": 461,
+   "words_rules": 575,
+   "grok_none": 6.0,
+   "grok_rules": 7.833333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "bench:2611.40346",
+   "source": "benchmark",
+   "field": "cs.CL",
+   "words_none": 425,
+   "words_rules": 612,
+   "grok_none": 5.666666666666667,
+   "grok_rules": 6.166666666666667,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -2
+  },
+  {
+   "idea": "same:s31",
+   "source": "control_same",
+   "field": "stat.ME",
+   "words_none": 381,
+   "words_rules": 538,
+   "grok_none": 5.833333333333333,
+   "grok_rules": 6.5,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 1
+  },
+  {
+   "idea": "ctrl:c31",
+   "source": "control_cross",
+   "field": "astro-ph.GA",
+   "words_none": 328,
+   "words_rules": 455,
+   "grok_none": 6.666666666666667,
+   "grok_rules": 7.666666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "bench:2611.36002",
+   "source": "benchmark",
+   "field": "astro-ph.GA",
+   "words_none": 379,
+   "words_rules": 463,
+   "grok_none": 5.833333333333333,
+   "grok_rules": 7.666666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -1
+  },
+  {
+   "idea": "venue:W7225300710",
+   "source": "venue",
+   "field": "Engineering",
+   "words_none": 516,
+   "words_rules": 503,
+   "grok_none": 7.666666666666667,
+   "grok_rules": 7.0,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -2
+  },
+  {
+   "idea": "bench:2611.37739",
+   "source": "benchmark",
+   "field": "cond-mat.mtrl-sci",
+   "words_none": 371,
+   "words_rules": 511,
+   "grok_none": 5.833333333333333,
+   "grok_rules": 6.666666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": 0
+  },
+  {
+   "idea": "bench:2611.41746",
+   "source": "benchmark",
+   "field": "astro-ph.GA",
+   "words_none": 441,
+   "words_rules": 525,
+   "grok_none": 7.166666666666667,
+   "grok_rules": 8.0,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": 0
+  },
+  {
+   "idea": "bench:2611.37400",
+   "source": "benchmark",
+   "field": "cs.CR",
+   "words_none": 454,
+   "words_rules": 403,
+   "grok_none": 7.5,
+   "grok_rules": 6.666666666666667,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -1
+  },
+  {
+   "idea": "ctrl:c25",
+   "source": "control_cross",
+   "field": "stat.ME",
+   "words_none": 352,
+   "words_rules": 434,
+   "grok_none": 5.5,
+   "grok_rules": 6.5,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 1
+  },
+  {
+   "idea": "bench:2610.01078",
+   "source": "benchmark",
+   "field": "q-bio.BM",
+   "words_none": 483,
+   "words_rules": 502,
+   "grok_none": 6.666666666666667,
+   "grok_rules": 7.0,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 0
+  },
+  {
+   "idea": "ctrl:c27",
+   "source": "control_cross",
+   "field": "cs.CL",
+   "words_none": 379,
+   "words_rules": 383,
+   "grok_none": 7.666666666666667,
+   "grok_rules": 6.5,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -2
+  },
+  {
+   "idea": "venue:W7221348513",
+   "source": "venue",
+   "field": "Medicine",
+   "words_none": 468,
+   "words_rules": 427,
+   "grok_none": 8.166666666666666,
+   "grok_rules": 7.833333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": 0
+  },
+  {
+   "idea": "bench:2610.01086",
+   "source": "benchmark",
+   "field": "q-bio.BM",
+   "words_none": 469,
+   "words_rules": 477,
+   "grok_none": 7.166666666666667,
+   "grok_rules": 6.5,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -2
+  },
+  {
+   "idea": "bench:2611.39603",
+   "source": "benchmark",
+   "field": "cs.CL",
+   "words_none": 442,
+   "words_rules": 542,
+   "grok_none": 6.0,
+   "grok_rules": 6.5,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "bench:2611.37502",
+   "source": "benchmark",
+   "field": "cs.CR",
+   "words_none": 432,
+   "words_rules": 340,
+   "grok_none": 6.333333333333333,
+   "grok_rules": 7.0,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": "none",
+     "RN": null,
+     "picked_A": [
+      true
+     ],
+     "picked_B": [
+      false
+     ]
+    }
+   },
+   "missing": [
+    "claude"
+   ],
+   "score": 0
+  },
+  {
+   "idea": "bench:2611.11130",
+   "source": "benchmark",
+   "field": "eess.AS",
+   "words_none": 490,
+   "words_rules": 511,
+   "grok_none": 6.5,
+   "grok_rules": 6.5,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "bench:2611.41545",
+   "source": "benchmark",
+   "field": "cs.CV",
+   "words_none": 497,
+   "words_rules": 582,
+   "grok_none": 7.833333333333333,
+   "grok_rules": 7.833333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -1
+  },
+  {
+   "idea": "same:s30",
+   "source": "control_same",
+   "field": "econ.EM",
+   "words_none": 368,
+   "words_rules": 513,
+   "grok_none": 6.333333333333333,
+   "grok_rules": 6.5,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "same:s35",
+   "source": "control_same",
+   "field": "eess.AS",
+   "words_none": 409,
+   "words_rules": 468,
+   "grok_none": 8.5,
+   "grok_rules": 7.166666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "bench:2611.41174",
+   "source": "benchmark",
+   "field": "cs.LG",
+   "words_none": 398,
+   "words_rules": 431,
+   "grok_none": 7.5,
+   "grok_rules": 6.666666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": 0
+  },
+  {
+   "idea": "venue:W7235838197",
+   "source": "venue",
+   "field": "Psychology",
+   "words_none": 489,
+   "words_rules": 486,
+   "grok_none": 6.5,
+   "grok_rules": 8.0,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -2
+  },
+  {
+   "idea": "bench:2611.40773",
+   "source": "benchmark",
+   "field": "cs.CL",
+   "words_none": 458,
+   "words_rules": 450,
+   "grok_none": 7.5,
+   "grok_rules": 7.166666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "bench:2611.06297",
+   "source": "benchmark",
+   "field": "eess.AS",
+   "words_none": 422,
+   "words_rules": 613,
+   "grok_none": 5.833333333333333,
+   "grok_rules": 6.333333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "bench:2611.41883",
+   "source": "benchmark",
+   "field": "cs.CL",
+   "words_none": 413,
+   "words_rules": 512,
+   "grok_none": 6.333333333333333,
+   "grok_rules": 6.666666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": 1
+  },
+  {
+   "idea": "bench:2611.40422",
+   "source": "benchmark",
+   "field": "stat.ME",
+   "words_none": 393,
+   "words_rules": 385,
+   "grok_none": 7.666666666666667,
+   "grok_rules": 7.166666666666667,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -2
+  },
+  {
+   "idea": "ctrl:c01",
+   "source": "control_cross",
+   "field": "cond-mat.mtrl-sci",
+   "words_none": 466,
+   "words_rules": 439,
+   "grok_none": 8.333333333333334,
+   "grok_rules": 8.0,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -2
+  },
+  {
+   "idea": "same:s33",
+   "source": "control_same",
+   "field": "stat.ME",
+   "words_none": 420,
+   "words_rules": 407,
+   "grok_none": 6.666666666666667,
+   "grok_rules": 6.833333333333333,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -1
+  },
+  {
+   "idea": "bench:2611.41262",
+   "source": "benchmark",
+   "field": "cond-mat.mtrl-sci",
+   "words_none": 430,
+   "words_rules": 474,
+   "grok_none": 7.0,
+   "grok_rules": 7.5,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 0
+  },
+  {
+   "idea": "bench:2611.36610",
+   "source": "benchmark",
+   "field": "stat.ME",
+   "words_none": 441,
+   "words_rules": 498,
+   "grok_none": 6.833333333333333,
+   "grok_rules": 6.666666666666667,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -2
+  },
+  {
+   "idea": "bench:2611.08972",
+   "source": "benchmark",
+   "field": "eess.AS",
+   "words_none": 382,
+   "words_rules": 488,
+   "grok_none": 5.833333333333333,
+   "grok_rules": 7.5,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "bench:2610.37410",
+   "source": "benchmark",
+   "field": "q-bio.BM",
+   "words_none": 452,
+   "words_rules": 486,
+   "grok_none": 7.0,
+   "grok_rules": 7.833333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": null,
+     "RN": null,
+     "picked_A": [],
+     "picked_B": []
+    }
+   },
+   "missing": [
+    "claude"
+   ],
+   "score": 1
+  },
+  {
+   "idea": "venue:W7250719634",
+   "source": "venue",
+   "field": "Economics, Econometrics and Finance",
+   "words_none": 401,
+   "words_rules": 460,
+   "grok_none": 8.333333333333334,
+   "grok_rules": 6.0,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 1
+  },
+  {
+   "idea": "bench:2611.33740",
+   "source": "benchmark",
+   "field": "q-bio.BM",
+   "words_none": 337,
+   "words_rules": 489,
+   "grok_none": 6.833333333333333,
+   "grok_rules": 6.0,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "bench:2611.40373",
+   "source": "benchmark",
+   "field": "stat.ME",
+   "words_none": 380,
+   "words_rules": 458,
+   "grok_none": 7.0,
+   "grok_rules": 6.833333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "venue:W7222825661",
+   "source": "venue",
+   "field": "Agricultural and Biological Sciences",
+   "words_none": 418,
+   "words_rules": 328,
+   "grok_none": 7.666666666666667,
+   "grok_rules": 8.333333333333334,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 1
+  },
+  {
+   "idea": "ctrl:c17",
+   "source": "control_cross",
+   "field": "q-bio.BM",
+   "words_none": 454,
+   "words_rules": 461,
+   "grok_none": 6.833333333333333,
+   "grok_rules": 6.333333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "same:s09",
+   "source": "control_same",
+   "field": "cs.CV",
+   "words_none": 412,
+   "words_rules": 429,
+   "grok_none": 5.666666666666667,
+   "grok_rules": 7.333333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": 0
+  },
+  {
+   "idea": "venue:W7239764966",
+   "source": "venue",
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "words_none": 436,
+   "words_rules": 498,
+   "grok_none": 7.166666666666667,
+   "grok_rules": 6.666666666666667,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -2
+  },
+  {
+   "idea": "bench:2611.14385",
+   "source": "benchmark",
+   "field": "econ.EM",
+   "words_none": 434,
+   "words_rules": 501,
+   "grok_none": 7.833333333333333,
+   "grok_rules": 7.666666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "bench:2611.40827",
+   "source": "benchmark",
+   "field": "cs.CV",
+   "words_none": 508,
+   "words_rules": 409,
+   "grok_none": 8.0,
+   "grok_rules": 7.666666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "venue:W7224952603",
+   "source": "venue",
+   "field": "Chemistry",
+   "words_none": 357,
+   "words_rules": 490,
+   "grok_none": 6.166666666666667,
+   "grok_rules": 5.666666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": null,
+     "RN": null,
+     "picked_A": [],
+     "picked_B": []
+    }
+   },
+   "missing": [
+    "claude"
+   ],
+   "score": 0
+  },
+  {
+   "idea": "bench:2611.19885",
+   "source": "benchmark",
+   "field": "q-bio.BM",
+   "words_none": 490,
+   "words_rules": 512,
+   "grok_none": 7.666666666666667,
+   "grok_rules": 5.666666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": 0
+  },
+  {
+   "idea": "ctrl:c05",
+   "source": "control_cross",
+   "field": "eess.AS",
+   "words_none": 383,
+   "words_rules": 533,
+   "grok_none": 7.5,
+   "grok_rules": 8.333333333333334,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "ctrl:c16",
+   "source": "control_cross",
+   "field": "astro-ph.GA",
+   "words_none": 453,
+   "words_rules": 483,
+   "grok_none": 6.5,
+   "grok_rules": 6.833333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": 0
+  },
+  {
+   "idea": "venue:W7224951385",
+   "source": "venue",
+   "field": "Materials Science",
+   "words_none": 436,
+   "words_rules": 584,
+   "grok_none": 5.666666666666667,
+   "grok_rules": 7.333333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 1
+  },
+  {
+   "idea": "bench:2611.22984",
+   "source": "benchmark",
+   "field": "econ.EM",
+   "words_none": 406,
+   "words_rules": 677,
+   "grok_none": 6.333333333333333,
+   "grok_rules": 7.666666666666667,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -2
+  },
+  {
+   "idea": "same:s18",
+   "source": "control_same",
+   "field": "q-bio.BM",
+   "words_none": 414,
+   "words_rules": 536,
+   "grok_none": 5.333333333333333,
+   "grok_rules": 6.0,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": null,
+     "RN": null,
+     "picked_A": [],
+     "picked_B": []
+    }
+   },
+   "missing": [
+    "claude"
+   ],
+   "score": 0
+  },
+  {
+   "idea": "bench:2611.40564",
+   "source": "benchmark",
+   "field": "cond-mat.mtrl-sci",
+   "words_none": 523,
+   "words_rules": 487,
+   "grok_none": 7.333333333333333,
+   "grok_rules": 7.166666666666667,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -2
+  },
+  {
+   "idea": "same:s02",
+   "source": "control_same",
+   "field": "cs.CL",
+   "words_none": 469,
+   "words_rules": 470,
+   "grok_none": 7.0,
+   "grok_rules": 7.5,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 1
+  },
+  {
+   "idea": "bench:2611.41768",
+   "source": "benchmark",
+   "field": "cs.CL",
+   "words_none": 470,
+   "words_rules": 489,
+   "grok_none": 7.0,
+   "grok_rules": 7.5,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": 1
+  },
+  {
+   "idea": "bench:2611.10424",
+   "source": "benchmark",
+   "field": "q-bio.BM",
+   "words_none": 351,
+   "words_rules": 525,
+   "grok_none": 6.166666666666667,
+   "grok_rules": 7.333333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": null,
+     "RN": null,
+     "picked_A": [],
+     "picked_B": []
+    }
+   },
+   "missing": [
+    "claude"
+   ],
+   "score": 1
+  },
+  {
+   "idea": "bench:2611.38116",
+   "source": "benchmark",
+   "field": "stat.ME",
+   "words_none": 353,
+   "words_rules": 444,
+   "grok_none": 7.0,
+   "grok_rules": 7.833333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": 1
+  },
+  {
+   "idea": "bench:2611.33929",
+   "source": "benchmark",
+   "field": "cond-mat.mtrl-sci",
+   "words_none": 354,
+   "words_rules": 437,
+   "grok_none": 6.833333333333333,
+   "grok_rules": 6.0,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": 0
+  },
+  {
+   "idea": "bench:2611.41675",
+   "source": "benchmark",
+   "field": "cs.CV",
+   "words_none": 456,
+   "words_rules": 549,
+   "grok_none": 7.333333333333333,
+   "grok_rules": 7.833333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "bench:2612.00486",
+   "source": "benchmark",
+   "field": "cs.CL",
+   "words_none": 478,
+   "words_rules": 628,
+   "grok_none": 8.166666666666666,
+   "grok_rules": 7.333333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -1
+  },
+  {
+   "idea": "ctrl:c36",
+   "source": "control_cross",
+   "field": "cs.CV",
+   "words_none": 427,
+   "words_rules": 677,
+   "grok_none": 4.5,
+   "grok_rules": 5.666666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 1
+  },
+  {
+   "idea": "bench:2611.37226",
+   "source": "benchmark",
+   "field": "astro-ph.GA",
+   "words_none": 414,
+   "words_rules": 449,
+   "grok_none": 6.166666666666667,
+   "grok_rules": 5.666666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": 0
+  },
+  {
+   "idea": "ctrl:c03",
+   "source": "control_cross",
+   "field": "stat.ME",
+   "words_none": 341,
+   "words_rules": 524,
+   "grok_none": 8.0,
+   "grok_rules": 6.333333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 1
+  },
+  {
+   "idea": "ctrl:c30",
+   "source": "control_cross",
+   "field": "eess.AS",
+   "words_none": 401,
+   "words_rules": 413,
+   "grok_none": 7.0,
+   "grok_rules": 6.833333333333333,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -2
+  },
+  {
+   "idea": "ctrl:c09",
+   "source": "control_cross",
+   "field": "q-bio.BM",
+   "words_none": 454,
+   "words_rules": 562,
+   "grok_none": 7.5,
+   "grok_rules": 7.0,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -2
+  },
+  {
+   "idea": "bench:2611.39206",
+   "source": "benchmark",
+   "field": "astro-ph.GA",
+   "words_none": 419,
+   "words_rules": 608,
+   "grok_none": 6.666666666666667,
+   "grok_rules": 8.0,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 1
+  },
+  {
+   "idea": "bench:2612.00217",
+   "source": "benchmark",
+   "field": "astro-ph.GA",
+   "words_none": 499,
+   "words_rules": 544,
+   "grok_none": 6.166666666666667,
+   "grok_rules": 7.166666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -1
+  },
+  {
+   "idea": "bench:2612.00090",
+   "source": "benchmark",
+   "field": "cs.CV",
+   "words_none": 439,
+   "words_rules": 548,
+   "grok_none": 7.0,
+   "grok_rules": 6.5,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": 1
+  },
+  {
+   "idea": "bench:2611.36792",
+   "source": "benchmark",
+   "field": "stat.ME",
+   "words_none": 313,
+   "words_rules": 410,
+   "grok_none": 7.5,
+   "grok_rules": 7.0,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -1
+  },
+  {
+   "idea": "bench:2611.39610",
+   "source": "benchmark",
+   "field": "cs.CR",
+   "words_none": 425,
+   "words_rules": 470,
+   "grok_none": 5.5,
+   "grok_rules": 7.0,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "same:s13",
+   "source": "control_same",
+   "field": "cs.CR",
+   "words_none": 413,
+   "words_rules": 464,
+   "grok_none": 7.0,
+   "grok_rules": 6.666666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "ctrl:c20",
+   "source": "control_cross",
+   "field": "cond-mat.mtrl-sci",
+   "words_none": 415,
+   "words_rules": 477,
+   "grok_none": 6.333333333333333,
+   "grok_rules": 6.833333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -1
+  },
+  {
+   "idea": "venue:W7222244007",
+   "source": "venue",
+   "field": "Economics, Econometrics and Finance",
+   "words_none": 329,
+   "words_rules": 491,
+   "grok_none": 7.666666666666667,
+   "grok_rules": 7.5,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": 0
+  },
+  {
+   "idea": "bench:2611.40487",
+   "source": "benchmark",
+   "field": "cs.CL",
+   "words_none": 516,
+   "words_rules": 491,
+   "grok_none": 6.666666666666667,
+   "grok_rules": 5.833333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -1
+  },
+  {
+   "idea": "bench:2611.14043",
+   "source": "benchmark",
+   "field": "eess.AS",
+   "words_none": 398,
+   "words_rules": 467,
+   "grok_none": 5.666666666666667,
+   "grok_rules": 8.166666666666666,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": 0
+  },
+  {
+   "idea": "bench:2611.41298",
+   "source": "benchmark",
+   "field": "cs.CV",
+   "words_none": 458,
+   "words_rules": 539,
+   "grok_none": 6.333333333333333,
+   "grok_rules": 6.666666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "bench:2612.00105",
+   "source": "benchmark",
+   "field": "cs.CR",
+   "words_none": 453,
+   "words_rules": 479,
+   "grok_none": 6.833333333333333,
+   "grok_rules": 7.166666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": 1
+  },
+  {
+   "idea": "venue:W7222878392",
+   "source": "venue",
+   "field": "Economics, Econometrics and Finance",
+   "words_none": 407,
+   "words_rules": 392,
+   "grok_none": 4.833333333333333,
+   "grok_rules": 6.833333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": 0
+  },
+  {
+   "idea": "bench:2611.15947",
+   "source": "benchmark",
+   "field": "econ.EM",
+   "words_none": 496,
+   "words_rules": 657,
+   "grok_none": 6.333333333333333,
+   "grok_rules": 7.166666666666667,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -2
+  },
+  {
+   "idea": "venue:W7220473392",
+   "source": "venue",
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "words_none": 372,
+   "words_rules": 479,
+   "grok_none": 6.666666666666667,
+   "grok_rules": 6.166666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "bench:2611.41101",
+   "source": "benchmark",
+   "field": "cs.CV",
+   "words_none": 502,
+   "words_rules": 483,
+   "grok_none": 7.0,
+   "grok_rules": 7.333333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 1
+  },
+  {
+   "idea": "bench:2611.40836",
+   "source": "benchmark",
+   "field": "cs.CV",
+   "words_none": 452,
+   "words_rules": 539,
+   "grok_none": 7.5,
+   "grok_rules": 7.166666666666667,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -2
+  },
+  {
+   "idea": "bench:2611.37615",
+   "source": "benchmark",
+   "field": "astro-ph.GA",
+   "words_none": 462,
+   "words_rules": 409,
+   "grok_none": 6.5,
+   "grok_rules": 7.0,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "venue:W7167814041",
+   "source": "venue",
+   "field": "Chemistry",
+   "words_none": 400,
+   "words_rules": 502,
+   "grok_none": 7.5,
+   "grok_rules": 8.166666666666666,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -2
+  },
+  {
+   "idea": "bench:2612.00225",
+   "source": "benchmark",
+   "field": "cs.LG",
+   "words_none": 466,
+   "words_rules": 516,
+   "grok_none": 5.833333333333333,
+   "grok_rules": 8.0,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "venue:W7225246838",
+   "source": "venue",
+   "field": "Environmental Science",
+   "words_none": 431,
+   "words_rules": 488,
+   "grok_none": 8.0,
+   "grok_rules": 7.333333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": -1
+  },
+  {
+   "idea": "ctrl:c11",
+   "source": "control_cross",
+   "field": "cond-mat.mtrl-sci",
+   "words_none": 355,
+   "words_rules": 549,
+   "grok_none": 6.333333333333333,
+   "grok_rules": 7.166666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "bench:2611.37681",
+   "source": "benchmark",
+   "field": "astro-ph.GA",
+   "words_none": 434,
+   "words_rules": 541,
+   "grok_none": 6.333333333333333,
+   "grok_rules": 6.5,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "venue:W7221479687",
+   "source": "venue",
+   "field": "Biochemistry, Genetics and Molecular Biology",
+   "words_none": 442,
+   "words_rules": 540,
+   "grok_none": 6.166666666666667,
+   "grok_rules": 5.333333333333333,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": -1
+  },
+  {
+   "idea": "ctrl:c12",
+   "source": "control_cross",
+   "field": "eess.AS",
+   "words_none": 369,
+   "words_rules": 559,
+   "grok_none": 7.166666666666667,
+   "grok_rules": 7.333333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": 1
+  },
+  {
+   "idea": "bench:2611.41767",
+   "source": "benchmark",
+   "field": "cs.LG",
+   "words_none": 374,
+   "words_rules": 442,
+   "grok_none": 7.5,
+   "grok_rules": 7.833333333333333,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "venue:W7224575034",
+   "source": "venue",
+   "field": "Earth and Planetary Sciences",
+   "words_none": 411,
+   "words_rules": 408,
+   "grok_none": 7.5,
+   "grok_rules": 8.0,
+   "judges": {
+    "deepseek": {
+     "result": 0,
+     "NR": "none",
+     "RN": "rules",
+     "picked_A": [
+      true,
+      true
+     ],
+     "picked_B": [
+      false,
+      false
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": "rules",
+     "RN": "none",
+     "picked_A": [
+      false,
+      false
+     ],
+     "picked_B": [
+      true,
+      true
+     ]
+    }
+   },
+   "missing": [],
+   "score": 0
+  },
+  {
+   "idea": "bench:2610.35204",
+   "source": "benchmark",
+   "field": "q-bio.BM",
+   "words_none": 477,
+   "words_rules": 355,
+   "grok_none": 7.5,
+   "grok_rules": 7.0,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "bench:2611.16787",
+   "source": "benchmark",
+   "field": "eess.AS",
+   "words_none": 356,
+   "words_rules": 560,
+   "grok_none": 7.333333333333333,
+   "grok_rules": 6.666666666666667,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  },
+  {
+   "idea": "ctrl:c33",
+   "source": "control_cross",
+   "field": "q-bio.BM",
+   "words_none": 370,
+   "words_rules": 525,
+   "grok_none": 6.833333333333333,
+   "grok_rules": 7.333333333333333,
+   "judges": {
+    "deepseek": {
+     "result": -1,
+     "NR": "none",
+     "RN": "none",
+     "picked_A": [
+      true,
+      false
+     ],
+     "picked_B": [
+      false,
+      true
+     ]
+    },
+    "claude": {
+     "result": 0,
+     "NR": null,
+     "RN": "rules",
+     "picked_A": [
+      true
+     ],
+     "picked_B": [
+      false
+     ]
+    }
+   },
+   "missing": [
+    "claude"
+   ],
+   "score": -1
+  },
+  {
+   "idea": "bench:2611.31624",
+   "source": "benchmark",
+   "field": "stat.ME",
+   "words_none": 436,
+   "words_rules": 503,
+   "grok_none": 7.666666666666667,
+   "grok_rules": 7.5,
+   "judges": {
+    "deepseek": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    },
+    "claude": {
+     "result": 1,
+     "NR": "rules",
+     "RN": "rules",
+     "picked_A": [
+      false,
+      true
+     ],
+     "picked_B": [
+      true,
+      false
+     ]
+    }
+   },
+   "missing": [],
+   "score": 2
+  }
+ ]
+}

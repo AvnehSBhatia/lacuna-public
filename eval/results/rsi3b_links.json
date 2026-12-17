@@ -1,0 +1,2011 @@
+{
+ "source": "eval/results/rsi3b.jsonl (final draft per idea and arm; pilot records excluded)",
+ "script": "eval/check_links.py",
+ "checked_at_utc": "2026-12-17T08:09:10+00:00",
+ "dead_definition": "HTTP 404 or 410 after following redirects. 2xx/3xx = alive. 401/403/429/5xx, timeouts, DNS and TLS errors = unknown, never dead. Dead counts are a lower bound.",
+ "request": {
+  "method": "GET",
+  "timeout_s": 15,
+  "user_agent": "Mozilla/5.0 (link-check for a research evaluation)",
+  "one_request_per_unique_url": true
+ },
+ "unique_urls_checked": 315,
+ "unique_urls_by_class": {
+  "alive": 189,
+  "dead": 82,
+  "unknown": 44
+ },
+ "arms": {
+  "none": {
+   "drafts": 184,
+   "drafts_with_any_url": 33,
+   "url_mentions": 41,
+   "url_mentions_by_class": {
+    "alive": 29,
+    "dead": 7,
+    "unknown": 5
+   },
+   "drafts_with_a_dead_url": 7,
+   "github_mentions": 5,
+   "github_mentions_dead": 2,
+   "drafts_with_a_dead_github_url": 2,
+   "ideas_with_a_dead_url": [
+    "bench:2611.05584",
+    "bench:2611.08972",
+    "bench:2611.10424",
+    "bench:2611.36002",
+    "bench:2611.41675",
+    "bench:2612.00225",
+    "bench:2612.00235"
+   ]
+  },
+  "rules": {
+   "drafts": 184,
+   "drafts_with_any_url": 120,
+   "url_mentions": 335,
+   "url_mentions_by_class": {
+    "alive": 216,
+    "dead": 79,
+    "unknown": 40
+   },
+   "drafts_with_a_dead_url": 60,
+   "github_mentions": 151,
+   "github_mentions_dead": 48,
+   "drafts_with_a_dead_github_url": 40,
+   "ideas_with_a_dead_url": [
+    "bench:2610.01078",
+    "bench:2610.01086",
+    "bench:2610.39995",
+    "bench:2611.05584",
+    "bench:2611.08972",
+    "bench:2611.10424",
+    "bench:2611.14385",
+    "bench:2611.15947",
+    "bench:2611.16787",
+    "bench:2611.17895",
+    "bench:2611.22620",
+    "bench:2611.25569",
+    "bench:2611.34847",
+    "bench:2611.36002",
+    "bench:2611.36602",
+    "bench:2611.37400",
+    "bench:2611.37991",
+    "bench:2611.38140",
+    "bench:2611.38255",
+    "bench:2611.39603",
+    "bench:2611.39610",
+    "bench:2611.40407",
+    "bench:2611.40422",
+    "bench:2611.40487",
+    "bench:2611.40773",
+    "bench:2611.40827",
+    "bench:2611.41174",
+    "bench:2611.41262",
+    "bench:2611.41298",
+    "bench:2611.41675",
+    "bench:2611.41768",
+    "bench:2612.00090",
+    "bench:2612.00217",
+    "bench:2612.00225",
+    "bench:2612.00235",
+    "bench:2612.00486",
+    "ctrl:c03",
+    "ctrl:c09",
+    "ctrl:c15",
+    "ctrl:c16",
+    "ctrl:c25",
+    "ctrl:c30",
+    "ctrl:c31",
+    "ctrl:c33",
+    "same:s03",
+    "same:s06",
+    "same:s07",
+    "same:s08",
+    "same:s09",
+    "same:s17",
+    "same:s19",
+    "same:s22",
+    "same:s23",
+    "same:s24",
+    "same:s32",
+    "same:s34",
+    "venue:W7222943936",
+    "venue:W7224952603",
+    "venue:W7225091063",
+    "venue:W7239774873"
+   ]
+  }
+ },
+ "urls": [
+  {
+   "url": "http://archs4.dl.s3.amazonaws.com/athena_distributed_index.txt",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "http://festvox.org/cmu_arctic/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "http://festvox.org/l2arctic/",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "http://mattmahoney.net/dc/textdata.html",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "http://theory.cm.utexas.edu/henkelman/code/bader/",
+   "status": 0,
+   "class": "unknown",
+   "note": "URLError"
+  },
+  {
+   "url": "http://www.bork.embl.de/pal2nal/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "http://www.iram.fr/IRAMFR/GILDAS/calypso",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "http://www.ita.uni-heidelberg.de/~dullemond/software/simuview/",
+   "status": 0,
+   "class": "unknown",
+   "note": "URLError"
+  },
+  {
+   "url": "http://www.openslr.org/12/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "http://www.starlink.ac.uk/stilts/",
+   "status": 0,
+   "class": "unknown",
+   "note": "URLError"
+  },
+  {
+   "url": "http://www.ukidss.org/archive/archive.html",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://archive.ics.uci.edu",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://archive.ics.uci.edu/dataset/2/adult",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://arxiv.org/abs/1806.03920",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://arxiv.org/abs/2103.05858",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://arxiv.org/abs/2106.08552",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://arxiv.org/abs/2107.07762",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://arxiv.org/abs/2203.10300",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://arxiv.org/abs/2305.19411",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://buckeyecorpus.osu.edu/",
+   "status": 0,
+   "class": "unknown",
+   "note": "URLError"
+  },
+  {
+   "url": "https://califano.c2b2.columbia.edu/archs4/",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://cddis.nasa.gov/archive/gnss/products/ionex/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://chembl.gitbook.io/chembl-interface-documentation/downloads",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://coin-or.github.io/pulp/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://colab.research.google.com",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://commonvoice.mozilla.org/en/datasets",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://csrc.nist.gov/projects/post-quantum-cryptography",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://cve.mitre.org",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://cvit.iiit.ac.in/projects/IDRiD/IDRiD_Challenge_Data.zip",
+   "status": 0,
+   "class": "unknown",
+   "note": "URLError"
+  },
+  {
+   "url": "https://cvml.unige.ch/databases/DEAM/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://data.gov.au/dataset/ds-dga-3b953a8f-4b55-45f9-9b6c-e69e3f3b5a5d",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://data.sdss.org/sas/dr17/sdss5/spectro/qso/",
+   "status": 0,
+   "class": "unknown",
+   "note": "URLError"
+  },
+  {
+   "url": "https://data.sdss.org/sas/dr18/sdss/spectro/redispec/",
+   "status": 0,
+   "class": "unknown",
+   "note": "URLError"
+  },
+  {
+   "url": "https://datalab.noirlab.edu/table/legacy_survey.dr10.tractor_primary",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://datashare.ed.ac.uk/handle/10283/3443",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://dcase-repo.github.io/2020_Task2",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://doi.org/10.1016/j.commatsci.2019.01.001",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://doi.org/10.1103/PhysRevB.81.134117",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://doi.org/10.1103/PhysRevB.92.214104",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://doi.org/10.1103/PhysRevMaterials.5.103801",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://doi.org/10.1364/OE.429496",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://doi.org/10.3886/E113981",
+   "status": 403,
+   "class": "unknown",
+   "note": "http_error"
+  },
+  {
+   "url": "https://engineering.case.edu/bearingdatacenter/download-data-file",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://ev.nevdnis.gov.au/",
+   "status": 0,
+   "class": "unknown",
+   "note": "URLError"
+  },
+  {
+   "url": "https://fofr.readthedocs.io",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://ftp.ebi.ac.uk/pub/databases/chembl/ChEMBLdb/releases/chembl_33/chembl_33_1.sdf.gz",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://genome.ucsc.edu/cgi-bin/hgTables?db=hg38&table=rmsk",
+   "status": 0,
+   "class": "unknown",
+   "note": "URLError"
+  },
+  {
+   "url": "https://github.com/0xQuit/dex-exploits",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/ACEsuit/mace",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/All-Hands-AI/Allegro",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/BadNinja/Overtraining-ResNet/blob/master/train.py",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/CamDavidsonPilon/lifelines",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/CederGroupHub/chgnet",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/DeepSeek-AI/CodeAgentArena",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/DoubleML/doubleml-python",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/ENSI-CARES/pymks",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/HKUSTDial/DS-1000",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/IllustrisTNG/tngpy",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/LCAV/pyroomacoustics",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/LucasAlegre/sumo-rl",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/MadryLab/cifar10_challenge",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/NVIDIA/NeMo",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/NanoComp/meep",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/OSU-NLP-Group/ToolLLM",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/OlaWod/FreeVC",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/RNA-Puzzles",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/RosettaCommons/TorsionDiffusion",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/S410/tmm",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/SRI-International-AI/PySoar",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/ShishirPatil/gorilla",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/TimDettmers/bitsandbytes",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/Widmo-3D/Widmo",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/YaaZ/parselmouth",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/abetlen/llama-cpp-python",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/amazon-science/chronos-forecasting",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/atong01/rectified-flow",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/bashtage/linearmodels",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/bbuchfink/diamond",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/bcallaway11/empirical_examples",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/bkenkel/bacondecomp",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/blantonma/kcorrect",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/borusyak/did_multistep",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/ccsb-scripps/AutoDock-Vina",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/ccsb-scripps/AutoDockTools",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/cifarg/CIFAR-10H",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/coqui-ai/TTS",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/cornellius-gp/gpytorch",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/crytic/slither",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/davidemms/OrthoFinder",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/dchaisemartin/did_multiplegt",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/declare-lab/ifeval",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/explodinggradients/ragas",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/facebookresearch/Conv-TasNet",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/facebookresearch/encodec",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/facebookresearch/fastmnmf",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/facebookresearch/pytorch3d",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/facebookresearch/soundstream",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/foundry-rs/foundry",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/ggerganov/llama.cpp",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/gnobitab/RectifiedFlow",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/google-research/google-research/tree/master/mbpp",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/google-research/simclr",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/gpaw/gpaw",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/havardkd/pycox",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/havardkvamme/neural-survival-prediction",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/hojonathanho/diffusion",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/huggingface/diffusers",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/huggingface/peft",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/huggingface/transformers",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/jakubdotl/pyactr",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/jasonkyuyeon/torsiondiffusion",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/karpathy/nanoGPT",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/kkroening/ffmpeg-python",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/kratzert/ealstm_regional_modeling",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/langchain-ai/langchain",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/langchain-ai/langgraph",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/librosa/librosa",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/lucidrains/egnn-pytorch",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/ludlows/PESQ",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/ludlows/pypesq",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/marklundlab/dna-diffusion",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/mchandak/clean-fid",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/mchong6/clean-fid",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/mcoster",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/mcoster/runols",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/microsoft/XGLUE",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/milesmacklin/binvox",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/mpariente/pystoi",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/ndrplz/ConvLSTM_pytorch",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/nsnam/ns-3-dev",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/numpy/numpy",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/nutonomy/nuscenes-devkit",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/open-quantum-safe/liboqs-python",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/openai/human-eval",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/openai/improved-diffusion",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/openai/pixel-rnn",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/opencv/opencv-python",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/openmm/openmm",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/openmm/openmm/blob/master/examples/dipeptide.py",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/optuna/optuna",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/phonopy/phonopy",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/pyannote/pyannote-audio",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/pymc-devs/pymc",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/pyro-ppl/numpyro",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/pyro-ppl/pyro",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/pytorch/ao",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/pytorch/pytorch",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/r9y9/speech-dfe",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/rdkit/rdkit",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/readbeyond/aeneas",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/resemble-ai/Resemblyzer",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/rowanzellers/hellaswag",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/run-llama/llama_index",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/salesforce/CodeT5",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/scikit-learn-contrib/hdbscan",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/scikit-learn/scikit-learn",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/scipy/scipy",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/sebp/scikit-survival",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/shap/shap",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/simpy/simpy",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/soerens/pycloudy",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/sokrypton/ColabFold",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/speechbrain/speechbrain",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/statsmodels/statsmodels",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/taichi-dev/taichi",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/taichi-dev/taichi/tree/main/python/taichi/examples/simulation",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/therneau/survival/blob/master/R/mgus.r",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/tlsfuzzer/python-ecdsa",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/torchmd/torchmd-nn",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://github.com/txie-93/cgcnn",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/ultralytics/ultralytics",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/wiseman/py-webrtcvad",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/wyp1125/MCScanX",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://github.com/ykuang/cifar10h",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://gitlab.com/QEF/q-e",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://gmgvgroup.dongfengjian.top/data/",
+   "status": 0,
+   "class": "unknown",
+   "note": "URLError"
+  },
+  {
+   "url": "https://gtexportal.org/home/datasets",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://hub.docker.com/r/observatory/agn",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://huggingface.co/FreeVC/FreeVC_v1",
+   "status": 401,
+   "class": "unknown",
+   "note": "http_error"
+  },
+  {
+   "url": "https://huggingface.co/Qwen/Qwen2-",
+   "status": 401,
+   "class": "unknown",
+   "note": "http_error"
+  },
+  {
+   "url": "https://huggingface.co/TheBloke/Meta-Llama-3-8B-Instruct-GGUF/resolve/main/Meta-Llama-3-8B-Instruct-Q4_K_M.gguf",
+   "status": 401,
+   "class": "unknown",
+   "note": "http_error"
+  },
+  {
+   "url": "https://huggingface.co/TheBloke/Mistral-7B-Instruct-v0.2-GGUF/resolve/main/Mistral-7B-Instruct-v0.2-Q4_K_M.gguf",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://huggingface.co/TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://huggingface.co/amazon/chronos-t5-mini",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://huggingface.co/codellama/CodeLlama-7b-hf",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://huggingface.co/datasets/Banking77",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://huggingface.co/datasets/HaluEval/HaluEval",
+   "status": 401,
+   "class": "unknown",
+   "note": "http_error"
+  },
+  {
+   "url": "https://huggingface.co/datasets/PKU-Alignment/BeaverTails",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://huggingface.co/datasets/PKU-Alignment/PKU-SafeRLHF",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://huggingface.co/datasets/Qwen/QwenBias",
+   "status": 401,
+   "class": "unknown",
+   "note": "http_error"
+  },
+  {
+   "url": "https://huggingface.co/datasets/cais/mmlu",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://huggingface.co/datasets/crows_pairs",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://huggingface.co/datasets/nyu-mll/XGLUE",
+   "status": 401,
+   "class": "unknown",
+   "note": "http_error"
+  },
+  {
+   "url": "https://huggingface.co/datasets/openai/gsm8k",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://huggingface.co/datasets/rowanzellers/hellaswag",
+   "status": 401,
+   "class": "unknown",
+   "note": "http_error"
+  },
+  {
+   "url": "https://huggingface.co/datasets/wikitext",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://huggingface.co/distilgpt2",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://huggingface.co/docs/diffusers/en/api/models/ddpm",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://huggingface.co/docs/transformers/v4.45.1/en/index#text-generation",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://huggingface.co/facebook/wav2vec2-large-xlsr-53",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://huggingface.co/google-t5/t5-v1_1-base",
+   "status": 401,
+   "class": "unknown",
+   "note": "http_error"
+  },
+  {
+   "url": "https://huggingface.co/gpt2-large",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://huggingface.co/meta-llama/Meta-Llama-3-7B-Instruct",
+   "status": 401,
+   "class": "unknown",
+   "note": "http_error"
+  },
+  {
+   "url": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.1",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://huggingface.co/openai/whisper-tiny",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://huggingface.co/speechbrain/sepformer-wsj02mix",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://ieeexplore.ieee.org/document/8683443",
+   "status": 202,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://iris.who.int/bitstream/handle/10665/44516/9241546824_eng.pdf",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://irsa.ipac.caltech.edu/Missions/wise.html",
+   "status": 0,
+   "class": "unknown",
+   "note": "URLError"
+  },
+  {
+   "url": "https://jarvis.nist.gov/jarvisdft",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://kida.uva.nl/data",
+   "status": 0,
+   "class": "unknown",
+   "note": "URLError"
+  },
+  {
+   "url": "https://lotslab.hanyang.ac.kr/l2-arctic/",
+   "status": 0,
+   "class": "unknown",
+   "note": "URLError"
+  },
+  {
+   "url": "https://maayanlab.cloud/archs4/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://mano.is.tue.mpg.de/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://materialsproject.org",
+   "status": 403,
+   "class": "unknown",
+   "note": "http_error"
+  },
+  {
+   "url": "https://materialsproject.org/",
+   "status": 403,
+   "class": "unknown",
+   "note": "http_error"
+  },
+  {
+   "url": "https://mattmahoney.net/dc/text8.zip",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://nlp.cs.washington.edu/triviaqa/",
+   "status": 0,
+   "class": "unknown",
+   "note": "URLError"
+  },
+  {
+   "url": "https://nlp.stanford.edu/data/glove.6B.zip",
+   "status": 0,
+   "class": "unknown",
+   "note": "URLError"
+  },
+  {
+   "url": "https://nlp.stanford.edu/projects/snli/",
+   "status": 0,
+   "class": "unknown",
+   "note": "URLError"
+  },
+  {
+   "url": "https://nlp.stanford.edu/projects/snli/snli_1.0.zip",
+   "status": 0,
+   "class": "unknown",
+   "note": "URLError"
+  },
+  {
+   "url": "https://numpy.org/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://omniweb.gsfc.nasa.gov/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://opentdb.com/api_config.php",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://opig.stats.ox.ac.uk/webapps/sabdab-sabpred/sabdab/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://oqmd.org",
+   "status": 0,
+   "class": "unknown",
+   "note": "TimeoutError"
+  },
+  {
+   "url": "https://osf.io/2zr48/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://osf.io/2zr8h/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://pandas.pydata.org/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://phonons.mp.materialsproject.org/",
+   "status": 0,
+   "class": "unknown",
+   "note": "URLError"
+  },
+  {
+   "url": "https://pile.eleuther.ai/arxiv/",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://pile.eleuther.ai/pmc/",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://portal.gdc.cancer.gov/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://pubchem.ncbi.nlm.nih.gov",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://pubs.acs.org/doi/10.1021/acs.jcim.8b00124",
+   "status": 403,
+   "class": "unknown",
+   "note": "http_error"
+  },
+  {
+   "url": "https://pypi.org/project/pesq/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://pyroomacoustics.readthedocs.io",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://pytorch.org",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://pytorch.org/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://pytorch.org/docs/stable/generated/torch.nn.TransformerEncoderLayer.html",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://ral.ucar.edu/solutions/products/camels",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://remix.ethereum.org",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://research.google.com/audioset/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://research.google.com/colaboratory/faq.html",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://rnacomposer.cs.put.poznan.pl/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://scikit-learn.org",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://scikit-learn.org/stable/modules/generated/sklearn.cross_decomposition.PLSRegression.html",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://scikit-learn.org/stable/modules/generated/sklearn.mixture.GaussianMixture.html",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://scikit-learn.org/stable/modules/mixture.html",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://scipy.org/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://sedigism.mpifr-bonn.mpg.de/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://sedigism.mpifr-heidelberg.mpg.de/",
+   "status": 0,
+   "class": "unknown",
+   "note": "URLError"
+  },
+  {
+   "url": "https://skyserver.sdss.org/dr17",
+   "status": 0,
+   "class": "unknown",
+   "note": "URLError"
+  },
+  {
+   "url": "https://smpl.is.tue.mpg.de/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://sourceforge.net/projects/ciri/files/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://string-db.org/download/protein.links.v12.0/9606.protein.links.v12.0.txt.gz",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://uclchem.github.io/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://uni-siegen.github.io/wesad/",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://uni-siegen.seafile.de/d/0b7d22d90d43400ea6c5/",
+   "status": 0,
+   "class": "unknown",
+   "note": "URLError"
+  },
+  {
+   "url": "https://vina.scripps.edu",
+   "status": 0,
+   "class": "unknown",
+   "note": "URLError"
+  },
+  {
+   "url": "https://vizier.cds.unistra.fr/viz-bin/VizieR?-source=J/MNRAS/452/2009/t1",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://waterdata.usgs.gov/nwis",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://waymo.com/open/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://www.abs.gov.au/statistics/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://www.arabidopsis.org/download/index.jsp",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://www.bi.go.id/id/statistik/informasi-kurs/statistik-inflasi/indeks-harga-konsumen/default.aspx",
+   "status": 0,
+   "class": "unknown",
+   "note": "URLError"
+  },
+  {
+   "url": "https://www.bps.go.id/id/statistics-table/1/MjE5NyMy/tingkat-pengangguran-terbuka-tpt.html",
+   "status": 403,
+   "class": "unknown",
+   "note": "http_error"
+  },
+  {
+   "url": "https://www.cbioportal.org/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://www.census.gov/data/datasets/2019-2023-5yr/acs-se.html",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://www.cfa.harvard.edu/~nhill/Bolocam/Perseus/",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://www.creatis.insa-lyon.fr/Challenge/acdc/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://www.cv.nrao.edu/~sransom/grs/",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://www.deadiversion.usdoj.gov/schedules/orangebook/c_cs.pdf",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://www.ebi.ac.uk/chembl/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://www.encodeproject.org/matrix/?type=Experiment&assay_title=TF+ChIP-seq&biosample_ontology.term_name=(K562",
+   "status": 405,
+   "class": "unknown",
+   "note": "http_error"
+  },
+  {
+   "url": "https://www.epa.gov/ingredients-used-pesticide-products/acutely-toxic-ingredients",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://www.fao.org/3/i7755en/I7755EN.pdf",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://www.fcai.com.au/sales/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://www.github.com/christianvoigt/SubtlexTools",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://www.iap.fr/LePhare/svn/lephare/",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://www.idiap.ch/en/dataset/ami-corpus",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://www.kaggle.com/c/aptos2019-blindness-detection/data",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://www.kaggle.com/c/aptos2019-blindness-detection/discussion",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://www.kaggle.com/c/diabetic-retinopathy-detection/data",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://www.kaggle.com/datasets/shashwatwork/idrid-dataset",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://www.merl.com/demos/wsj0-mix/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://www.nber.org/research/data/angrist-krueger-1991-iv-dataset",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://www.nber.org/research/data/angrist-krueger-cps-qcew-data",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE118527",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://www.nuscenes.org/nuScenes",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://www.nuscenes.org/nuscenes#download",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://www.opcw.org/sites/default/files/documents/2022/02/cwc_annex_chem.pdf",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://www.openslr.org/12",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://www.openslr.org/12/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://www.openslr.org/17/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://www.openslr.org/60/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://www.openslr.org/89/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://www.robots.ox.ac.uk/~vgg/data/voxceleb/vox1.html",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://www.robots.ox.ac.uk/~vgg/data/voxceleb/vox2.html",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://www.robots.ox.ac.uk/~voxconverse/",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://www.smmt.co.uk/vehicle-data/car-registrations/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://www.statsmodels.org/stable/index.html",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://www.synapse.org/#!Synapse:syn3193805/wiki/217789",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://www.tng-project.org/data/downloads/",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://www.user.gwdg.de/~compstruct/complex/",
+   "status": 0,
+   "class": "unknown",
+   "note": "URLError"
+  },
+  {
+   "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-redistricting-file--pl-94-171/sf1/",
+   "status": 404,
+   "class": "dead",
+   "note": "http_error"
+  },
+  {
+   "url": "https://zenodo.org/record/3384387",
+   "status": 0,
+   "class": "unknown",
+   "note": "TimeoutError"
+  },
+  {
+   "url": "https://zenodo.org/record/3384388",
+   "status": 0,
+   "class": "unknown",
+   "note": "TimeoutError"
+  },
+  {
+   "url": "https://zenodo.org/records/2791045",
+   "status": 0,
+   "class": "unknown",
+   "note": "TimeoutError"
+  },
+  {
+   "url": "https://zenodo.org/records/3384389",
+   "status": 200,
+   "class": "alive",
+   "note": "ok"
+  },
+  {
+   "url": "https://zenodo.org/records/5722923",
+   "status": 0,
+   "class": "unknown",
+   "note": "TimeoutError"
+  }
+ ]
+}
