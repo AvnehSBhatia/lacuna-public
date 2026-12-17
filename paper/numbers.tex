@@ -12,6 +12,7 @@
 \newcommand{\AisFlaggedCount}{42 of 96}
 \newcommand{\AisFound}{60\%}
 \newcommand{\AisFoundCount}{58 of 96}
+\newcommand{\AisFoundOutsideCount}{2}
 \newcommand{\AisLooseFlagged}{60\%}
 \newcommand{\AisLooseFlaggedCount}{58 of 96}
 \newcommand{\AisSearches}{1.6}
@@ -19,6 +20,9 @@
 \newcommand{\AurocNewCi}{0.86--0.94}
 \newcommand{\AurocOld}{0.77}
 \newcommand{\AurocOldCi}{0.70--0.83}
+\newcommand{\BenchCats}{twelve}
+\newcommand{\BenchN}{120}
+\newcommand{\BenchPerCat}{ten}
 \newcommand{\CjAgree}{67 of 107}
 \newcommand{\CjCost}{\$8}
 \newcommand{\CjFirstCI}{39--76\%}
@@ -38,10 +42,12 @@
 \newcommand{\CtlAisCount}{1 of 36}
 \newcommand{\CtlAllN}{72}
 \newcommand{\CtlAllNewAnyApCount}{1 of 72}
+\newcommand{\CtlCrossN}{36}
 \newcommand{\CtlLlmAnyAp}{0\%}
 \newcommand{\CtlLlmAnyApCount}{0 of 36}
 \newcommand{\CtlNewAnyAp}{0\%}
 \newcommand{\CtlNewAnyApCount}{0 of 36}
+\newcommand{\CtlNewAnyApHi}{10\%}
 \newcommand{\CtlNewAxAnyAp}{3\%}
 \newcommand{\CtlNewAxAnyApCount}{1 of 36}
 \newcommand{\CtlNewOaAnyAp}{0\%}
@@ -52,6 +58,7 @@
 \newcommand{\CtlOldPartial}{28 of 36}
 \newcommand{\CtlSameLlmAnyAp}{0\%}
 \newcommand{\CtlSameLlmAnyApCount}{0 of 36}
+\newcommand{\CtlSameN}{36}
 \newcommand{\CtlSameNewAnyAp}{3\%}
 \newcommand{\CtlSameNewAnyApCount}{1 of 36}
 \newcommand{\CtlSameNewAxAnyAp}{3\%}
@@ -62,6 +69,7 @@
 \newcommand{\CtlSameOldAnyAp}{0\%}
 \newcommand{\CtlSameOldAnyApCount}{0 of 36}
 \newcommand{\CtlSameOldPartial}{30 of 36}
+\newcommand{\DevN}{24}
 \newcommand{\HumanApAnchor}{15}
 \newcommand{\HumanApYes}{16 of 16}
 \newcommand{\HumanApYesLo}{81\%}
@@ -75,13 +83,18 @@
 \newcommand{\HumanNonsrcYesLo}{7\%}
 \newcommand{\HumanParSup}{18 of 21}
 \newcommand{\HumanParSupLo}{65\%}
+\newcommand{\HumanSecs}{7}
 \newcommand{\JudgeMinP}{p$>$0.18}
+\newcommand{\JudgePairs}{27}
 \newcommand{\LexBmFirst}{85}
 \newcommand{\LexInPool}{85}
 \newcommand{\LexRerankFirst}{77}
 \newcommand{\LiveDate}{16 December 2026}
 \newcommand{\LivePapers}{14,731}
 \newcommand{\LiveProposals}{149}
+\newcommand{\LiveRuleCap}{40}
+\newcommand{\LiveRuleRuns}{7}
+\newcommand{\LiveRules}{40}
 \newcommand{\LiveRuns}{438}
 \newcommand{\LlmAnyAp}{6\%}
 \newcommand{\LlmAnyApCount}{6 of 96}
@@ -203,6 +216,7 @@
 \newcommand{\OldSeconds}{77}
 \newcommand{\OldShown}{62\%}
 \newcommand{\OldShownCount}{60 of 96}
+\newcommand{\OpenAlexPrice}{0.001}
 \newcommand{\OverlapRand}{6\%}
 \newcommand{\OverlapSrc}{76\%}
 \newcommand{\PpNewFlagged}{--}
@@ -224,6 +238,7 @@
 \newcommand{\PpPairOld}{0}
 \newcommand{\PpPairOldPct}{--}
 \newcommand{\PpPairP}{--}
+\newcommand{\RsiAllN}{17}
 \newcommand{\RsiCost}{\$2.27}
 \newcommand{\RsiCritData}{+1.1}
 \newcommand{\RsiCritFals}{$-$0.2}
@@ -240,16 +255,29 @@
 \newcommand{\RsiFirstUp}{8 of 9}
 \newcommand{\RsiGain}{+0.72}
 \newcommand{\RsiGainP}{p=0.004}
+\newcommand{\RsiGateDrafts}{eight}
+\newcommand{\RsiGateTimes}{twice}
+\newcommand{\RsiHalfN}{four}
+\newcommand{\RsiHeldDet}{3}
+\newcommand{\RsiHeldN}{9}
+\newcommand{\RsiHeldNonEn}{2}
+\newcommand{\RsiHeldSameRun}{2}
 \newcommand{\RsiLast}{7.3}
+\newcommand{\RsiMergeAbove}{30}
 \newcommand{\RsiNone}{6.6}
+\newcommand{\RsiOldCap}{40}
+\newcommand{\RsiOldCapRound}{two}
 \newcommand{\RsiOldFirstGain}{+0.19}
 \newcommand{\RsiOldFirstP}{p=0.38}
 \newcommand{\RsiOldGain}{+0.26}
 \newcommand{\RsiOldP}{p=0.07}
 \newcommand{\RsiOldRounds}{+0.07}
+\newcommand{\RsiOldTimes}{twice}
 \newcommand{\RsiPanelFirstGain}{+0.41}
 \newcommand{\RsiPanelFirstP}{p=0.06}
 \newcommand{\RsiPanelGain}{+0.52}
+\newcommand{\RsiPanelMax}{10}
+\newcommand{\RsiPanelMin}{8}
 \newcommand{\RsiPanelP}{p=0.008}
 \newcommand{\RsiProdGain}{+0.01}
 \newcommand{\RsiProdP}{p=0.89}
@@ -261,18 +289,19 @@
 \newcommand{\RsiRounds}{+0.01}
 \newcommand{\RsiRoundsP}{p=0.75}
 \newcommand{\RsiRulesLast}{30}
+\newcommand{\RsiTrainN}{8}
 \newcommand{\RsiUp}{9 of 9}
 \newcommand{\RsiWordsFirst}{816}
 \newcommand{\RsiWordsLast}{883}
 \newcommand{\RsiWordsNone}{610}
 \newcommand{\RwNewAxFlagged}{1\%}
-\newcommand{\RwNewAxFlaggedCount}{1 of 80}
-\newcommand{\RwNewAxFound}{6\%}
-\newcommand{\RwNewAxFoundCount}{5 of 80}
-\newcommand{\RwNewFlagged}{0\%}
-\newcommand{\RwNewFlaggedCount}{0 of 57}
+\newcommand{\RwNewAxFlaggedCount}{1 of 96}
+\newcommand{\RwNewAxFound}{5\%}
+\newcommand{\RwNewAxFoundCount}{5 of 96}
+\newcommand{\RwNewFlagged}{1\%}
+\newcommand{\RwNewFlaggedCount}{1 of 96}
 \newcommand{\RwNewFound}{5\%}
-\newcommand{\RwNewFoundCount}{3 of 57}
+\newcommand{\RwNewFoundCount}{5 of 96}
 \newcommand{\RwNewOaFlagged}{0\%}
 \newcommand{\RwNewOaFlaggedCount}{0 of 96}
 \newcommand{\RwNewOaFound}{1\%}
@@ -280,9 +309,9 @@
 \newcommand{\RwNewOnly}{0}
 \newcommand{\RwNewVsOldP}{p=1.00}
 \newcommand{\RwOldFlagged}{1\%}
-\newcommand{\RwOldFlaggedCount}{1 of 81}
+\newcommand{\RwOldFlaggedCount}{1 of 96}
 \newcommand{\RwOldFound}{2\%}
-\newcommand{\RwOldFoundCount}{2 of 81}
+\newcommand{\RwOldFoundCount}{2 of 96}
 \newcommand{\RwOldOnly}{0}
 \newcommand{\RwOverlapRand}{5\%}
 \newcommand{\RwOverlapSrc}{0.3\%}
@@ -297,8 +326,12 @@
 \newcommand{\ShortPairOld}{32}
 \newcommand{\ShortPairOldPct}{33\%}
 \newcommand{\ShortPairP}{p=0.02}
+\newcommand{\SignMinRate}{74\%}
+\newcommand{\SignPairsHi}{24}
+\newcommand{\SignPairsLo}{21}
 \newcommand{\StabFlagHi}{74}
 \newcommand{\StabFlagLo}{72}
+\newcommand{\StabFlagMean}{76\%}
 \newcommand{\StabKappa}{0.93}
 \newcommand{\StabSame}{92 of 96}
 \newcommand{\TerHighNew}{81\%}
@@ -310,9 +343,12 @@
 \newcommand{\TerLowP}{p=0.18}
 \newcommand{\TerLowRange}{29--72\%}
 \newcommand{\TerLowWins}{7}
+\newcommand{\TerMidNew}{84\%}
+\newcommand{\TerMidOld}{59\%}
 \newcommand{\TestN}{96}
 \newcommand{\VenueAis}{31\%}
 \newcommand{\VenueAisCount}{11 of 36}
+\newcommand{\VenueFields}{twelve}
 \newcommand{\VenueLlmFlagged}{3\%}
 \newcommand{\VenueLlmFlaggedCount}{1 of 36}
 \newcommand{\VenueLlmFound}{0\%}
@@ -342,6 +378,7 @@
 \newcommand{\VenueOldFlaggedCount}{0 of 36}
 \newcommand{\VenueOldFound}{0\%}
 \newcommand{\VenueOldFoundCount}{0 of 36}
+\newcommand{\VenuePerField}{three}
 \newcommand{\XjFirstCI}{45--83\%}
 \newcommand{\XjFirstP}{p=0.19}
 \newcommand{\XjFirstWin}{14 of 21}
@@ -351,6 +388,7 @@
 \newcommand{\XjLonger}{53 of 54}
 \newcommand{\XjModel}{DeepSeek-V4.1-Flash}
 \newcommand{\XjRoundsP}{p=0.66}
+\newcommand{\XjRoundsPairs}{26}
 \newcommand{\XjRoundsWin}{9 of 21}
 \newcommand{\XxArNew}{50\%}
 \newcommand{\XxEsNew}{75\%}
@@ -372,5 +410,6 @@
 \newcommand{\XxPairOld}{31}
 \newcommand{\XxPairOldPct}{32\%}
 \newcommand{\XxPairP}{p<0.001}
+\newcommand{\XxPerLang}{24}
 \newcommand{\XxZhNew}{58\%}
 \newcommand{\VideoURL}{[video link]}

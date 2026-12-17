@@ -37,4 +37,4 @@ class SubtopicsUpdate(BaseModel):
 
 
 class IdeaCorrectInput(BaseModel):
-    summary: str = Field(min_length=5, max_length=400)
+    summary: str = Field(min_length=5, max_length=2000)  # ideas are stored up to 600 chars; a student may lengthen one

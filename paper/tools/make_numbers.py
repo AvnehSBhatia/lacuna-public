@@ -499,6 +499,165 @@ else:
     for k in ("LiveRuns", "LiveProposals", "LivePapers", "LiveDate"):
         mac(k, "--")
 
+# ---- Macros added in the December 16 edit: numbers that were typed by hand before. ----
+DATA = HERE.parent / "eval" / "data"
+
+
+def _lines(name):
+    f = DATA / name
+    return sum(1 for _ in f.open()) if f.exists() else None
+
+
+# Benchmark sizes from the data files: all ideas, development split, and the two kinds of control.
+_bench = _lines("ideas.jsonl")
+if _bench is not None and macros.get("TestN", "--") != "--":
+    mac("BenchN", str(_bench)); mac("DevN", str(_bench - int(macros["TestN"])))
+mac("CtlCrossN", str(_lines("controls.jsonl") or "--")); mac("CtlSameN", str(_lines("controls_same.jsonl") or "--"))
+
+# Upper end of the Wilson 95% interval for already-published labels on cross-field controls.
+_k, _n = rate(ctl, "v2_full", "any_ap")
+mac("CtlNewAnyApHi", f"{100 * wilson(_k, _n)[1]:.0f}\\%" if _n else "--")
+
+# Middle overlap third (the text says the new check flags more in every third).
+if ov.exists():
+    _tm = o["en_terciles"]["mid"]
+    mac("TerMidNew", f"{_tm['v2_full']['flagged_pct']:.0f}\\%"); mac("TerMidOld", f"{_tm['deployed']['flagged_pct']:.0f}\\%")
+
+# Label stability: mean flagged rate over the three labeling runs (the headline run is one of them).
+_sf = RES / "stability.json"
+if _sf.exists():
+    _sd = json.loads(_sf.read_text())
+    mac("StabFlagMean", f"{100 * _sd['flagged_rate']['mean']:.0f}\\%")
+
+# The text describes the labels alone as the score, so report the label-only AUROC.
+_spf = RES / "separation.json"
+if _spf.exists():
+    _sp = json.loads(_spf.read_text())
+    for _c, _t in (("v2_full", "New"), ("deployed", "Old")):
+        _cc = _sp["conditions"][_c]["controls"]
+        if "auroc_label_only" in _cc:
+            mac(f"Auroc{_t}", f"{_cc['auroc_label_only']:.2f}")
+            mac(f"Auroc{_t}Ci", "{:.2f}--{:.2f}".format(*_cc["auroc_label_only_ci95"]))
+
+# Human check: median seconds per judged pair.
+if hc.exists() and J:
+    mac("HumanSecs", f"{J['seconds_per_item_median']:.0f}")
+
+# Live rule list: its size (from /api/stats) and how many of our runs its rules came from.
+if live.exists():
+    mac("LiveRules", str(st["guardrails_learned"]))
+_prf = RES / "rsi_prod_rules.json"
+if _prf.exists():
+    _pr = json.loads(_prf.read_text())
+    mac("LiveRuleRuns", str(len({r["learned_from"] for r in _pr})))
+
+# OpenAlex list price per search (a constant, kept here with the model prices above).
+mac("OpenAlexPrice", "0.001")
+
+# Review-loop experiment: idea counts, merge threshold and held-out composition (eval/rsi2.py).
+if _r2f.exists():
+    _set = _r2["settings"]
+    _held = list(_hm["none"]["per_idea"])
+    _train = set(_set["half_a"]) | set(_set["half_b"])
+    mac("RsiHeldN", str(len(_held))); mac("RsiTrainN", str(len(_train))); mac("RsiAllN", str(len(_held) + len(_train)))
+    mac("RsiMergeAbove", str(_set["consolidate_above"]))
+    _fields = {}
+    for _l in (RES / "rsi2.jsonl").open():
+        _j = json.loads(_l)
+        if _j.get("phase") == "heldout" and "idea" in _j:
+            _fields[_j["idea"]] = _j.get("field") or ""
+    mac("RsiHeldNonEn", str(sum("question)" in f for f in _fields.values())))
+    mac("RsiHeldDet", str(sum(f == "object detection" for f in _fields.values())))
+    # RsiHeldSameRun (object-detection ideas from one run) is set in the final-edit block below.
+
+# Outside judges: pairs per comparison and the win rate a sign test needs over the counted-pair
+# range of the four main-text comparisons (round one against no rules, with and without the limit).
+if _xf.exists() and _cf.exists() and _lf.exists():
+    _x = json.load(_xf.open()); _cj = json.load(_cf.open()); _jd = json.load(_lf.open())["judge"]
+    mac("JudgePairs", str(_x["comparisons"]["rsi2:none_vs_r0"]["pairs"]))
+    mac("XjRoundsPairs", str(_x["comparisons"]["rsi2:r0_vs_r3"]["pairs"]))
+    _counted = [_x["comparisons"]["rsi2:none_vs_r0"]["treatment_wins"] + _x["comparisons"]["rsi2:none_vs_r0"]["treatment_losses"],
+                _cj["comparisons"]["rsi2:none_vs_r0"]["treatment_wins"] + _cj["comparisons"]["rsi2:none_vs_r0"]["treatment_losses"],
+                _jd["r0_wins"] + _jd["none_wins"],
+                _cj["comparisons"]["len600:none_vs_r0"]["treatment_wins"] + _cj["comparisons"]["len600:none_vs_r0"]["treatment_losses"]]
+
+    def _sign_p(k, n):
+        tail = sum(math.comb(n, i) for i in range(max(k, n - k), n + 1)) / 2 ** n
+        return min(1.0, 2 * tail)
+
+    _need = [min(k for k in range(n + 1) if k > n / 2 and _sign_p(k, n) < 0.05) / n for n in range(min(_counted), max(_counted) + 1)]
+    mac("SignPairsLo", str(min(_counted))); mac("SignPairsHi", str(max(_counted)))
+    mac("SignMinRate", f"{100 * min(_need):.0f}\\%")
+
+# ---- Macros added in the final edit (December 16): counts that were still typed by hand. ----
+_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight",
+          9: "nine", 10: "ten", 11: "eleven", 12: "twelve"}
+_TIMES = {1: "once", 2: "twice", 3: "three times"}
+
+
+def _w(n):
+    return _WORDS.get(n, str(n))
+
+
+def _even_split(rows, field):
+    """(items per group, number of groups) when every group has the same size, else (None, None)."""
+    c = defaultdict(int)
+    for r in rows:
+        c[r.get(field)] += 1
+    sizes = set(c.values())
+    return (sizes.pop(), len(c)) if len(sizes) == 1 else (None, None)
+
+
+# Benchmark sampling: arXiv papers per primary category, venue papers per OpenAlex field.
+for _fn, _field, _t in (("papers.jsonl", "category", "Bench"), ("venue_papers.jsonl", "field", "Venue")):
+    _f = DATA / _fn
+    _per, _groups = _even_split([json.loads(l) for l in _f.open()], _field) if _f.exists() else (None, None)
+    _lbl = "Cat" if _t == "Bench" else "Field"
+    mac(f"{_t}Per{_lbl}", _w(_per) if _per else "--"); mac(f"{_t}{_lbl}s", _w(_groups) if _groups else "--")
+
+# Translated ideas per language (same count for every language in test_xx).
+_per, _nl = _even_split(list(xx.get("v2_full", {}).values()), "lang")
+mac("XxPerLang", str(_per) if _per else "--")
+
+# Found sources outside the eight labeled works: only the AI Scientist check, which reads its own
+# results over several rounds, may have them (Table 1 caption says so).
+_outside = sorted({r["cond"] for f in ("test_en.jsonl", "test_en.oa.jsonl", "test_en.ablation.jsonl", "test_en.ais.jsonl")
+                   if (RES / f).exists() for r in map(json.loads, (RES / f).open())
+                   if r.get("gold_rank") is not None and r["gold_rank"] > 8})
+assert set(_outside) <= {"ai_scientist"}, f"found sources ranked below 8 in {_outside}: fix the Table 1 caption"
+mac("AisFoundOutsideCount", str(sum(1 for r in abl.get("ai_scientist", {}).values()
+                                     if r.get("gold_rank") is not None and r["gold_rank"] > 8)))
+
+# Review loop (eval/rsi2.py): split sizes, acceptance-test drafts, panel score range.
+if _r2f.exists():
+    _set = _r2["settings"]
+    mac("RsiHalfN", _w(len(_set["half_a"])))
+    mac("RsiGateTimes", _TIMES.get(_set["samples_gate"], f"{_set['samples_gate']} times"))
+    mac("RsiGateDrafts", _w(len(_set["half_a"]) * _set["samples_gate"]))
+    _pd = {int(k): v for k, v in _r2["panel_score_distribution_heldout"].items() if v > 0}
+    mac("RsiPanelMin", str(min(_pd))); mac("RsiPanelMax", str(max(_pd)))
+    # The text says "Of those [object-detection ideas], N come from one run".
+    _det_runs = defaultdict(int)
+    for _i, _fld in _fields.items():
+        if _fld == "object detection":
+            _det_runs[_i.split(":")[0]] += 1
+    mac("RsiHeldSameRun", str(max(_det_runs.values())) if _det_runs else "--")
+
+# Earlier loop (eval/rsi.py): its rule cap and the round in which the list first reached it.
+# The cap is lacuna/config.py GUARDRAILS_MAX as recorded in that run's settings; the live list
+# runs with the same setting.
+_r1f = RES / "rsi.json"
+if _r1f.exists():
+    _r1 = json.load(_r1f.open())
+    _cap = _r1["settings"]["guardrails_max"]
+    mac("RsiOldCap", str(_cap)); mac("LiveRuleCap", str(_cap))
+    _rc = _r1["rule_counts"]
+    mac("RsiOldTimes", _TIMES.get(_r1["settings"]["samples_per_heldout_idea"], "--"))
+    if live.exists() and st["guardrails_learned"] != _cap:
+        print(f"warning: live list has {st['guardrails_learned']} rules, cap {_cap}: Section 2 says it is full")
+    _hit = [int(k[1:]) for k in sorted(_rc) if k[:1] == "r" and k[1:].isdigit() and _rc[k] >= _cap]
+    mac("RsiOldCapRound", _w(min(_hit) + 1) if _hit else "--")
+
 out = ["% Generated by tools/make_numbers.py from eval/results; do not edit by hand."]
 out += [f"\\newcommand{{\\{k}}}{{{v}}}" for k, v in sorted(macros.items())]
 # Set VIDEO_URL (a short link such as https://youtu.be/<id>) before the final build.
@@ -506,3 +665,10 @@ VIDEO_URL = ""
 out.append("\\newcommand{\\VideoURL}{" + (f"\\url{{{VIDEO_URL}}}" if VIDEO_URL else "[video link]") + "}")
 (HERE / "numbers.tex").write_text("\n".join(out) + "\n")
 print(f"{len(macros)} macros; headline flagged new {macros['NewFlagged']} vs old {macros['OldFlagged']} ({macros['NewVsOldP']})")
+
+# Figure of the review loop (fig/rsi.pdf), built from the same result files.
+try:
+    import runpy
+    runpy.run_path(str(HERE / "tools" / "make_fig_rsi.py"), run_name="__main__")
+except Exception as e:  # the macros above must still be written if matplotlib is missing
+    print(f"warning: fig/rsi.pdf not rebuilt ({e})")

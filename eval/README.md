@@ -90,8 +90,10 @@ A person reads an idea and one paper the new check (`v2_full`) named as closest,
 Every number in the COLING 2027 paper is a LaTeX macro written by `paper/tools/make_numbers.py` from the files in `results/`. It needs no API key and makes no network calls:
 
 ```bash
-python paper/tools/make_numbers.py   # writes paper/numbers.tex
+python paper/tools/make_numbers.py   # writes paper/numbers.tex, the two generated tables and paper/fig/rsi.pdf
 ```
+
+It also reads the benchmark files in `data/` for the set sizes. Figure 3 (`paper/tools/make_fig_rsi.py`, run by `make_numbers.py`) needs matplotlib.
 
 The scripts behind each result file:
 
