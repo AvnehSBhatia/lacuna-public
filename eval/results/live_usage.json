@@ -1,0 +1,92 @@
+{
+ "question": "How much has the deployed app been used by people outside the team?",
+ "all_runs_in_index": 438,
+ "runs_without_browser_id": 19,
+ "team_browsers_identified": 4,
+ "upper_bound": {
+  "browsers": 219,
+  "runs": 411,
+  "runs_with_proposal": 138,
+  "browsers_reaching_proposal": 93,
+  "browsers_back_another_day": 35,
+  "browsers_with_2plus_runs": 84,
+  "runs_reaching_stage": {
+   "papers": 357,
+   "paper summaries": 345,
+   "ideas": 249,
+   "prior-work check": 154,
+   "proposal": 137
+  },
+  "runs_reaching_stage_pct": {
+   "papers": 87,
+   "paper summaries": 84,
+   "ideas": 61,
+   "prior-work check": 37,
+   "proposal": 33
+  },
+  "interest_words_median": 8,
+  "first_run": "2026-08-26",
+  "last_run": "2026-12-14"
+ },
+ "lower_bound": {
+  "browsers": 170,
+  "runs": 295,
+  "runs_with_proposal": 100,
+  "browsers_reaching_proposal": 73,
+  "browsers_back_another_day": 25,
+  "browsers_with_2plus_runs": 68,
+  "runs_reaching_stage": {
+   "papers": 255,
+   "paper summaries": 246,
+   "ideas": 171,
+   "prior-work check": 111,
+   "proposal": 100
+  },
+  "runs_reaching_stage_pct": {
+   "papers": 86,
+   "paper summaries": 83,
+   "ideas": 58,
+   "prior-work check": 38,
+   "proposal": 34
+  },
+  "interest_words_median": 11,
+  "first_run": "2026-08-28",
+  "last_run": "2026-12-14"
+ },
+ "lower_bound_rule": "drop the team's 4 identified browsers, every browser active on 2026-08-26 or 2026-08-27, and every browser with 8+ runs",
+ "telemetry_30d": {
+  "window": [
+   "2026-11-18",
+   "2026-12-17"
+  ],
+  "note": "telemetry keeps 30 days and cannot separate team visits; treat as all visitors",
+  "runs_created": 82,
+  "runs_with_edited_search_phrases": 35,
+  "proposal_ratings": {
+   "up": 6
+  },
+  "proposal_ratings_runs": 6,
+  "level_choices": {
+   "high school": 23,
+   "advanced": 28,
+   "undergraduate": 6
+  },
+  "app_loads": 154,
+  "app_loads_returning_pct": 52,
+  "app_loads_mobile_pct": 14,
+  "app_loads_non_english_browser": 15,
+  "stage_wait_median_s": {
+   "Reading your question": 2,
+   "Surveying arXiv": 73,
+   "Ten lenses over every paper": 52,
+   "Novelty check": 14,
+   "Drafting, then attacking the drafts": 24
+  },
+  "reviews_pasted": 2
+ },
+ "caveats": [
+  "A browser is not a person; cookies can be cleared and people use several devices.",
+  "The lower bound removes some real users on purpose; the upper bound may keep a few team browsers.",
+  "Ratings are optional and rare; they are not a quality estimate."
+ ]
+}

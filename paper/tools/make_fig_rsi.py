@@ -66,10 +66,10 @@ def main():
     rows = [
         ("DeepSeek", xj["comparisons"]["rsi2:none_vs_r0"]),
         ("Claude", cj["comparisons"]["rsi2:none_vs_r0"]),
-        (f"DeepSeek, \u2264{lm['word_limit']} w", {"treatment_wins": lm["judge"]["r0_wins"],
+        (f"DeepSeek\n\u2264{lm['word_limit']} words", {"treatment_wins": lm["judge"]["r0_wins"],
                                                "treatment_losses": lm["judge"]["none_wins"],
                                                "wilson95": lm["judge"]["wilson95_r0_win_rate"]}),
-        (f"Claude, \u2264{lm['word_limit']} w", cj["comparisons"]["len600:none_vs_r0"]),
+        (f"Claude\n\u2264{lm['word_limit']} words", cj["comparisons"]["len600:none_vs_r0"]),
     ]
 
     plt.rcParams.update({
@@ -78,7 +78,7 @@ def main():
         "xtick.labelsize": 7.5, "ytick.labelsize": 7.5, "pdf.fonttype": 42, "axes.linewidth": 0.6,
         "xtick.major.width": 0.6, "ytick.major.width": 0.6,
     })
-    fig, (a, b) = plt.subplots(1, 2, figsize=(3.0, 1.55), gridspec_kw={"width_ratios": [1.0, 1.0]})
+    fig, (a, b) = plt.subplots(1, 2, figsize=(3.0, 1.55), gridspec_kw={"width_ratios": [0.9, 1.1]})
 
     xs = list(range(len(conds)))
     for x, m, (lo, hi), rej in zip(xs, means, cis, rejected):
@@ -91,12 +91,12 @@ def main():
     a.set_xticks(xs + [gap, gap + 1])
     a.set_xticklabels(labels + ["0", "1"])
     a.set_xlabel("Rounds of rules")
-    a.text(gap + 0.5, 1.0, f"{lm['word_limit']} words", transform=a.get_xaxis_transform(),
-           ha="center", va="bottom", fontsize=7, color=ORANGE)
+    a.text(gap + 0.5, 1.0, f"\u2264{lm['word_limit']} words", transform=a.get_xaxis_transform(),
+           ha="center", va="bottom", fontsize=7.5, color=ORANGE)
     a.set_ylabel("Reviewer score")
     a.set_ylim(5.8, 8.0)
     a.set_xlim(-0.6, gap + 1.6)
-    a.set_title("(a) Grok reviewer", loc="left", pad=8)
+    a.set_title("(a) Grok reviewer", loc="left", pad=11)
 
     ys = list(range(len(rows)))[::-1]
     for y, (name, c) in zip(ys, rows):
@@ -104,15 +104,18 @@ def main():
         p = w / (w + l)
         lo, hi = c["wilson95"]
         col = BLUE if str(lm["word_limit"]) not in name else ORANGE
-        b.errorbar(100 * p, y, xerr=[[100 * (p - lo)], [100 * (hi - p)]], fmt="o", ms=3.2, color=col,
+        lim_row = col == ORANGE  # word-limited rows use squares, as in panel (a)
+        b.errorbar(100 * p, y, xerr=[[100 * (p - lo)], [100 * (hi - p)]], fmt="s" if lim_row else "o",
+                   ms=3.2, color=col,
                    capsize=1.6, lw=0.8)
     b.axvline(50, color=GREY, lw=0.6, ls="--")
+    b.text(50, 1.0, "chance", transform=b.get_xaxis_transform(), ha="center", va="bottom", fontsize=7.5, color=GREY)
     b.set_yticks(ys)
     b.set_yticklabels([r[0] for r in rows])
     b.set_xlim(15, 90)
     b.set_xticks([25, 50, 75])
-    b.set_xlabel("Rules preferred (%)", x=0.4)
-    b.set_title("(b) Outside judges", loc="right", pad=8)
+    b.set_xlabel("Prefers rules (%)")
+    b.set_title("(b) Outside judges", loc="right", pad=11)
     for ax in (a, b):
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)

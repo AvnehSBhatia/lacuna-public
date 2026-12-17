@@ -110,5 +110,6 @@ The scripts behind each result file:
 | `rsi.py`, `rsi2.py` | the self-improvement loop, without and with the acceptance test (`rsi.json`, `rsi2.json`) |
 | `rsi_xjudge.py`, `rsi_cjudge.py` | blind pairwise judges from two other model families (`rsi_xjudge.json`, `rsi_cjudge.json`) |
 | `rsi_lenmatch.py` | the same comparison with every draft held to 600 words (`rsi_lenmatch.json`) |
+| `live_usage.py` | use of the public instance as totals only, with lower and upper bounds (`live_usage.json`); it reads production storage read-only, so only the maintainers can rerun it |
 
 Rerunning the scripts themselves needs the keys in `.env.example` and makes paid model calls.
