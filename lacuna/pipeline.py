@@ -42,7 +42,7 @@ from .config import (
     VENUE_EVIDENCE_BOOST,
     VENUE_RETRIEVAL,
 )
-from .llm import LLMClient
+from .llm import LLMClient, LLMError
 
 # Stage dependency order for scoped invalidation: reverting a key drops everything after it.
 STAGE_ORDER = ["subtopics", "papers", "cards", "ideas", "clusters", "deep_dives", "proposals"]
@@ -906,9 +906,24 @@ class Pipeline:
         client = self._client()
 
         added = []
+        learn_error = None
         if learn:
-            new_rules = stages.distill_guardrails(client, review_text, guardrails.rules())
-            _, added = guardrails.add(new_rules, learned_from=f"run {self.run_id}")
+            # A storage or model failure while learning must not cost the student the
+            # revision: it is logged and reported, and the revision still runs.
+            try:
+                new_rules = stages.distill_guardrails(client, review_text, guardrails.rules())
+                # At the cap, fold the new rules in by one reviewer-model merge instead of
+                # dropping them; any merge failure keeps the old store (guardrails.add).
+                _, added = guardrails.add(
+                    new_rules, learned_from=f"run {self.run_id}",
+                    consolidate=lambda pool, cap: stages.merge_guardrails(
+                        client, pool, cap, max_chars=guardrails.RULE_MAX_CHARS,
+                        max_covers=guardrails.MERGE_MAX_COVERS),
+                    on_event=self.log_event,
+                )
+            except (storage.StorageError, LLMError, OSError) as exc:
+                learn_error = f"{type(exc).__name__}: {exc}"[:300]
+                self.log_event("guardrails_failed", learn_error)
         if added:
             self.log_event("guardrails_learned", "; ".join(g["name"] for g in added))
 
@@ -930,6 +945,7 @@ class Pipeline:
             "revised": bool(revised),
             "guardrails_added": added,
             "learned": learn,
+            "learn_error": learn_error,
             "sections": proposals[idea_text],
             "markdown": markdown,
             "path": str(out_path),

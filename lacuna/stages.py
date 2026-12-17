@@ -1053,6 +1053,7 @@ def distill_guardrails(
         "references to the specific idea. Each rule is one imperative sentence a proposal "
         "writer can follow. Skip criticisms that are specific to this one idea, and skip "
         "anything the existing library already covers - return only genuinely new rules. "
+        "Write every rule in English, whatever language the review is in. "
         "Praise and neutral commentary yield nothing. Respond as strict JSON."
     )
     user = (
@@ -1062,12 +1063,107 @@ def distill_guardrails(
         '"rule": "<one imperative sentence, domain-general>"}]}. '
         "An empty list is a valid answer."
     )
-    out = client.chat_json(system, user, temperature=0.2)
+    with english_only():  # the store is shared by every user, whatever this run's language
+        out = client.chat_json(system, user, temperature=0.2)
     result = []
     for g in out.get("guardrails", []):
         if isinstance(g, dict) and str(g.get("rule", "")).strip():
             result.append({"name": str(g.get("name", "")), "rule": str(g["rule"])})
     return result
+
+
+class GuardrailMergeError(ValueError):
+    """The merge call's output failed validation; the caller keeps the old store."""
+
+
+_NUMBER_RE = re.compile(r"\d+(?:\.\d+)?")
+
+
+def merge_guardrails(
+    client: LLMClient, rules: list[dict], cap: int, max_chars: int = 400, max_covers: int = 4
+) -> list[dict]:
+    """Merge overlapping learned guardrails into at most `cap` rules (one reviewer call).
+
+    Mirrors eval/rsi2.py's consolidation: the model returns merged rules, each
+    with the numbers of the input rules it replaces ("covers"). The mapping is
+    checked here, not trusted: every input rule must be covered, every merged
+    rule must cover at least one input rule (no invented requirements), every
+    number stated in an input rule must survive in a merged rule that covers it,
+    there are at most `cap` rules, and none is longer than `max_chars`. Any
+    violation raises GuardrailMergeError; LLM failures raise LLMError.
+    Returns [{"name", "rule", "covers": [input indices, 0-based]}].
+    """
+    client = _review_client(client)
+    n = len(rules)
+    numbered = "\n".join(f"{i + 1}. {g['rule']}" for i, g in enumerate(rules))
+    system = (
+        "You maintain a library of proposal-writing guardrails for a research ideation engine. "
+        "The library has grown past its size limit. Merge rules that overlap into single rules "
+        f"so the library has AT MOST {cap} rules, without losing any distinct requirement: "
+        "every specific check, number or condition stated in an old rule must survive in some "
+        "merged rule. Keep the rules domain-general (no domain nouns, no references to a "
+        "specific idea), one or two imperative sentences each, "
+        f"under {max_chars} characters. One merged rule may replace at most {max_covers} old "
+        "rules. Do not add requirements that no old rule states. Write every rule in English. "
+        "Respond as strict JSON."
+    )
+    user = (
+        f"Current library ({n} rules, numbered):\n{numbered}\n\n"
+        'Return JSON: {"rules": [{"name": "<short-kebab-case-slug>", "rule": "<text>", '
+        '"covers": [<numbers of the old rules this one replaces or keeps>]}]}. '
+        f'Every old rule number from 1 to {n} must appear in at least one "covers" list. '
+        f"At most {cap} rules."
+    )
+    with english_only():  # the merged rules are shared by every user, whatever this run's language
+        out = client.chat_json(system, user, temperature=0.2, required_keys=["rules"])
+    raw = out.get("rules") if isinstance(out, dict) else None
+    if not isinstance(raw, list) or not raw:
+        raise GuardrailMergeError("no rules returned")
+
+    merged: list[dict] = []
+    names: set[str] = set()
+    for g in raw:
+        if not isinstance(g, dict):
+            raise GuardrailMergeError("merged rule is not an object")
+        text = str(g.get("rule", "")).strip()
+        if not text:
+            raise GuardrailMergeError("merged rule with empty text")
+        if len(text) > max_chars:
+            raise GuardrailMergeError(f"merged rule longer than {max_chars} characters")
+        cov_raw = g.get("covers")
+        if not isinstance(cov_raw, list) or not cov_raw:
+            raise GuardrailMergeError("merged rule covers no old rule")
+        cov: set[int] = set()
+        for c in cov_raw:
+            s = str(c).strip()
+            if not s.isdigit() or not 1 <= int(s) <= n:
+                raise GuardrailMergeError(f"invalid old-rule number in covers: {s[:20]!r}")
+            cov.add(int(s) - 1)
+        if len(cov) > max_covers:
+            raise GuardrailMergeError(f"merged rule replaces {len(cov)} old rules (limit {max_covers})")
+        name = str(g.get("name", "")).strip().lower().replace(" ", "-")[:60] or f"merged-{len(merged) + 1}"
+        base, k = name, 2
+        while name in names:
+            name = f"{base[:56]}-{k}"
+            k += 1
+        names.add(name)
+        merged.append({"name": name, "rule": text, "covers": sorted(cov)})
+
+    if len(merged) > cap:
+        raise GuardrailMergeError(f"{len(merged)} rules, more than {cap}")
+    if len(merged) < -(-n // max_covers):
+        raise GuardrailMergeError(f"{n} rules collapsed into {len(merged)}")
+    covered = set().union(*(m["covers"] for m in merged))
+    uncovered = [i + 1 for i in range(n) if i not in covered]
+    if uncovered:
+        raise GuardrailMergeError(f"old rules not covered: {uncovered}")
+    for i, g in enumerate(rules):
+        carriers = " ".join(m["rule"] for m in merged if i in m["covers"])
+        have = set(_NUMBER_RE.findall(carriers))
+        lost = [x for x in _NUMBER_RE.findall(g["rule"]) if x not in have]
+        if lost:
+            raise GuardrailMergeError(f"old rule {i + 1} lost number(s) {sorted(set(lost))}")
+    return merged
 
 
 def revise_with_review(
@@ -1193,9 +1289,16 @@ def render_proposal_markdown(
             if retrieved is not None
             else ""
         )
+        # Match the app's verdict card: a confidence level is shown only when it was forced low
+        # (already published, or too few works to judge). On partial / none found it reads as
+        # reassurance the search cannot give, so the sheet names the label instead.
+        _ov = novelty.get("overlap")
+        _forced_low = _ov == "already_published" or (retrieved is not None and retrieved < 5)
+        _lead = (f"Confidence: {novelty.get('confidence', 'Unknown')}." if _forced_low or not _ov
+                 else {"partial": "Partly done before.", "none_found": "Nothing close found."}.get(_ov, ""))
         lines += [
             "## Novelty Assessment",
-            f"*Confidence: {novelty.get('confidence', 'Unknown')}.{scope} "
+            f"*{_lead}{scope} "
             f"Absence of retrieved prior art is weak evidence of novelty: this is a "
             f"literature-based assessment, not a guarantee the idea has never been attempted.*",
             "",

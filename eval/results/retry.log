@@ -1,0 +1,51 @@
+14:57 phases finished; retrying blocked rows
+14:57 round 1: 452 blocked rows
+96/96 items  0s  tokens in=0 out=0  ~$0.000
+96/96 items  0s  tokens in=0 out=0  ~$0.000
+96/96 items  468s  tokens in=119456 out=18458  ~$0.033
+96/96 items  0s  tokens in=0 out=0  ~$0.000
+96/96 items  0s  tokens in=0 out=0  ~$0.000
+96/96 items  0s  tokens in=0 out=0  ~$0.000
+36/36 items  0s  tokens in=0 out=0  ~$0.000
+36/36 items  0s  tokens in=0 out=0  ~$0.000
+30/36 items  3078s  tokens in=120538 out=18765  ~$0.033
+96/96 items  587s  tokens in=164619 out=30985  ~$0.048
+96/96 items  1618s  tokens in=166078 out=25699  ~$0.046
+16:32 after round 1: 302 blocked rows
+16:52 round 2: 302 blocked rows
+96/96 items  0s  tokens in=0 out=0  ~$0.000
+96/96 items  0s  tokens in=0 out=0  ~$0.000
+96/96 items  535s  tokens in=93670 out=14586  ~$0.026
+96/96 items  0s  tokens in=0 out=0  ~$0.000
+96/96 items  0s  tokens in=0 out=0  ~$0.000
+96/96 items  0s  tokens in=0 out=0  ~$0.000
+36/36 items  0s  tokens in=0 out=0  ~$0.000
+36/36 items  0s  tokens in=0 out=0  ~$0.000
+36/36 items  86s  tokens in=53337 out=8699  ~$0.015
+96/96 items  539s  tokens in=216672 out=37018  ~$0.062
+96/96 items  120s  tokens in=68548 out=10522  ~$0.019
+17:14 after round 2: 279 blocked rows
+17:34 round 3: 279 blocked rows
+96/96 items  0s  tokens in=0 out=0  ~$0.000
+96/96 items  0s  tokens in=0 out=0  ~$0.000
+96/96 items  196s  tokens in=30608 out=5055  ~$0.009
+96/96 items  0s  tokens in=0 out=0  ~$0.000
+96/96 items  0s  tokens in=0 out=0  ~$0.000
+96/96 items  0s  tokens in=0 out=0  ~$0.000
+36/36 items  0s  tokens in=0 out=0  ~$0.000
+36/36 items  0s  tokens in=0 out=0  ~$0.000
+36/36 items  722s  tokens in=83341 out=13154  ~$0.023
+96/96 items  1286s  tokens in=241538 out=41297  ~$0.069
+96/96 items  89s  tokens in=67263 out=10723  ~$0.019
+18:12 after round 3: 191 blocked rows
+18:32 round 4: 191 blocked rows
+96/96 items  0s  tokens in=0 out=0  ~$0.000
+96/96 items  0s  tokens in=0 out=0  ~$0.000
+96/96 items  0s  tokens in=0 out=0  ~$0.000
+96/96 items  0s  tokens in=0 out=0  ~$0.000
+96/96 items  0s  tokens in=0 out=0  ~$0.000
+96/96 items  0s  tokens in=0 out=0  ~$0.000
+36/36 items  0s  tokens in=0 out=0  ~$0.000
+36/36 items  0s  tokens in=0 out=0  ~$0.000
+36/36 items  0s  tokens in=0 out=0  ~$0.000
+96/96 items  1825s  tokens in=259667 out=41273  ~$0.073

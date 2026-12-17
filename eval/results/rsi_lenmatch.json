@@ -1,0 +1,52 @@
+{
+ "question": "With both arms drafted under the same word limit, do round-one rules still raise the Grok reviewer's score, and does a cross-family judge prefer the rules drafts?",
+ "word_limit": 600,
+ "samples_per_idea": 3,
+ "length_note": "LENGTH LIMIT (hard): the whole proposal, all sections together, must be at most 600 words. When the limit binds, cut wording before content, and keep every section.",
+ "n_rules_r0": 16,
+ "ideas": 9,
+ "grok": {
+  "mean_none": 6.512,
+  "mean_r0": 6.944,
+  "gain": 0.432,
+  "ideas_up": 7,
+  "wilcoxon": {
+   "n": 9,
+   "W_plus": 40.0,
+   "p": 0.0390625,
+   "n_tied_ranks": 0
+  },
+  "per_criterion_gain": {
+   "feasibility": 0.333,
+   "falsifiability": -0.111,
+   "baselines": 0.445,
+   "evaluation_validity": 0.889,
+   "data_honesty": 1.074,
+   "timeline": -0.037
+  }
+ },
+ "words": {
+  "mean_none": 469.444,
+  "mean_r0": 524.481,
+  "max_none": 571,
+  "max_r0": 617
+ },
+ "judge": {
+  "model": "DeepSeek-V4.1-Flash",
+  "pairs": 27,
+  "r0_wins": 13,
+  "none_wins": 10,
+  "ties": 4,
+  "sign_test_p": 0.6776,
+  "wilson95_r0_win_rate": [
+   0.368,
+   0.744
+  ],
+  "r0_draft_longer_in_pairs": 25,
+  "mean_relative_length_gap": 0.141
+ },
+ "cost_usd_estimate": 0.7751,
+ "_state": {
+  "cost_before": 0.775073
+ }
+}

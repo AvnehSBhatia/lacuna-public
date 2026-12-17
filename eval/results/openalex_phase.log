@@ -1,2 +1,21 @@
 24/24 items  0s  tokens in=0 out=0  ~$0.000
 21:55 dev_en attempt 1: 0 blocked rows
+96/96 items  3789s  tokens in=463319 out=73511  ~$0.129
+22:59 test_en attempt 1: 0 blocked rows
+36/36 items  1750s  tokens in=173390 out=28731  ~$0.049
+23:28 venue attempt 1: 0 blocked rows
+36/36 items  1355s  tokens in=163304 out=26775  ~$0.046
+23:50 controls attempt 1: 0 blocked rows
+96/96 items  2959s  tokens in=444127 out=87014  ~$0.132
+00:40 test_xx attempt 1: 165 blocked rows
+00:45 OpenAlex budget $0.0003; sleeping 55486s until the reset
+eval/run_openalex_phase.sh: line 21: 72986 Terminated: 15          sleep "$secs"
+96/96 items  866s  tokens in=276355 out=47697  ~$0.079
+11:58 test_xx attempt 2: 0 blocked rows
+61/96 items  912s  tokens in=270903 out=42816  ~$0.076
+13:21 test_nearmiss attempt 1: 5 blocked rows
+96/96 items  4702s  tokens in=154439 out=25270  ~$0.044
+14:44 test_nearmiss attempt 2: 0 blocked rows
+96/96 items  556s  tokens in=485708 out=66483  ~$0.130
+14:54 test_short attempt 1: 0 blocked rows
+14:54 OpenAlex phase done

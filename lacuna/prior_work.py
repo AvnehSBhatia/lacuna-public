@@ -305,3 +305,93 @@ def assess(
 def title_match(a: str, b: str, threshold: float = 0.9) -> bool:
     na, nb = _norm_title(a), _norm_title(b)
     return bool(na and nb) and (na == nb or difflib.SequenceMatcher(None, na, nb).ratio() >= threshold)
+
+
+# Facet labeler (experimental; eval/facets.py). assess() asks for one holistic label, and
+# "partial" became its default answer. Here the model answers two literal questions per
+# shown work, each yes backed by text from the abstract, and the label follows by rule:
+# both facets on one work -> already_published, one facet -> partial, none -> none_found.
+FACETS_VERSION = "4"
+
+
+def _yes(value) -> bool:
+    if isinstance(value, bool):
+        return value
+    return str(value or "").strip().lower() in ("yes", "true", "y", "1")
+
+
+def assess_facets(client: LLMClient, idea_text: str, works: list[Paper]) -> dict:
+    """Per-work facet judgments (same problem? same core approach?) and a derived label.
+
+    One model call covers every work; each work is a required key ("w1".."wN"), so a
+    reply that skips one is retried. Returns overlap, match_index (1-based, into `works`),
+    shared ('both', 'problem', 'approach' or None) and the per-work facets. A yes with no
+    supporting text counts as no. Closest work: the highest-ranked work with both facets,
+    else the highest-ranked work with one.
+    """
+    if not works:
+        return {"raw": {}, "overlap": "none_found", "match_index": None, "shared": None, "facets": []}
+    n = len(works)
+    listing = "\n".join(
+        f"[w{i + 1}] {p.title}"
+        f"{' (' + str(getattr(p, 'venue', '')) + ')' if getattr(p, 'venue', '') else ''}\n"
+        f"Abstract: {(p.abstract or 'not available')[:900]}"
+        for i, p in enumerate(works)
+    )
+    keys = [f"w{i}" for i in range(1, n + 1)]
+    system = (
+        "You compare a research idea with published works, one question at a time. Judge only "
+        "what each title and abstract say. The idea may be written in any language. Respond as "
+        "strict JSON."
+    )
+    user = (
+        f"Research idea: \"{idea_text}\"\n\n"
+        f"Works:\n{listing}\n\n"
+        "First write idea_problem (the specific question or task the idea addresses, with its "
+        "setting) and idea_approach (the key technique or analysis the idea uses, stated on its own "
+        "without the application, e.g. 'gradient-boosted trees on graph features'), each in the "
+        "idea's own terms, one sentence each.\n"
+        f"Then answer two questions for EVERY work, {', '.join(keys)}:\n"
+        "- same_problem: is the work trying to answer the idea's specific question or do its "
+        "specific task, in the same setting? A different dataset, scale, or system of the same kind "
+        "still counts. Sharing only a field, a topic, an object of study, a dataset or a general goal "
+        "does not.\n"
+        "- same_approach: is idea_approach (or a close variant of it) the work's own main method? "
+        "Judge the technique alone: a work that uses it for a completely different problem or data "
+        "still answers yes. A technique the work only mentions, cites or uses as a baseline does not "
+        "count.\n"
+        "Abstracts are cut short, so judge from the text shown. For every yes, give evidence: a "
+        "short quote or close paraphrase (at most 25 words) of the part of the work's title or "
+        "abstract that shows it. If you cannot point to such text, answer no.\n\n"
+        'Return JSON: {"idea_problem": "...", "idea_approach": "...", '
+        + ", ".join(f'"{k}": {{"same_problem": "yes|no", "problem_evidence": "...", '
+                    f'"same_approach": "yes|no", "approach_evidence": "..."}}' for k in keys[:2])
+        + (f", ... through \"{keys[-1]}\"" if n > 2 else "") + "}"
+    )
+    out = client.chat_json(system, user, temperature=0.2,
+                           required_keys=["idea_problem", "idea_approach", *keys])
+    out = out if isinstance(out, dict) else {}
+    facets = []
+    for i, k in enumerate(keys, 1):
+        e = out.get(k) if isinstance(out.get(k), dict) else {}
+        pe = str(e.get("problem_evidence") or "").strip()
+        ae = str(e.get("approach_evidence") or "").strip()
+        facets.append({
+            "index": i,
+            "answered": bool(e),
+            "problem": _yes(e.get("same_problem")) and bool(pe),
+            "problem_evidence": pe,
+            "approach": _yes(e.get("same_approach")) and bool(ae),
+            "approach_evidence": ae,
+        })
+    both = [f for f in facets if f["problem"] and f["approach"]]
+    one = [f for f in facets if f["problem"] != f["approach"]]
+    if both:
+        overlap, pick, shared = "already_published", both[0], "both"
+    elif one:
+        overlap, pick = "partial", one[0]
+        shared = "problem" if pick["problem"] else "approach"
+    else:
+        overlap, pick, shared = "none_found", None, None
+    return {"raw": out, "overlap": overlap, "match_index": pick["index"] if pick else None,
+            "shared": shared, "facets": facets}

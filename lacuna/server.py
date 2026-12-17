@@ -759,6 +759,7 @@ def post_proposal_review(run_id: str, body: ProposalReviewInput, request: Reques
     return {
         "revised": result["revised"],
         "learned": result.get("learned", True),
+        "learn_error": result.get("learn_error"),
         "guardrails_added": result["guardrails_added"],
         "sections": result["sections"],
         "path": result["path"],
@@ -790,7 +791,11 @@ def _may_teach(request: Request) -> bool:
 def delete_guardrail(name: str, request: Request):
     if not _admin_header(request):
         raise HTTPException(403, "Admin token required")
-    if not guardrails.remove(name):
+    try:
+        removed = guardrails.remove(name)
+    except storage.StorageError as exc:
+        raise HTTPException(503, f"Rule store unavailable: {exc}")
+    if not removed:
         raise HTTPException(404, f"No guardrail named: {name}")
     return {"removed": name}
 

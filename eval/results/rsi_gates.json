@@ -1,0 +1,712 @@
+{
+ "2144615e:design via a dual quater": {
+  "gates": [
+   {
+    "gate": "resource_reality",
+    "verdict": "FAIL",
+    "note": "3D printing multiple flexible aortic valve models (resins ~$100-200 each for 5+ variants/sizes, post-processing) plus flow testing consumables (fluids, calibration standards) exceed $500 budget; failed prints and rig…"
+   },
+   {
+    "gate": "falsifiability",
+    "verdict": "FAIL",
+    "note": "No specific claim like 'designs achieve 20% lower energy loss than mechanical baselines at flow rates 25-40 L/min across 3 sizes;' expansion alone is null result."
+   },
+   {
+    "gate": "method_fit",
+    "verdict": "FAIL",
+    "note": "Dual quaternion diffusion suits rigid-body kinematics/placements but aortic valves need deformable leaflet meshes under flow; thin fit to static geometry generation, demote to ablation behind simpler parametric leaflet…"
+   },
+   {
+    "gate": "non_circular_evaluation",
+    "verdict": "PASS",
+    "note": "Training signal is diffusion loss on existing geometries; evaluation is independent physical energy loss on printed generated designs at unseen flow rates/sizes."
+   },
+   {
+    "gate": "dependency_decoupling",
+    "verdict": "FAIL",
+    "note": "Critical path requires 3D printer and flow rig access, likely shared lab equipment outside solo researcher control; no week-1 resolution or controlled fallback."
+   },
+   {
+    "gate": "timeline_honesty",
+    "verdict": "FAIL",
+    "note": "No weekly deliverables or early kill (e.g., sim prototype week 1); tripled printing (9+ weeks for iterations/fails) and testing last with zero slack in 240 total hours."
+   }
+  ],
+  "revised_idea": "Reimplement source paper equations into fast energy loss simulator; train point cloud diffusion model (ablation: dual quaternion variant) on existing valve geometries to generate stented/stentless designs in 3 sizes; evaluate top-10 generated designs in simulator across flow rates 5-40 L/min, claiming &lt;80% energy loss of mechanical baselines on average.",
+  "shrunk": true,
+  "recheck": [
+   {
+    "gate": "resource_reality",
+    "verdict": "FAIL",
+    "note": "Training point cloud diffusion model (plus ablation) exceeds limited A100 40GB hours and memory capacity for high-resolution valve point clouds, with unaccounted meshing step for simulator input."
+   },
+   {
+    "gate": "falsifiability",
+    "verdict": "PASS",
+    "note": "Claim 'top-10 generated designs achieve <80% energy loss of mechanical baselines averaged across flow rates 5-40 L/min' falsified if average >=80% of baselines."
+   },
+   {
+    "gate": "method_fit",
+    "verdict": "FAIL",
+    "note": "Point cloud diffusion fits complex 3D generation but thin for sparse existing valve dataset prone to overfitting without physics guidance; simplest alternative is interpolation/perturbation of existing geometries."
+   },
+   {
+    "gate": "non_circular_evaluation",
+    "verdict": "PASS",
+    "note": "Training signal is geometry denoising loss; evaluation metric is simulator energy loss on novel generated designs across unseen flow rates using baselines as control."
+   },
+   {
+    "gate": "dependency_decoupling",
+    "verdict": "PASS",
+    "note": "No external dependencies; relies on existing data, self-implemented simulator, and stated hardware."
+   },
+   {
+    "gate": "timeline_honesty",
+    "verdict": "FAIL",
+    "note": "Diffusion training/ablation lacks slack under 20h/week and limited A100, with tripled estimates for data cleaning/tool setup overflowing 12 weeks."
+   }
+  ],
+  "still_failing": [
+   "resource_reality",
+   "method_fit",
+   "timeline_honesty"
+  ]
+ },
+ "02210b43:Address the dependence o": {
+  "gates": [
+   {
+    "gate": "resource_reality",
+    "verdict": "PASS",
+    "note": "10k Bezier airfoils negligible CPU; 10k XFOIL sims ~10-20h single-thread CPU feasible serially; diffusion retrain ~40-60h on 12GB GPU with small batches fits PyTorch small-model experience and 100h budget."
+   },
+   {
+    "gate": "falsifiability",
+    "verdict": "FAIL",
+    "note": "No specific claim like 'beats baseline by >20% on named diversity metric (e.g., avg pairwise shape distance)' with quantitative threshold to falsify improvement."
+   },
+   {
+    "gate": "method_fit",
+    "verdict": "PASS",
+    "note": "Bezier parameterization correctly captures smooth closed curves for airfoil geometries matching dataset styles; simpler alternative: linear interpolation/morphing of existing airfoils."
+   },
+   {
+    "gate": "non_circular_evaluation",
+    "verdict": "FAIL",
+    "note": "Unspecified training signal (assumed diffusion loss) vs vague 'diversity' eval metric lacks named held-out split or independent measure (e.g., geometric MMD to unseen real airfoils)."
+   },
+   {
+    "gate": "dependency_decoupling",
+    "verdict": "PASS",
+    "note": "All tools (XFOIL, PyTorch, Bezier math) open-source and locally controllable; no external approvals or data requests."
+   },
+   {
+    "gate": "timeline_honesty",
+    "verdict": "FAIL",
+    "note": "No weekly deliverables with slack; data gen/XFOIL ~20h (tripled debug), training ~60h (tripled) leaves ~20h for setup/eval risking overrun if convergence fails late."
+   }
+  ],
+  "revised_idea": "Generate 1,000 synthetic airfoils via cubic Bezier parameterization, label lift/drag with XFOIL at Re=500,000 (~2h CPU); split original dataset 80/20 train/held-out test; augment train set, retrain diffusion model (diffusion denoising loss); falsifiable claim: beats baseline by >20% higher shape diversity (average pairwise L2 distance after arc-length normalization on 500 held-out test-set generations).",
+  "shrunk": true,
+  "recheck": [
+   {
+    "gate": "resource_reality",
+    "verdict": "PASS",
+    "note": "All needs (public datasets like UIUC airfoils, XFOIL install, PyTorch diffusion code, 2h CPU for labeling, small model retrain) fit $50 Colab Pro/3060 GPU with 12GB ceiling; no approvals or wishes."
+   },
+   {
+    "gate": "falsifiability",
+    "verdict": "PASS",
+    "note": "Claim 'augmented diffusion generates >20% higher avg pairwise L2 diversity (arc-length normalized) on 500 held-out test-set generations vs baseline' falsified if ≤20% improvement."
+   },
+   {
+    "gate": "method_fit",
+    "verdict": "PASS",
+    "note": "Diffusion denoising suits airfoil shape generation for diversity via iterative sampling; Bezier+XFOIL synthetics fit augmentation to expand limited datasets; simplest alternative (Bezier interpolation sans diffusion)…"
+   },
+   {
+    "gate": "non_circular_evaluation",
+    "verdict": "PASS",
+    "note": "Training signal is denoising loss on augmented train shapes; eval is pairwise L2 diversity on 500 held-out test-set generations using arc-length normalization, on data split never trained on."
+   },
+   {
+    "gate": "dependency_decoupling",
+    "verdict": "PASS",
+    "note": "All dependencies (UIUC dataset, XFOIL, diffusion repos) public and self-installable; no external approvals or shared resources."
+   },
+   {
+    "gate": "timeline_honesty",
+    "verdict": "PASS",
+    "note": "Wk1 (tripled): XFOIL setup+1000 Bezier gen+labeling (fail-fast sim issues); Wk2: data split+baseline train; Wk3-4 (tripled): augmented train+gen; Wk5: eval+ablate; Wk6-10 slack/robustness; 10h/wk fits with slippage via…"
+   }
+  ],
+  "still_failing": []
+ },
+ "6b7bfd7e:Condition the airfoil di": {
+  "gates": [
+   {
+    "gate": "resource_reality",
+    "verdict": "PASS",
+    "note": "Public UIUC airfoil dataset with polars, free XFOIL CPU sim, PyTorch diffusion for low-dim airfoil reps (e.g., point clouds/1D) fits 12GB VRAM and $50 Colab budget; failed runs covered in 100h."
+   },
+   {
+    "gate": "falsifiability",
+    "verdict": "FAIL",
+    "note": "Claim lacks specific wrong-proof outcome like 'generated Pareto hypervolume exceeds dataset by 20% or L/D > dataset max +10% at Cl=0.5'; vague 'Pareto-optimal tradeoffs' not quantifiable."
+   },
+   {
+    "gate": "method_fit",
+    "verdict": "PASS",
+    "note": "Joint conditioning fits as diffusion excels at continuous multi-input control for correlated airfoil Cl-Cd space; simplest alt is conditional VAE but lacks diffusion's sample quality/diversity."
+   },
+   {
+    "gate": "non_circular_evaluation",
+    "verdict": "PASS",
+    "note": "Training signal is conditional denoising loss; eval is XFOIL MAE on Cl/Cd for generated shapes + hypervolume on unseen (Cl,Cd) grid pairs from held-out test conditions."
+   },
+   {
+    "gate": "dependency_decoupling",
+    "verdict": "PASS",
+    "note": "No external deps; source paper assumed open-source, UIUC data/XFOIL public, all runnable locally."
+   },
+   {
+    "gate": "timeline_honesty",
+    "verdict": "FAIL",
+    "note": "No weekly deliverables/slack specified; tripled data cleaning/sim batching (9h->27h) + diffusion train/debug (3 days->9 days GPU equiv) overruns 10h/week x10, risky training last."
+   }
+  ],
+  "revised_idea": "Reproduce source paper's single lift-conditioning on consumer GPU, claiming generated airfoils achieve Cl MAE <0.05 on held-out targets (beating unconditional by 50% variance reduction), with joint Cl+Cd as quick ablation if time allows.",
+  "shrunk": true,
+  "recheck": [
+   {
+    "gate": "resource_reality",
+    "verdict": "PASS",
+    "note": "All needs covered: PyTorch (known), public airfoil datasets (UIUC/AirfoilTools), XFOIL wrapper (free pip-installable), Colab Pro (~$20< $50), 12GB VRAM ceiling fits small 2D airfoil models (e.g., <1M params latent…"
+   },
+   {
+    "gate": "falsifiability",
+    "verdict": "PASS",
+    "note": "Claim: 'Conditioned generator achieves Cl MAE <0.05 on held-out Cl targets, beating unconditional by 50% variance reduction'; falsified if MAE >=0.05 or variance reduction <50% on same eval."
+   },
+   {
+    "gate": "method_fit",
+    "verdict": "PASS",
+    "note": "Central technique is conditional generation (e.g., cVAE/diffusion on airfoil shapes); fits airfoil inverse design's multimodal shape-Cl mapping; simplest alternative (shape param regression to Cl) demoted to ablation as…"
+   },
+   {
+    "gate": "non_circular_evaluation",
+    "verdict": "PASS",
+    "note": "Training signal: conditional loss (e.g., Cl MSE + shape recon); eval metric: XFOIL-simulated Cl MAE on held-out Cl targets (unseen values, never conditioned during train)."
+   },
+   {
+    "gate": "dependency_decoupling",
+    "verdict": "PASS",
+    "note": "No external deps: public datasets, reimplement method from paper desc (PyTorch exp covers), XFOIL local; synthetic fallback N/A as claim tests public data."
+   },
+   {
+    "gate": "timeline_honesty",
+    "verdict": "PASS",
+    "note": "Wk1 (risky first, tripled): env+XFOIL+data clean (deliv: labeled dataset); Wk2: unconditional baseline; Wk3-4: conditional train/eval; Wk5: held-out test (end if fails); Wk6-8: debug/scale; Wk9-10: Cl+Cd ablation/slack;…"
+   }
+  ],
+  "still_failing": []
+ },
+ "8668c33c:Replace the standard den": {
+  "gates": [
+   {
+    "gate": "resource_reality",
+    "verdict": "PASS",
+    "note": "Airfoil datasets public and small (e.g., UIUC ~1k shapes as 100-pt polylines), tiny models (e.g., 64x64 imgs or point clouds) train in <1 day on 12GB GPU; $50 covers Colab Pro; PyTorch free; failed runs fit 100h budget."
+   },
+   {
+    "gate": "falsifiability",
+    "verdict": "PASS",
+    "note": "Claim: flow-matching achieves ≥5x faster sampling (e.g., <20 steps vs 1000 for DDPM) than diffusion baseline while mean |Δ lift/drag| ≤0.02 on held-out Re/α conditions; fails if speed <3x or Δ>0.05."
+   },
+   {
+    "gate": "method_fit",
+    "verdict": "PASS",
+    "note": "Flow-matching learns ODE paths for direct noise-to-data trajectories suiting low-dim airfoil shapes (continuous, structured); fits conditional generation via established rectifying flows; simplest alt is DDIM (fewer…"
+   },
+   {
+    "gate": "non_circular_evaluation",
+    "verdict": "PASS",
+    "note": "Training: flow-matching loss on shape coords conditioned on L/D targets from dataset; eval: XFOIL sim on generated shapes for held-out L/D+Re/α combos never seen in training, measuring prediction error vs conditioned…"
+   },
+   {
+    "gate": "dependency_decoupling",
+    "verdict": "PASS",
+    "note": "Public datasets (UIUC/NACA); open-source libs (e.g., torchdiffeq for ODEs, XFOIL wrapper); no approvals/code requests; synthetic NACA airfoils as fallback tests conditional L/D matching."
+   },
+   {
+    "gate": "timeline_honesty",
+    "verdict": "PASS",
+    "note": "Wk1 (kill week): data clean+baseline diffusion train (tripled: 30h); Wk2-3: debug/train diffusion; Wk4: flow-matching impl (tripled:30h); Wk5-7: train FM+ablate; Wk8-9: eval+gen split; Wk10: polish; 20h slack detects…"
+   }
+  ],
+  "revised_idea": "Replace the standard denoising diffusion model backbone with a flow-matching architecture to accelerate sampling speed while maintaining conditional airfoil quality on lift/drag metrics.",
+  "shrunk": false,
+  "recheck": null,
+  "still_failing": []
+ },
+ "d03911db:Combine PyramidTNT's hie": {
+  "gates": [
+   {
+    "gate": "resource_reality",
+    "verdict": "FAIL",
+    "note": "Requires paired coarse-fine hypersonic boundary layer CFD datasets at sufficient scale/resolution, unavailable publicly and impossible to generate/simulate on 12GB GPU within $50/100h budget."
+   },
+   {
+    "gate": "falsifiability",
+    "verdict": "FAIL",
+    "note": "Claim 'enable zero-shot super-resolution' lacks specific falsifiable outcome like '4x super-res PSNR >32dB on held-out hypersonic cases beating FNO baseline by >2dB'."
+   },
+   {
+    "gate": "method_fit",
+    "verdict": "FAIL",
+    "note": "PyramidTNT hierarchy's token efficiency fits weakly to hypersonic multi-scale shocks/turbulence; demote to ablation with plain FNO or U-Net SR as main experiment."
+   },
+   {
+    "gate": "non_circular_evaluation",
+    "verdict": "FAIL",
+    "note": "MSE loss on paired training data risks circular success; requires held-out split on unseen Mach/Re/geometry with PSNR eval from different simulator regime."
+   },
+   {
+    "gate": "dependency_decoupling",
+    "verdict": "FAIL",
+    "note": "Critical path depends on external hypersonic CFD data acquisition; no controlled synthetic fallback tests hypersonic zero-shot claim."
+   },
+   {
+    "gate": "timeline_honesty",
+    "verdict": "FAIL",
+    "note": "Data sourcing/cleaning (tripled to 30h week 1) + novel arch impl/debug + ablations overrun 100h without slack or early-kill checkpoint."
+   }
+  ],
+  "revised_idea": "Combine PyramidTNT hierarchy (as ablation) with baseline FNO for 4x zero-shot super-resolution of 2D Navier-Stokes velocity fields from coarse grids using public FNO-repo data, falsifiably beating plain FNO PSNR by >2dB on held-out Re=1000 test cases.",
+  "shrunk": true,
+  "recheck": [
+   {
+    "gate": "resource_reality",
+    "verdict": "PASS",
+    "note": "Public FNO-repo data, PyTorch, baseline FNO code all accessible; PyramidTNT reimplementation feasible on 12GB GPU (FNO 2D NS models fit <4GB VRAM even at 4x SR with batch=1-4); $50 covers Colab Pro (~$10/m x3); no…"
+   },
+   {
+    "gate": "falsifiability",
+    "verdict": "PASS",
+    "note": "Claim: PyramidTNT+FNO beats plain FNO PSNR by >2dB on held-out Re=1000 test cases; falsified if ≤2dB gain forces abandonment."
+   },
+   {
+    "gate": "method_fit",
+    "verdict": "PASS",
+    "note": "PyramidTNT hierarchy captures multi-scale spatial features in turbulent NS fields where FNO's global Fourier basis misses local structures; simplest alternative (plain FNO already baseline, bilinear SR too weak);…"
+   },
+   {
+    "gate": "non_circular_evaluation",
+    "verdict": "PASS",
+    "note": "Training: MSE loss on coarse-to-fine velocity maps from FNO-repo train split (mixed Re); eval: PSNR on held-out Re=1000 test set (Reynolds split never conditioned on); zero-shot generalization axis."
+   },
+   {
+    "gate": "dependency_decoupling",
+    "verdict": "PASS",
+    "note": "All dependencies public (FNO repo data/code); PyramidTNT from paper reimplementable in PyTorch (no unreleased code); no approvals or shared gear."
+   },
+   {
+    "gate": "timeline_honesty",
+    "verdict": "PASS",
+    "note": "Wk1 (30h tripled): repro baseline FNO + PSNR benchmark (ends if fails); Wk2: data verify/explore; Wk3-4 (triple): PyramidTNT impl+integrate; Wk5-7: train/ablate (RTX3060 ~2-3x slower than A100 but fits); Wk8-9:…"
+   }
+  ],
+  "still_failing": []
+ },
+ "53f168d7:Address the limitation o": {
+  "gates": [
+   {
+    "gate": "resource_reality",
+    "verdict": "FAIL",
+    "note": "Requires real-world robot hardware access or real data collection for sim-real reward differences, unavailable with $50 budget, consumer GPU, and no mentioned robotics setup."
+   },
+   {
+    "gate": "falsifiability",
+    "verdict": "FAIL",
+    "note": "No specific claim stated with named task/environment, quantitative beats-baseline threshold (e.g., >X% on Y metric vs. Z baseline), or outcome forcing abandonment."
+   },
+   {
+    "gate": "method_fit",
+    "verdict": "PASS",
+    "note": "Adversarial reward alignment represents distribution matching for reward shifts; fits sim-real reward gaps as distributional mismatch; simplest alternative is reward scaling or normalization."
+   },
+   {
+    "gate": "non_circular_evaluation",
+    "verdict": "FAIL",
+    "note": "Adversarial training signal requires real reward samples, blurring line with real-world eval metric unless held-out real data is strictly isolated and uninfluenced."
+   },
+   {
+    "gate": "dependency_decoupling",
+    "verdict": "FAIL",
+    "note": "Critical path depends on uncontrolled real robot access, data collection, or lab approvals, with no week-1 resolution or controlled synthetic fallback testing the sim-real claim."
+   },
+   {
+    "gate": "timeline_honesty",
+    "verdict": "FAIL",
+    "note": "No feasible 10-week plan at 10h/week; real hardware/data setup triples to 3+ weeks with no slack, risky acquisition not first, slippage undetectable without it."
+   }
+  ],
+  "revised_idea": "Address the limitation of handling only dynamics gap by extending the skill discovery algorithm to also account for reward function differences between two simulated MuJoCo environments (nominal Walker2d vs. perturbed dynamics and reward scaling) using adversarial reward alignment during orthogonal skill learning, targeting >20% higher normalized return vs. dynamics-only baseline on held-out target tasks.",
+  "shrunk": true,
+  "recheck": [
+   {
+    "gate": "resource_reality",
+    "verdict": "PASS",
+    "note": "All needs (free MuJoCo/PyTorch, $25 Colab Pro max, 12GB GPU for small Walker2d RL) fit budget/hardware; failed RL runs absorbed in time."
+   },
+   {
+    "gate": "falsifiability",
+    "verdict": "PASS",
+    "note": "Claim 'extension yields >20% higher normalized return vs dynamics-only baseline on held-out tasks' falsified by ≤20% gain."
+   },
+   {
+    "gate": "method_fit",
+    "verdict": "PASS",
+    "note": "Adversarial reward alignment learns invariant representations for distributional shift from unknown reward scaling in dual-gap skill transfer; simple scaling assumes known factor, so adversarial fits better but as…"
+   },
+   {
+    "gate": "non_circular_evaluation",
+    "verdict": "PASS",
+    "note": "Training uses skill+adversarial losses on train-split perturbations; eval on held-out perturbations provides generalization split uninfluenced by training."
+   },
+   {
+    "gate": "dependency_decoupling",
+    "verdict": "PASS",
+    "note": "No externals; reimplements [1] from paper using open MuJoCo/PyTorch under full control."
+   },
+   {
+    "gate": "timeline_honesty",
+    "verdict": "FAIL",
+    "note": "100h too tight for tripled estimates on baseline repro (3w), adversarial impl/debug (4w), tuning/seeds/eval (4w) with RL variance and no slack on single GPU."
+   }
+  ],
+  "still_failing": [
+   "timeline_honesty"
+  ]
+ },
+ "53f168d7:Implement the completion": {
+  "gates": [
+   {
+    "gate": "resource_reality",
+    "verdict": "FAIL",
+    "note": "Requires physical Franka arm hardware for real-world skill discovery and sim-to-real testing, far exceeding $50 budget and unspecified access approvals."
+   },
+   {
+    "gate": "falsifiability",
+    "verdict": "FAIL",
+    "note": "No specific falsifiable claim stated, such as hierarchical policy beating named baseline by quantitative margin (e.g., 2x success rate) on defined manipulation task metric."
+   },
+   {
+    "gate": "method_fit",
+    "verdict": "FAIL",
+    "note": "Hierarchical skill synthesis fit reduces to extending priors for sim-to-real without unique Franka-specific property justifying it over simpler domain-randomized RL; demote to ablation."
+   },
+   {
+    "gate": "non_circular_evaluation",
+    "verdict": "FAIL",
+    "note": "Real-world evaluation lacks guaranteed held-out data independent of training-influenced real trajectories, risking circular success tied to reward signal."
+   },
+   {
+    "gate": "dependency_decoupling",
+    "verdict": "FAIL",
+    "note": "Critical path depends on uncontrolled external Franka arm access and potential unreleased code from referenced works."
+   },
+   {
+    "gate": "timeline_honesty",
+    "verdict": "FAIL",
+    "note": "No weekly breakdown; robot hardware bring-up, real data collection, and debugging triple to >30 weeks at 10h/week with no slack or early-kill week."
+   }
+  ],
+  "revised_idea": "Implement a hierarchical policy that synthesizes pre-learned primitive skills with discovered skills for end-to-end robotic manipulation tasks in Franka simulation (e.g., robosuite), beating flat RL baseline by 2x success rate on held-out multi-stage tasks.",
+  "shrunk": true,
+  "recheck": [
+   {
+    "gate": "resource_reality",
+    "verdict": "FAIL",
+    "note": "Single 12GB consumer GPU cannot handle sequential trainings of primitives, skill discovery (e.g., DIAYN discriminators), and synthesizer policies with sufficient env parallelism for RL sample efficiency, exceeding 100h…"
+   },
+   {
+    "gate": "falsifiability",
+    "verdict": "PASS",
+    "note": "Claim falsifiable if hierarchical policy fails to achieve 2x success rate over flat RL baseline on held-out multi-stage tasks."
+   },
+   {
+    "gate": "method_fit",
+    "verdict": "FAIL",
+    "note": "No stated property of Franka multi-stage tasks uniquely justifies synthesizing discovered skills over standard pre-learned hierarchy; fit thin and novelty-driven, demoting discovery to ablation."
+   },
+   {
+    "gate": "non_circular_evaluation",
+    "verdict": "PASS",
+    "note": "Training uses RL rewards on seen tasks; evaluation on held-out multi-stage tasks provides independent success rate metric."
+   },
+   {
+    "gate": "dependency_decoupling",
+    "verdict": "PASS",
+    "note": "No external dependencies; robosuite, PyTorch, and Franka sim fully local/open-source under researcher control."
+   },
+   {
+    "gate": "timeline_honesty",
+    "verdict": "FAIL",
+    "note": "10h/week over 10 weeks lacks slack after tripling first-time RL/robosuite estimates for coding/debugging multiple components; no early pivotal week to kill project, risky trainings late."
+   }
+  ],
+  "still_failing": [
+   "resource_reality",
+   "method_fit",
+   "timeline_honesty"
+  ]
+ },
+ "hi_cough:स्मार्टफोन माइक्रोफोन से": {
+  "gates": [
+   {
+    "gate": "resource_reality",
+    "verdict": "FAIL",
+    "note": "No public TB-labeled smartphone cough datasets (Coswara is COVID-labeled only); African datasets inaccessible; assumes paper model weights public but compute feasible otherwise."
+   },
+   {
+    "gate": "falsifiability",
+    "verdict": "FAIL",
+    "note": "Claim 'maintains 80% accuracy on smartphone recordings' lacks quantitative beat over named baseline (e.g., original model acc); threshold match is null result."
+   },
+   {
+    "gate": "method_fit",
+    "verdict": "PASS",
+    "note": "Fine-tuning correctly represents domain adaptation for smartphone audio degradation; simplest alternative is original model zero-shot evaluation."
+   },
+   {
+    "gate": "non_circular_evaluation",
+    "verdict": "PASS",
+    "note": "Fine-tuning loss on train split vs. accuracy on held-out test split from same dataset provides non-circular evidence."
+   },
+   {
+    "gate": "dependency_decoupling",
+    "verdict": "FAIL",
+    "note": "Critical path depends on unavailable African TB datasets and potentially private paper model/code requiring external requests."
+   },
+   {
+    "gate": "timeline_honesty",
+    "verdict": "PASS",
+    "note": "Week 1 data/model load first detects issues early; 10 weeks/100 hours has slack even tripling data cleaning/processing to 30 hours."
+   }
+  ],
+  "revised_idea": "Using PyTorch on consumer GPU/Colab Pro, download public Coswara dataset (smartphone coughs labeled for COVID), preprocess audio features, fine-tune a small pre-trained model (e.g., AST or torchaudio CNN) on train split, and falsifiably test if it beats a from-scratch baseline by >=5% accuracy (target 82% vs 77%) on held-out test set. Week 1: Download/process Coswara and baselines.",
+  "shrunk": true,
+  "recheck": [
+   {
+    "gate": "resource_reality",
+    "verdict": "PASS",
+    "note": "All resources including public Coswara dataset, PyTorch, pre-trained models, audio preprocessing libs, and fine-tuning compute fit within 12GB GPU memory, $50 budget for Colab Pro, and researcher's PyTorch experience."
+   },
+   {
+    "gate": "falsifiability",
+    "verdict": "PASS",
+    "note": "Claim 'fine-tuned pre-trained model beats from-scratch baseline by >=5% accuracy (82% vs 77%) on Coswara held-out test set' is falsified if accuracy improvement is <5%."
+   },
+   {
+    "gate": "method_fit",
+    "verdict": "PASS",
+    "note": "Fine-tuning pre-trained audio models (AST/torchaudio CNN) exploits transfer learning from diverse audio pretraining suitable for data-limited cough classification; from-scratch CNN is already the simplest baseline."
+   },
+   {
+    "gate": "non_circular_evaluation",
+    "verdict": "PASS",
+    "note": "Training signal is supervised loss on Coswara train split; evaluation metric is accuracy on held-out test split the model never saw."
+   },
+   {
+    "gate": "dependency_decoupling",
+    "verdict": "PASS",
+    "note": "No uncontrolled dependencies; Coswara dataset and pre-trained models are publicly downloadable without approvals."
+   },
+   {
+    "gate": "timeline_honesty",
+    "verdict": "PASS",
+    "note": "Week 1: data download/processing/baselines (risky step first, tripled to 30h max); Weeks 2-3: fine-tune/train baseline; Weeks 4-5: evaluate/ablate; Weeks 6-10: slack/debug with 10h/week limit and early termination…"
+   }
+  ],
+  "still_failing": []
+ },
+ "38580e90:Implement and compare th": {
+  "gates": [
+   {
+    "gate": "resource_reality",
+    "verdict": "FAIL",
+    "note": "Implementing and comparing multiple exact methods from Tables 1 and 2 requires 20+ days of serial GPU pretraining on full COCO (e.g., 4+ SSL methods at 2-5 days each on RTX 3060), exceeding single-GPU capacity with…"
+   },
+   {
+    "gate": "falsifiability",
+    "verdict": "FAIL",
+    "note": "No specific falsifiable claim stated; 'empirically validate promising direction' lacks a quantitative beats-baseline threshold like 'improves 10-shot mAP by >3 over named baseline'."
+   },
+   {
+    "gate": "method_fit",
+    "verdict": "PASS",
+    "note": "SSL pretraining exploits abundant unlabeled COCO images to build robust features for few-shot detection's label scarcity; simplest alternative of ImageNet-supervised pretraining fits equally well as mainline with SSL as…"
+   },
+   {
+    "gate": "non_circular_evaluation",
+    "verdict": "PASS",
+    "note": "Training signals are SSL pretext loss on COCO train plus few-shot detection loss on novel-shot subset; evaluation uses held-out COCO val mAP on novel classes."
+   },
+   {
+    "gate": "dependency_decoupling",
+    "verdict": "PASS",
+    "note": "COCO dataset and codes for survey-highlighted methods (e.g., MoCo/DINO, TFA/FSCE) are publicly available without external approvals or unreleased assets."
+   },
+   {
+    "gate": "timeline_honesty",
+    "verdict": "FAIL",
+    "note": "No slack for tripled estimates on reproducing/debugging multiple methods; 100 hours insufficient for serial implementation of 5+ pretrains/finetunes with weekly deliverables."
+   }
+  ],
+  "revised_idea": "Implement the top SSL pretraining method from survey Table 1 (e.g., DINOv2 small) on COCO train2017, fine-tune with the top few-shot detector from Table 2 (e.g., TFA) in 10-shot COCO novel-class setting using ResNet-50 backbone, to test the claim that it beats ImageNet-supervised ResNet-50 pretraining by at least 3 mAP on held-out val.",
+  "shrunk": true,
+  "recheck": [
+   {
+    "gate": "resource_reality",
+    "verdict": "FAIL",
+    "note": "Pretraining top SSL like DINOv2-small (or RN50 equiv) on full COCO train2017 demands >12GB memory for teacher/student/queue at viable batch sizes and 100s of epochs exceeding single 3060 GPU capacity, plus ImageNet…"
+   },
+   {
+    "gate": "falsifiability",
+    "verdict": "PASS",
+    "note": "Claim 'SSL-pretrained RN50 + TFA 10-shot COCO novel-class beats ImageNet-sup RN50 + TFA by >=3 mAP on held-out val' falsified if gain <3 mAP."
+   },
+   {
+    "gate": "method_fit",
+    "verdict": "PASS",
+    "note": "Top SSL represents SOTA unlabeled representations suited to COCO few-shot detection via domain-aligned invariance; simplest alternative is contrastive pretraining like MoCo."
+   },
+   {
+    "gate": "non_circular_evaluation",
+    "verdict": "PASS",
+    "note": "Training signal is SSL pretext + few-shot base-class detection loss; eval is novel-class mAP on untouched COCO val split."
+   },
+   {
+    "gate": "dependency_decoupling",
+    "verdict": "PASS",
+    "note": "COCO data public; DINOv2/TFA code on GitHub; no unreleased assets, approvals, or shared resources needed."
+   },
+   {
+    "gate": "timeline_honesty",
+    "verdict": "FAIL",
+    "note": "SSL/ImageNet pretrains require 2-4 weeks continuous GPU + tripled setup/debug time for first-time complex pipelines, crowding 10h/week oversight with no slack for failures."
+   }
+  ],
+  "still_failing": [
+   "resource_reality",
+   "timeline_honesty"
+  ]
+ },
+ "38580e90:Address the high pretrai": {
+  "gates": [
+   {
+    "gate": "resource_reality",
+    "verdict": "PASS",
+    "note": "All resources fit: free PASCAL VOC dataset, PyTorch experience covers implementation, lightweight SSL and small-model FSOD training feasible on 12GB GPU (e.g., ResNet-18 backbone, batch 64, ~20 GPU-hours pretrain) or…"
+   },
+   {
+    "gate": "falsifiability",
+    "verdict": "PASS",
+    "note": "Claim: 'Tailored lightweight rotation/jigsaw SSL pretext improves 1-shot novel-class mAP on PASCAL VOC by >5% absolute over no-pretraining baseline with same detector'; falsified if ≤5% gain after tuning."
+   },
+   {
+    "gate": "method_fit",
+    "verdict": "PASS",
+    "note": "Technique represents cheap invariance/spatial learning for FSOD features; fits because object detection needs rotation-equivariant and local-context features from unlabeled data, simplest alternative is untailored…"
+   },
+   {
+    "gate": "non_circular_evaluation",
+    "verdict": "PASS",
+    "note": "Training signal is pretext loss on unlabeled base/novel images; evaluation is held-out novel-class test mAP via fine-tuned detection head on unseen few-shot examples, using standard VOC FSOD split."
+   },
+   {
+    "gate": "dependency_decoupling",
+    "verdict": "PASS",
+    "note": "No external dependencies: PASCAL VOC public, PyTorch standard, all code/data researcher-controlled with GitHub FSOD baselines as fallback."
+   },
+   {
+    "gate": "timeline_honesty",
+    "verdict": "PASS",
+    "note": "Week1 (30h tripled): data/env/base FSOD baseline (kill if unreproducible); W2: sup pretrain baseline; W3: rotation pretext; W4: train/eval rotation FSOD; W5: jigsaw; W6: tailoring ablation; W7-8: tune/analyze; W9:…"
+   }
+  ],
+  "revised_idea": "Address the high pretraining cost of self-supervised methods by developing a lightweight self-supervised pretext task using rotational invariance or jigsaw puzzles specifically tailored for few-shot object detection on PASCAL VOC.",
+  "shrunk": false,
+  "recheck": null,
+  "still_failing": []
+ },
+ "fcb4e8ac:Extend the survey by imp": {
+  "gates": [
+   {
+    "gate": "resource_reality",
+    "verdict": "FAIL",
+    "note": "Full DOTA training with diffusion-based iterative denoising exceeds 12GB VRAM (large images, multi-step forward passes) and 100 GPU-hours on consumer hardware even with fp16 and tiny batches."
+   },
+   {
+    "gate": "falsifiability",
+    "verdict": "FAIL",
+    "note": "No specific falsifiable claim stated, e.g., 'beats GLY baseline by 2 rAP on DOTA val set'; vague 'extension' cannot be proven wrong."
+   },
+   {
+    "gate": "method_fit",
+    "verdict": "FAIL",
+    "note": "Diffusion denoising represents iterative refinement but lacks strong fit to oriented detection's rotation variance (discriminative oriented heads suffice); demote to ablation, promote simple rotated head as main."
+   },
+   {
+    "gate": "non_circular_evaluation",
+    "verdict": "PASS",
+    "note": "Denoising loss on train split vs. rotated mAP on held-out DOTA val split uses independent data."
+   },
+   {
+    "gate": "dependency_decoupling",
+    "verdict": "PASS",
+    "note": "DOTA dataset public; PyTorch/diffusion libs open-source; no external approvals or unreleased code."
+   },
+   {
+    "gate": "timeline_honesty",
+    "verdict": "FAIL",
+    "note": "Diffusion implementation/debugging triples to 30h+ week 1-2, training 50h+, no slack in 100h for failures with risky novel code last."
+   }
+  ],
+  "revised_idea": "Implement a simple PyTorch oriented detector (FCOS with 5-param OBB head and ResNet18 backbone) on 10% random subset of DOTA v1 train/val, falsifiably beating horizontal FCOS baseline by 3 rAP points on held-out val subset; ablate single-step diffusion refinement if 20h remains.",
+  "shrunk": true,
+  "recheck": [
+   {
+    "gate": "resource_reality",
+    "verdict": "PASS",
+    "note": "All needs (DOTA download, PyTorch, 10% subset fitting 12GB GPU, Colab Pro under $50) are public/controlled and scale to stated hardware/budget."
+   },
+   {
+    "gate": "falsifiability",
+    "verdict": "PASS",
+    "note": "Claim 'oriented FCOS beats horizontal FCOS by 3 rAP on held-out val subset' is falsified if gap <3 points."
+   },
+   {
+    "gate": "method_fit",
+    "verdict": "PASS",
+    "note": "OBB head fits rotated objects in DOTA; horizontal FCOS baseline + OBB is simplest; diffusion demoted to ablation already.'"
+   },
+   {
+    "gate": "non_circular_evaluation",
+    "verdict": "PASS",
+    "note": "Training on detection loss; eval rAP on held-out val subset never seen in training."
+   },
+   {
+    "gate": "dependency_decoupling",
+    "verdict": "PASS",
+    "note": "DOTA public; no unreleased code/approvals; all researcher-controlled."
+   },
+   {
+    "gate": "timeline_honesty",
+    "verdict": "PASS",
+    "note": "Week1 (triple data prep/split), Week2 baseline impl/train, Week3 eval baseline, Week4 OBB impl/train, Week5 eval main claim (kill week first), Weeks6-10 slack/ablation; 20h diffusion fits remainder."
+   }
+  ],
+  "still_failing": []
+ }
+}

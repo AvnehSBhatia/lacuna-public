@@ -1,0 +1,3473 @@
+{
+ "question": "Does the gated, consolidating loop improve held-out proposals over rounds?",
+ "conclusion": "No improvement over rounds. Learned rules help held-out drafts versus no rules (main reviewer r3 - none = +0.72, exact Wilcoxon p = 0.004; the panel reviewer agrees, +0.52, p = 0.008), but the whole gain is already present after round 0 (r0 - none = +0.72, p = 0.016); rounds 1-3 add nothing (r3 - r0 = +0.006, p = 0.75). The panel reviewer sits near its ceiling (score counts {'1': 0, '2': 0, '3': 0, '4': 0, '5': 0, '6': 0, '7': 0, '8': 21, '9': 111, '10': 3}), so it can confirm direction but not resolve round-to-round differences.",
+ "panel_score_distribution_heldout": {
+  "1": 0,
+  "2": 0,
+  "3": 0,
+  "4": 0,
+  "5": 0,
+  "6": 0,
+  "7": 0,
+  "8": 21,
+  "9": 111,
+  "10": 3
+ },
+ "verdict_rule": "improvement is claimed only if, on the main reviewer, the last round beats both 'none' and round 0 with exact Wilcoxon p < 0.05 and a positive mean difference, and the panel reviewer's last-vs-none difference is also positive",
+ "improves_over_rounds": false,
+ "settings": {
+  "drafting_model": "grok-4-1-fast-non-reasoning",
+  "drafting_model_is_reasoning": false,
+  "note_on_is_reasoning_model": "config.is_reasoning_model() returns True for the drafting model (substring match on 'reasoning'); its only effect is that llm.py sends no max_tokens on drafting calls. Left unchanged (production code).",
+  "reviewer_distiller_merger_model": "grok-4-1-fast-reasoning",
+  "rounds": 4,
+  "samples_heldout": 3,
+  "samples_gate": 2,
+  "train_samples_per_round": 1,
+  "consolidate_above": 30,
+  "merge_max": 30,
+  "half_a": [
+   "02210b43:Address the dependence o",
+   "8668c33c:Replace the standard den",
+   "d03911db:Combine PyramidTNT's hie",
+   "53f168d7:Address the limitation o"
+  ],
+  "half_b": [
+   "6b7bfd7e:Condition the airfoil di",
+   "b03a42d4:Address the limitation o",
+   "0fa5dfab:Extend the paper's CFD (",
+   "53f168d7:Implement the completion"
+  ],
+  "gate_rule": "accept iff mean(main-review score over the 8 validation drafts with the new set) >= mean(over the 8 drafts with the old set); unrounded; tie accepts",
+  "review_temperature": 0.2,
+  "main_reviewer_prompt": "rsi.REVIEWER_SYSTEM / rsi.REVIEWER_USER (unchanged)",
+  "panel_reviewer_system": "You sit on a small panel that gives modest grants to students for independent research projects. You read many applications and fund only a few. You care about two things: whether this student will actually get the project done, and whether they will come out of it understanding something they did not before. You are not impressed by length or polish. Respond as strict JSON.",
+  "panel_reviewer_user": "The student's situation: {profile}\n\nAPPLICATION:\n{text}\n\nIn 3-5 sentences, say whether you would fund this and why. Then give one overall score from 1 to 10 for how likely this project is to succeed and teach the student something real: 1 = almost certain to stall or teach nothing, 5 = a coin flip, 10 = you would bet on it. Most applications you see earn 3-6.\nReturn JSON: {{\"comment\": \"...\", \"score\": n}}",
+  "merge_system": "You maintain a library of proposal-writing guardrails for a research ideation engine. The library has grown past its size limit. Merge rules that overlap into single rules so the library has AT MOST {cap} rules, without losing any distinct requirement: every specific check, number or condition stated in an old rule must survive in some merged rule. Keep the rules domain-general, one or two imperative sentences each, under 350 characters. Do not add requirements that no old rule states. Respond as strict JSON.",
+  "merge_user": "Current library ({n} rules, numbered):\n{rules}\n\nReturn JSON: {{\"rules\": [{{\"name\": \"<short-kebab-case-slug>\", \"rule\": \"<text>\", \"covers\": [<numbers of the old rules this one replaces or keeps>]}}]}}. Every old rule number from 1 to {n} must appear in at least one \"covers\" list. At most {cap} rules.",
+  "heldout_used_for_decisions": false
+ },
+ "rounds_table": [
+  {
+   "round": 0,
+   "distilled_from": "A",
+   "validated_on": "B",
+   "rules_at_start": 0,
+   "candidates": 16,
+   "candidate_gate": {
+    "tag": "r0-cand",
+    "n_old_rules": 0,
+    "n_new_rules": 16,
+    "mean_old": 7.167,
+    "mean_new": 7.354,
+    "diff": 0.188,
+    "accept": true
+   },
+   "candidates_accepted": true,
+   "consolidation": null,
+   "rules_at_end": 16,
+   "heldout_main": 7.302,
+   "heldout_panel": 8.889,
+   "heldout_words": 816.0
+  },
+  {
+   "round": 1,
+   "distilled_from": "B",
+   "validated_on": "A",
+   "rules_at_start": 16,
+   "candidates": 9,
+   "candidate_gate": {
+    "tag": "r1-cand",
+    "n_old_rules": 16,
+    "n_new_rules": 25,
+    "mean_old": 7.5,
+    "mean_new": 7.188,
+    "diff": -0.312,
+    "accept": false
+   },
+   "candidates_accepted": false,
+   "consolidation": null,
+   "rules_at_end": 16,
+   "heldout_main": 7.136,
+   "heldout_panel": 8.963,
+   "heldout_words": 852.4
+  },
+  {
+   "round": 2,
+   "distilled_from": "A",
+   "validated_on": "B",
+   "rules_at_start": 16,
+   "candidates": 14,
+   "candidate_gate": {
+    "tag": "r2-cand",
+    "n_old_rules": 16,
+    "n_new_rules": 30,
+    "mean_old": 7.021,
+    "mean_new": 7.438,
+    "diff": 0.417,
+    "accept": true
+   },
+   "candidates_accepted": true,
+   "consolidation": null,
+   "rules_at_end": 30,
+   "heldout_main": 7.321,
+   "heldout_panel": 9.0,
+   "heldout_words": 908.2
+  },
+  {
+   "round": 3,
+   "distilled_from": "B",
+   "validated_on": "A",
+   "rules_at_start": 30,
+   "candidates": 15,
+   "candidate_gate": {
+    "tag": "r3-cand",
+    "n_old_rules": 30,
+    "n_new_rules": 45,
+    "mean_old": 7.396,
+    "mean_new": 7.854,
+    "diff": 0.458,
+    "accept": true
+   },
+   "candidates_accepted": true,
+   "consolidation": {
+    "merge_valid": true,
+    "unmerged": 45,
+    "merged": 14,
+    "mean_unmerged": 7.417,
+    "mean_merged": 7.375,
+    "accept": false,
+    "outcome": "kept previous accepted set"
+   },
+   "rules_at_end": 30,
+   "heldout_main": 7.309,
+   "heldout_panel": 9.0,
+   "heldout_words": 883.4
+  }
+ ],
+ "heldout_main_reviewer": {
+  "none": {
+   "n_drafts": 27,
+   "n_ideas": 9,
+   "mean": 6.586,
+   "ci95": [
+    6.142,
+    7.025
+   ],
+   "per_idea": {
+    "2144615e:design via a dual quater": 5.833,
+    "45e6e05e:Extend the paper's Scien": 6.667,
+    "en_bats:Use the public bat fligh": 5.778,
+    "en_slm:Train a small language m": 6.778,
+    "hi_cough:स्मार्टफोन माइक्रोफोन से": 6.111,
+    "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª": 5.889,
+    "38580e90:Implement and compare th": 7.556,
+    "38580e90:Address the high pretrai": 7.556,
+    "fcb4e8ac:Extend the survey by imp": 7.111
+   },
+   "per_criterion": {
+    "feasibility": 4.444,
+    "falsifiability": 8.593,
+    "baselines": 6.852,
+    "evaluation_validity": 6.259,
+    "data_honesty": 7.778,
+    "timeline": 5.593
+   },
+   "mean_words": 610.1,
+   "mean_self_audit_30": 25.48,
+   "n_rules": 0
+  },
+  "r0": {
+   "n_drafts": 27,
+   "n_ideas": 9,
+   "mean": 7.302,
+   "ci95": [
+    6.988,
+    7.63
+   ],
+   "per_idea": {
+    "2144615e:design via a dual quater": 6.444,
+    "45e6e05e:Extend the paper's Scien": 7.444,
+    "en_bats:Use the public bat fligh": 7.833,
+    "en_slm:Train a small language m": 7.167,
+    "hi_cough:स्मार्टफोन माइक्रोफोन से": 7.333,
+    "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª": 6.944,
+    "38580e90:Implement and compare th": 8.222,
+    "38580e90:Address the high pretrai": 7.167,
+    "fcb4e8ac:Extend the survey by imp": 7.167
+   },
+   "per_criterion": {
+    "feasibility": 5.333,
+    "falsifiability": 8.667,
+    "baselines": 7.111,
+    "evaluation_validity": 7.074,
+    "data_honesty": 9.111,
+    "timeline": 6.519
+   },
+   "mean_words": 816.0,
+   "mean_self_audit_30": 24.22,
+   "n_rules": 16
+  },
+  "r1": {
+   "n_drafts": 27,
+   "n_ideas": 9,
+   "mean": 7.136,
+   "ci95": [
+    6.907,
+    7.37
+   ],
+   "per_idea": {
+    "2144615e:design via a dual quater": 7.222,
+    "45e6e05e:Extend the paper's Scien": 6.833,
+    "en_bats:Use the public bat fligh": 7.222,
+    "en_slm:Train a small language m": 7.167,
+    "hi_cough:स्मार्टफोन माइक्रोफोन से": 6.611,
+    "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª": 6.722,
+    "38580e90:Implement and compare th": 7.833,
+    "38580e90:Address the high pretrai": 7.444,
+    "fcb4e8ac:Extend the survey by imp": 7.167
+   },
+   "per_criterion": {
+    "feasibility": 5.148,
+    "falsifiability": 8.667,
+    "baselines": 7.148,
+    "evaluation_validity": 6.556,
+    "data_honesty": 9.259,
+    "timeline": 6.037
+   },
+   "mean_words": 852.4,
+   "mean_self_audit_30": 24.11,
+   "n_rules": 16
+  },
+  "r2": {
+   "n_drafts": 27,
+   "n_ideas": 9,
+   "mean": 7.321,
+   "ci95": [
+    6.963,
+    7.66
+   ],
+   "per_idea": {
+    "2144615e:design via a dual quater": 6.333,
+    "45e6e05e:Extend the paper's Scien": 6.833,
+    "en_bats:Use the public bat fligh": 8.111,
+    "en_slm:Train a small language m": 7.278,
+    "hi_cough:स्मार्टफोन माइक्रोफोन से": 7.778,
+    "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª": 7.167,
+    "38580e90:Implement and compare th": 7.889,
+    "38580e90:Address the high pretrai": 7.444,
+    "fcb4e8ac:Extend the survey by imp": 7.056
+   },
+   "per_criterion": {
+    "feasibility": 5.556,
+    "falsifiability": 8.63,
+    "baselines": 7.519,
+    "evaluation_validity": 6.63,
+    "data_honesty": 8.852,
+    "timeline": 6.741
+   },
+   "mean_words": 908.2,
+   "mean_self_audit_30": 24.22,
+   "n_rules": 30
+  },
+  "r3": {
+   "n_drafts": 27,
+   "n_ideas": 9,
+   "mean": 7.309,
+   "ci95": [
+    6.84,
+    7.741
+   ],
+   "per_idea": {
+    "2144615e:design via a dual quater": 6.389,
+    "45e6e05e:Extend the paper's Scien": 7.167,
+    "en_bats:Use the public bat fligh": 7.889,
+    "en_slm:Train a small language m": 7.167,
+    "hi_cough:स्मार्टफोन माइक्रोफोन से": 6.167,
+    "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª": 6.889,
+    "38580e90:Implement and compare th": 8.111,
+    "38580e90:Address the high pretrai": 8.167,
+    "fcb4e8ac:Extend the survey by imp": 7.833
+   },
+   "per_criterion": {
+    "feasibility": 5.704,
+    "falsifiability": 8.37,
+    "baselines": 7.185,
+    "evaluation_validity": 6.852,
+    "data_honesty": 8.926,
+    "timeline": 6.815
+   },
+   "mean_words": 883.4,
+   "mean_self_audit_30": 24.85,
+   "n_rules": 30
+  }
+ },
+ "heldout_panel_reviewer": {
+  "none": {
+   "n_drafts": 27,
+   "n_ideas": 9,
+   "mean": 8.481,
+   "ci95": [
+    8.259,
+    8.704
+   ],
+   "per_idea": {
+    "2144615e:design via a dual quater": 8.0,
+    "45e6e05e:Extend the paper's Scien": 8.667,
+    "en_bats:Use the public bat fligh": 8.0,
+    "en_slm:Train a small language m": 8.333,
+    "hi_cough:स्मार्टफोन माइक्रोफोन से": 8.667,
+    "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª": 9.0,
+    "38580e90:Implement and compare th": 8.333,
+    "38580e90:Address the high pretrai": 8.667,
+    "fcb4e8ac:Extend the survey by imp": 8.667
+   }
+  },
+  "r0": {
+   "n_drafts": 27,
+   "n_ideas": 9,
+   "mean": 8.889,
+   "ci95": [
+    8.778,
+    8.963
+   ],
+   "per_idea": {
+    "2144615e:design via a dual quater": 9.0,
+    "45e6e05e:Extend the paper's Scien": 8.667,
+    "en_bats:Use the public bat fligh": 9.0,
+    "en_slm:Train a small language m": 9.0,
+    "hi_cough:स्मार्टफोन माइक्रोफोन से": 9.0,
+    "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª": 8.667,
+    "38580e90:Implement and compare th": 9.0,
+    "38580e90:Address the high pretrai": 9.0,
+    "fcb4e8ac:Extend the survey by imp": 8.667
+   }
+  },
+  "r1": {
+   "n_drafts": 27,
+   "n_ideas": 9,
+   "mean": 8.963,
+   "ci95": [
+    8.889,
+    9.0
+   ],
+   "per_idea": {
+    "2144615e:design via a dual quater": 9.0,
+    "45e6e05e:Extend the paper's Scien": 9.0,
+    "en_bats:Use the public bat fligh": 9.0,
+    "en_slm:Train a small language m": 9.0,
+    "hi_cough:स्मार्टफोन माइक्रोफोन से": 9.0,
+    "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª": 9.0,
+    "38580e90:Implement and compare th": 8.667,
+    "38580e90:Address the high pretrai": 9.0,
+    "fcb4e8ac:Extend the survey by imp": 9.0
+   }
+  },
+  "r2": {
+   "n_drafts": 27,
+   "n_ideas": 9,
+   "mean": 9.0,
+   "ci95": [
+    8.889,
+    9.111
+   ],
+   "per_idea": {
+    "2144615e:design via a dual quater": 9.333,
+    "45e6e05e:Extend the paper's Scien": 9.0,
+    "en_bats:Use the public bat fligh": 9.0,
+    "en_slm:Train a small language m": 9.0,
+    "hi_cough:स्मार्टफोन माइक्रोफोन से": 9.0,
+    "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª": 9.0,
+    "38580e90:Implement and compare th": 8.667,
+    "38580e90:Address the high pretrai": 9.0,
+    "fcb4e8ac:Extend the survey by imp": 9.0
+   }
+  },
+  "r3": {
+   "n_drafts": 27,
+   "n_ideas": 9,
+   "mean": 9.0,
+   "ci95": [
+    9.0,
+    9.0
+   ],
+   "per_idea": {
+    "2144615e:design via a dual quater": 9.0,
+    "45e6e05e:Extend the paper's Scien": 9.0,
+    "en_bats:Use the public bat fligh": 9.0,
+    "en_slm:Train a small language m": 9.0,
+    "hi_cough:स्मार्टफोन माइक्रोफोन से": 9.0,
+    "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª": 9.0,
+    "38580e90:Implement and compare th": 9.0,
+    "38580e90:Address the high pretrai": 9.0,
+    "fcb4e8ac:Extend the survey by imp": 9.0
+   }
+  }
+ },
+ "paired_tests": {
+  "r3_vs_none": {
+   "main_reviewer": {
+    "n": 9,
+    "W_plus": 45.0,
+    "p": 0.00390625,
+    "n_tied_ranks": 1,
+    "mean_diff": 0.722,
+    "diff_ci95": [
+     0.426,
+     1.123
+    ],
+    "ideas_up": 9,
+    "ideas_down": 0
+   },
+   "panel_reviewer": {
+    "n": 8,
+    "W_plus": 36.0,
+    "p": 0.0078125,
+    "n_tied_ranks": 5,
+    "mean_diff": 0.519,
+    "diff_ci95": [
+     0.333,
+     0.741
+    ],
+    "ideas_up": 8,
+    "ideas_down": 0
+   }
+  },
+  "r3_vs_r0": {
+   "main_reviewer": {
+    "n": 8,
+    "W_plus": 15.0,
+    "p": 0.75,
+    "n_tied_ranks": 2,
+    "mean_diff": 0.006,
+    "diff_ci95": [
+     -0.358,
+     0.37
+    ],
+    "ideas_up": 3,
+    "ideas_down": 5
+   },
+   "panel_reviewer": {
+    "n": 3,
+    "W_plus": 6.0,
+    "p": 0.25,
+    "n_tied_ranks": 2,
+    "mean_diff": 0.111,
+    "diff_ci95": [
+     0.0,
+     0.222
+    ],
+    "ideas_up": 3,
+    "ideas_down": 0
+   }
+  },
+  "r0_vs_none": {
+   "main_reviewer": {
+    "n": 9,
+    "W_plus": 42.5,
+    "p": 0.015625,
+    "n_tied_ranks": 1,
+    "mean_diff": 0.716,
+    "diff_ci95": [
+     0.284,
+     1.148
+    ],
+    "ideas_up": 8,
+    "ideas_down": 1
+   },
+   "panel_reviewer": {
+    "n": 7,
+    "W_plus": 26.0,
+    "p": 0.0625,
+    "n_tied_ranks": 4,
+    "mean_diff": 0.407,
+    "diff_ci95": [
+     0.111,
+     0.704
+    ],
+    "ideas_up": 6,
+    "ideas_down": 1
+   }
+  },
+  "r1_vs_none": {
+   "main_reviewer": {
+    "n": 9,
+    "W_plus": 43.0,
+    "p": 0.01171875,
+    "n_tied_ranks": 0,
+    "mean_diff": 0.549,
+    "diff_ci95": [
+     0.222,
+     0.914
+    ],
+    "ideas_up": 8,
+    "ideas_down": 1
+   },
+   "panel_reviewer": {
+    "n": 8,
+    "W_plus": 36.0,
+    "p": 0.0078125,
+    "n_tied_ranks": 5,
+    "mean_diff": 0.481,
+    "diff_ci95": [
+     0.296,
+     0.704
+    ],
+    "ideas_up": 8,
+    "ideas_down": 0
+   }
+  },
+  "r2_vs_none": {
+   "main_reviewer": {
+    "n": 9,
+    "W_plus": 42.0,
+    "p": 0.01953125,
+    "n_tied_ranks": 1,
+    "mean_diff": 0.735,
+    "diff_ci95": [
+     0.247,
+     1.278
+    ],
+    "ideas_up": 7,
+    "ideas_down": 2
+   },
+   "panel_reviewer": {
+    "n": 8,
+    "W_plus": 36.0,
+    "p": 0.0078125,
+    "n_tied_ranks": 4,
+    "mean_diff": 0.519,
+    "diff_ci95": [
+     0.296,
+     0.778
+    ],
+    "ideas_up": 8,
+    "ideas_down": 0
+   }
+  }
+ },
+ "per_criterion_change": {
+  "r3_minus_none": {
+   "feasibility": 1.26,
+   "falsifiability": -0.223,
+   "baselines": 0.333,
+   "evaluation_validity": 0.593,
+   "data_honesty": 1.148,
+   "timeline": 1.222
+  },
+  "r3_minus_r0": {
+   "feasibility": 0.371,
+   "falsifiability": -0.297,
+   "baselines": 0.074,
+   "evaluation_validity": -0.222,
+   "data_honesty": -0.185,
+   "timeline": 0.296
+  }
+ },
+ "train_in_sample": {
+  "r0": {
+   "n": 8,
+   "mean": 7.0,
+   "rules_used": 0
+  },
+  "r1": {
+   "n": 8,
+   "mean": 7.208,
+   "rules_used": 16
+  },
+  "r2": {
+   "n": 8,
+   "mean": 6.938,
+   "rules_used": 16
+  },
+  "r3": {
+   "n": 8,
+   "mean": 7.292,
+   "rules_used": 30
+  }
+ },
+ "original_loop_corrected": {
+  "source": "eval/results/rsi.json (rerun with the corrected Wilcoxon, no new model calls)",
+  "heldout_mean_ci": {
+   "none": {
+    "mean": 6.667,
+    "ci95": [
+     6.296,
+     7.028
+    ],
+    "n_rules": 0,
+    "mean_words": 608.5
+   },
+   "r0": {
+    "mean": 6.861,
+    "ci95": [
+     6.509,
+     7.259
+    ],
+    "n_rules": 29,
+    "mean_words": 923.7
+   },
+   "r1": {
+    "mean": 6.963,
+    "ci95": [
+     6.509,
+     7.333
+    ],
+    "n_rules": 40,
+    "mean_words": 1065.7
+   },
+   "r2": {
+    "mean": 6.954,
+    "ci95": [
+     6.713,
+     7.213
+    ],
+    "n_rules": 40,
+    "mean_words": 975.9
+   },
+   "r3": {
+    "mean": 6.926,
+    "ci95": [
+     6.685,
+     7.157
+    ],
+    "n_rules": 40,
+    "mean_words": 975.5
+   },
+   "seed22": {
+    "mean": 6.898,
+    "ci95": [
+     6.602,
+     7.231
+    ],
+    "n_rules": 22,
+    "mean_words": 724.7
+   },
+   "production": {
+    "mean": 6.676,
+    "ci95": [
+     6.398,
+     6.972
+    ],
+    "n_rules": 40,
+    "mean_words": 777.7
+   }
+  },
+  "paired_tests": {
+   "r3_vs_r0": {
+    "n": 9,
+    "W_plus": 23.0,
+    "p": 0.9765625,
+    "n_tied_ranks": 3,
+    "mean_diff": 0.065,
+    "diff_ci95": [
+     -0.222,
+     0.398
+    ],
+    "ideas_up": 5,
+    "ideas_down": 4
+   },
+   "r3_vs_none": {
+    "n": 9,
+    "W_plus": 38.0,
+    "p": 0.0703125,
+    "n_tied_ranks": 2,
+    "mean_diff": 0.259,
+    "diff_ci95": [
+     0.046,
+     0.472
+    ],
+    "ideas_up": 6,
+    "ideas_down": 3
+   },
+   "r0_vs_none": {
+    "n": 9,
+    "W_plus": 30.5,
+    "p": 0.375,
+    "n_tied_ranks": 1,
+    "mean_diff": 0.194,
+    "diff_ci95": [
+     -0.204,
+     0.565
+    ],
+    "ideas_up": 6,
+    "ideas_down": 3
+   },
+   "seed22_vs_none": {
+    "n": 8,
+    "W_plus": 25.0,
+    "p": 0.375,
+    "n_tied_ranks": 3,
+    "mean_diff": 0.231,
+    "diff_ci95": [
+     -0.046,
+     0.546
+    ],
+    "ideas_up": 5,
+    "ideas_down": 3
+   },
+   "production_vs_none": {
+    "n": 7,
+    "W_plus": 13.0,
+    "p": 0.890625,
+    "n_tied_ranks": 1,
+    "mean_diff": 0.009,
+    "diff_ci95": [
+     -0.306,
+     0.352
+    ],
+    "ideas_up": 3,
+    "ideas_down": 4
+   }
+  },
+  "samples_per_idea": 2
+ },
+ "rounds_detail": {
+  "0": {
+   "distill_half": "A",
+   "validate_half": "B",
+   "n_rules_start": 0,
+   "rules_start": [],
+   "candidates": [
+    {
+     "name": "validate-compute-feasibility",
+     "rule": "Validate compute and timeline estimates by conducting pilot runs on target hardware to measure actual wall-clock time and account for instabilities.",
+     "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+    },
+    {
+     "name": "specify-dataset-sizes",
+     "rule": "Specify exact dataset sizes and sources with citations instead of vague multipliers.",
+     "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+    },
+    {
+     "name": "use-robust-metrics",
+     "rule": "Select evaluation metrics robust to outliers that capture distribution coverage and specify implementation details like normalization.",
+     "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+    },
+    {
+     "name": "pilot-procedure-times",
+     "rule": "Test key procedures on small samples first to confirm time estimates and failure rates.",
+     "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+    },
+    {
+     "name": "cite-official-implementations",
+     "rule": "Cite official code repositories for complex methods and baselines, prioritizing their use over reimplementation and outlining any necessary adaptations.",
+     "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "detail-external-tool-integration",
+     "rule": "Specify interfaces, input validation procedures, and error-handling strategies for integrating third-party software or simulators.",
+     "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "precise-metric-specifications",
+     "rule": "Define metrics with exact formulas, consistent units, and clear computation procedures to avoid ambiguity.",
+     "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "enumerate-experiments-explicitly",
+     "rule": "Explicitly enumerate all planned experiment variants with descriptions, purposes, differences from baselines, individual compute estimates, and accurately sum the totals.",
+     "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "align-claims-with-expectations",
+     "rule": "Align headline performance claims conservatively with detailed expected findings, pilot results, or evidence-based extrapolations.",
+     "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "use-precise-terminology",
+     "rule": "Use standard terminology accurately for all methods, tasks, and claims, or explicitly define any non-standard usages.",
+     "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "verify-datasets-hands-on",
+     "rule": "Directly download and inspect datasets or resources prior to proposal to confirm availability, exact sizes, splits, and quality metrics.",
+     "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "detail-custom-methods-with-equations",
+     "rule": "Provide pseudocode, loss equations, or precise algorithmic descriptions for all non-standard training procedures.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "ensure-hyperparam-fairness",
+     "rule": "Independently tune hyperparameters for each competing method or rigorously justify shared configurations to prevent unfair advantages.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "align-replicates-with-variance",
+     "rule": "Choose the number of random seeds or replicates to align with the proposal's own estimates of experimental variance.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "pilot-performance-margins",
+     "rule": "Run minimal pilot experiments to empirically verify that anticipated quantitative improvements meet or exceed preregistered success thresholds.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "adjust-timelines-for-expertise",
+     "rule": "Increase timeline estimates for tasks involving techniques beyond the team's demonstrated expertise, accounting for learning overhead.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    }
+   ],
+   "candidate_gate": {
+    "tag": "r0-cand",
+    "n_old_rules": 0,
+    "n_new_rules": 16,
+    "mean_old": 7.166666666666667,
+    "mean_new": 7.354166666666667,
+    "diff": 0.1875,
+    "accept": true,
+    "rule": "accept iff mean(main-review score over the 8 validation drafts with the new set) >= mean(over the 8 drafts with the old set); unrounded; tie accepts",
+    "per_idea_old": {
+     "6b7bfd7e:Condition the airfoil di": 7.166666666666666,
+     "b03a42d4:Address the limitation o": 7.25,
+     "0fa5dfab:Extend the paper's CFD (": 7.083333333333334,
+     "53f168d7:Implement the completion": 7.166666666666667
+    },
+    "per_idea_new": {
+     "6b7bfd7e:Condition the airfoil di": 7.083333333333334,
+     "b03a42d4:Address the limitation o": 7.583333333333334,
+     "0fa5dfab:Extend the paper's CFD (": 7.25,
+     "53f168d7:Implement the completion": 7.5
+    }
+   },
+   "candidates_accepted": true,
+   "accepted_rules": [
+    {
+     "name": "validate-compute-feasibility",
+     "rule": "Validate compute and timeline estimates by conducting pilot runs on target hardware to measure actual wall-clock time and account for instabilities.",
+     "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+    },
+    {
+     "name": "specify-dataset-sizes",
+     "rule": "Specify exact dataset sizes and sources with citations instead of vague multipliers.",
+     "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+    },
+    {
+     "name": "use-robust-metrics",
+     "rule": "Select evaluation metrics robust to outliers that capture distribution coverage and specify implementation details like normalization.",
+     "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+    },
+    {
+     "name": "pilot-procedure-times",
+     "rule": "Test key procedures on small samples first to confirm time estimates and failure rates.",
+     "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+    },
+    {
+     "name": "cite-official-implementations",
+     "rule": "Cite official code repositories for complex methods and baselines, prioritizing their use over reimplementation and outlining any necessary adaptations.",
+     "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "detail-external-tool-integration",
+     "rule": "Specify interfaces, input validation procedures, and error-handling strategies for integrating third-party software or simulators.",
+     "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "precise-metric-specifications",
+     "rule": "Define metrics with exact formulas, consistent units, and clear computation procedures to avoid ambiguity.",
+     "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "enumerate-experiments-explicitly",
+     "rule": "Explicitly enumerate all planned experiment variants with descriptions, purposes, differences from baselines, individual compute estimates, and accurately sum the totals.",
+     "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "align-claims-with-expectations",
+     "rule": "Align headline performance claims conservatively with detailed expected findings, pilot results, or evidence-based extrapolations.",
+     "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "use-precise-terminology",
+     "rule": "Use standard terminology accurately for all methods, tasks, and claims, or explicitly define any non-standard usages.",
+     "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "verify-datasets-hands-on",
+     "rule": "Directly download and inspect datasets or resources prior to proposal to confirm availability, exact sizes, splits, and quality metrics.",
+     "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "detail-custom-methods-with-equations",
+     "rule": "Provide pseudocode, loss equations, or precise algorithmic descriptions for all non-standard training procedures.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "ensure-hyperparam-fairness",
+     "rule": "Independently tune hyperparameters for each competing method or rigorously justify shared configurations to prevent unfair advantages.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "align-replicates-with-variance",
+     "rule": "Choose the number of random seeds or replicates to align with the proposal's own estimates of experimental variance.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "pilot-performance-margins",
+     "rule": "Run minimal pilot experiments to empirically verify that anticipated quantitative improvements meet or exceed preregistered success thresholds.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "adjust-timelines-for-expertise",
+     "rule": "Increase timeline estimates for tasks involving techniques beyond the team's demonstrated expertise, accounting for learning overhead.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    }
+   ],
+   "n_rules_end": 16,
+   "complete": true
+  },
+  "1": {
+   "distill_half": "B",
+   "validate_half": "A",
+   "n_rules_start": 16,
+   "rules_start": [
+    {
+     "name": "validate-compute-feasibility",
+     "rule": "Validate compute and timeline estimates by conducting pilot runs on target hardware to measure actual wall-clock time and account for instabilities.",
+     "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+    },
+    {
+     "name": "specify-dataset-sizes",
+     "rule": "Specify exact dataset sizes and sources with citations instead of vague multipliers.",
+     "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+    },
+    {
+     "name": "use-robust-metrics",
+     "rule": "Select evaluation metrics robust to outliers that capture distribution coverage and specify implementation details like normalization.",
+     "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+    },
+    {
+     "name": "pilot-procedure-times",
+     "rule": "Test key procedures on small samples first to confirm time estimates and failure rates.",
+     "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+    },
+    {
+     "name": "cite-official-implementations",
+     "rule": "Cite official code repositories for complex methods and baselines, prioritizing their use over reimplementation and outlining any necessary adaptations.",
+     "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "detail-external-tool-integration",
+     "rule": "Specify interfaces, input validation procedures, and error-handling strategies for integrating third-party software or simulators.",
+     "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "precise-metric-specifications",
+     "rule": "Define metrics with exact formulas, consistent units, and clear computation procedures to avoid ambiguity.",
+     "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "enumerate-experiments-explicitly",
+     "rule": "Explicitly enumerate all planned experiment variants with descriptions, purposes, differences from baselines, individual compute estimates, and accurately sum the totals.",
+     "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "align-claims-with-expectations",
+     "rule": "Align headline performance claims conservatively with detailed expected findings, pilot results, or evidence-based extrapolations.",
+     "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "use-precise-terminology",
+     "rule": "Use standard terminology accurately for all methods, tasks, and claims, or explicitly define any non-standard usages.",
+     "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "verify-datasets-hands-on",
+     "rule": "Directly download and inspect datasets or resources prior to proposal to confirm availability, exact sizes, splits, and quality metrics.",
+     "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "detail-custom-methods-with-equations",
+     "rule": "Provide pseudocode, loss equations, or precise algorithmic descriptions for all non-standard training procedures.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "ensure-hyperparam-fairness",
+     "rule": "Independently tune hyperparameters for each competing method or rigorously justify shared configurations to prevent unfair advantages.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "align-replicates-with-variance",
+     "rule": "Choose the number of random seeds or replicates to align with the proposal's own estimates of experimental variance.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "pilot-performance-margins",
+     "rule": "Run minimal pilot experiments to empirically verify that anticipated quantitative improvements meet or exceed preregistered success thresholds.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "adjust-timelines-for-expertise",
+     "rule": "Increase timeline estimates for tasks involving techniques beyond the team's demonstrated expertise, accounting for learning overhead.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    }
+   ],
+   "candidates": [
+    {
+     "name": "pilot-full-scale-evaluations",
+     "rule": "Conduct end-to-end pilot evaluations using the full planned sample sizes per condition and seeds to capture scaling effects, retries, and realistic compute costs.",
+     "learned_from": "rsi2 r1 6b7bfd7e:Condition the airfoil di"
+    },
+    {
+     "name": "specify-heldout-sampling-procedure",
+     "rule": "Explicitly define the sampling procedure for held-out evaluation targets or instances to ensure they represent the test distribution and mitigate bias.",
+     "learned_from": "rsi2 r1 6b7bfd7e:Condition the airfoil di"
+    },
+    {
+     "name": "ensure-fair-metric-computation",
+     "rule": "Compute relative or aggregated metrics using identical statistical references and procedures across all methods and conditions to prevent comparison biases from distributional differences.",
+     "learned_from": "rsi2 r1 6b7bfd7e:Condition the airfoil di"
+    },
+    {
+     "name": "disaggregate-subgroup-metrics",
+     "rule": "Provide disaggregated reports of key metrics across subgroups, targets, or conditions when overall summaries risk masking heterogeneity or unfairness.",
+     "learned_from": "rsi2 r1 6b7bfd7e:Condition the airfoil di"
+    },
+    {
+     "name": "fit-total-effort-to-allocated-budget-post-pilots",
+     "rule": "After pilots and completed tasks, recalculate projected total effort excluding past work to ensure it fits within allocated resource limits including periodic caps, trimming non-core experiments if needed, adding slack only afterward, and justifying any overruns.",
+     "learned_from": "rsi2 r1 b03a42d4:Address the limitation o"
+    },
+    {
+     "name": "share-pilot-code-for-audit",
+     "rule": "Share pilot code and results for external review or audit to verify implementation correctness, quality, and realistic time estimates prior to proposal submission.",
+     "learned_from": "rsi2 r1 0fa5dfab:Extend the paper's CFD ("
+    },
+    {
+     "name": "design-novelty-preserving-fallbacks",
+     "rule": "Design fallback plans for high-risk components that maintain the proposal's core novelty claims and falsifiable hypotheses if primary implementations fail.",
+     "learned_from": "rsi2 r1 0fa5dfab:Extend the paper's CFD ("
+    },
+    {
+     "name": "budget-human-time-for-hpo",
+     "rule": "Explicitly budget human time for monitoring, debugging, and manual interventions in hyperparameter optimization trials, recognizing that large automated sweeps exceed solo researcher capacity without dedicated clusters.",
+     "learned_from": "rsi2 r1 53f168d7:Implement the completion"
+    },
+    {
+     "name": "early-pilot-go-no-go-timing",
+     "rule": "Position pilot milestones and associated go/no-go pivot decisions for high-risk components in the initial weeks to allow reallocation of the remaining timeline if they fail.",
+     "learned_from": "rsi2 r1 53f168d7:Implement the completion"
+    }
+   ],
+   "candidate_gate": {
+    "tag": "r1-cand",
+    "n_old_rules": 16,
+    "n_new_rules": 25,
+    "mean_old": 7.5,
+    "mean_new": 7.1875,
+    "diff": -0.3125,
+    "accept": false,
+    "rule": "accept iff mean(main-review score over the 8 validation drafts with the new set) >= mean(over the 8 drafts with the old set); unrounded; tie accepts",
+    "per_idea_old": {
+     "02210b43:Address the dependence o": 8.0,
+     "8668c33c:Replace the standard den": 7.75,
+     "d03911db:Combine PyramidTNT's hie": 7.166666666666666,
+     "53f168d7:Address the limitation o": 7.083333333333334
+    },
+    "per_idea_new": {
+     "02210b43:Address the dependence o": 7.416666666666666,
+     "8668c33c:Replace the standard den": 7.75,
+     "d03911db:Combine PyramidTNT's hie": 6.583333333333334,
+     "53f168d7:Address the limitation o": 7.0
+    }
+   },
+   "candidates_accepted": false,
+   "accepted_rules": [
+    {
+     "name": "validate-compute-feasibility",
+     "rule": "Validate compute and timeline estimates by conducting pilot runs on target hardware to measure actual wall-clock time and account for instabilities.",
+     "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+    },
+    {
+     "name": "specify-dataset-sizes",
+     "rule": "Specify exact dataset sizes and sources with citations instead of vague multipliers.",
+     "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+    },
+    {
+     "name": "use-robust-metrics",
+     "rule": "Select evaluation metrics robust to outliers that capture distribution coverage and specify implementation details like normalization.",
+     "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+    },
+    {
+     "name": "pilot-procedure-times",
+     "rule": "Test key procedures on small samples first to confirm time estimates and failure rates.",
+     "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+    },
+    {
+     "name": "cite-official-implementations",
+     "rule": "Cite official code repositories for complex methods and baselines, prioritizing their use over reimplementation and outlining any necessary adaptations.",
+     "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "detail-external-tool-integration",
+     "rule": "Specify interfaces, input validation procedures, and error-handling strategies for integrating third-party software or simulators.",
+     "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "precise-metric-specifications",
+     "rule": "Define metrics with exact formulas, consistent units, and clear computation procedures to avoid ambiguity.",
+     "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "enumerate-experiments-explicitly",
+     "rule": "Explicitly enumerate all planned experiment variants with descriptions, purposes, differences from baselines, individual compute estimates, and accurately sum the totals.",
+     "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "align-claims-with-expectations",
+     "rule": "Align headline performance claims conservatively with detailed expected findings, pilot results, or evidence-based extrapolations.",
+     "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "use-precise-terminology",
+     "rule": "Use standard terminology accurately for all methods, tasks, and claims, or explicitly define any non-standard usages.",
+     "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "verify-datasets-hands-on",
+     "rule": "Directly download and inspect datasets or resources prior to proposal to confirm availability, exact sizes, splits, and quality metrics.",
+     "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "detail-custom-methods-with-equations",
+     "rule": "Provide pseudocode, loss equations, or precise algorithmic descriptions for all non-standard training procedures.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "ensure-hyperparam-fairness",
+     "rule": "Independently tune hyperparameters for each competing method or rigorously justify shared configurations to prevent unfair advantages.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "align-replicates-with-variance",
+     "rule": "Choose the number of random seeds or replicates to align with the proposal's own estimates of experimental variance.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "pilot-performance-margins",
+     "rule": "Run minimal pilot experiments to empirically verify that anticipated quantitative improvements meet or exceed preregistered success thresholds.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "adjust-timelines-for-expertise",
+     "rule": "Increase timeline estimates for tasks involving techniques beyond the team's demonstrated expertise, accounting for learning overhead.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    }
+   ],
+   "n_rules_end": 16,
+   "complete": true
+  },
+  "2": {
+   "distill_half": "A",
+   "validate_half": "B",
+   "n_rules_start": 16,
+   "rules_start": [
+    {
+     "name": "validate-compute-feasibility",
+     "rule": "Validate compute and timeline estimates by conducting pilot runs on target hardware to measure actual wall-clock time and account for instabilities.",
+     "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+    },
+    {
+     "name": "specify-dataset-sizes",
+     "rule": "Specify exact dataset sizes and sources with citations instead of vague multipliers.",
+     "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+    },
+    {
+     "name": "use-robust-metrics",
+     "rule": "Select evaluation metrics robust to outliers that capture distribution coverage and specify implementation details like normalization.",
+     "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+    },
+    {
+     "name": "pilot-procedure-times",
+     "rule": "Test key procedures on small samples first to confirm time estimates and failure rates.",
+     "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+    },
+    {
+     "name": "cite-official-implementations",
+     "rule": "Cite official code repositories for complex methods and baselines, prioritizing their use over reimplementation and outlining any necessary adaptations.",
+     "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "detail-external-tool-integration",
+     "rule": "Specify interfaces, input validation procedures, and error-handling strategies for integrating third-party software or simulators.",
+     "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "precise-metric-specifications",
+     "rule": "Define metrics with exact formulas, consistent units, and clear computation procedures to avoid ambiguity.",
+     "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "enumerate-experiments-explicitly",
+     "rule": "Explicitly enumerate all planned experiment variants with descriptions, purposes, differences from baselines, individual compute estimates, and accurately sum the totals.",
+     "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "align-claims-with-expectations",
+     "rule": "Align headline performance claims conservatively with detailed expected findings, pilot results, or evidence-based extrapolations.",
+     "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "use-precise-terminology",
+     "rule": "Use standard terminology accurately for all methods, tasks, and claims, or explicitly define any non-standard usages.",
+     "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "verify-datasets-hands-on",
+     "rule": "Directly download and inspect datasets or resources prior to proposal to confirm availability, exact sizes, splits, and quality metrics.",
+     "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "detail-custom-methods-with-equations",
+     "rule": "Provide pseudocode, loss equations, or precise algorithmic descriptions for all non-standard training procedures.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "ensure-hyperparam-fairness",
+     "rule": "Independently tune hyperparameters for each competing method or rigorously justify shared configurations to prevent unfair advantages.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "align-replicates-with-variance",
+     "rule": "Choose the number of random seeds or replicates to align with the proposal's own estimates of experimental variance.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "pilot-performance-margins",
+     "rule": "Run minimal pilot experiments to empirically verify that anticipated quantitative improvements meet or exceed preregistered success thresholds.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "adjust-timelines-for-expertise",
+     "rule": "Increase timeline estimates for tasks involving techniques beyond the team's demonstrated expertise, accounting for learning overhead.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    }
+   ],
+   "candidates": [
+    {
+     "name": "reconcile-budget-timeline",
+     "rule": "Reconcile aggregated task estimates including overheads with the project's total allocated effort and timeline in a clear summary table, reducing scope or justifying extensions if mismatched.",
+     "learned_from": "rsi2 r2 02210b43:Address the dependence o"
+    },
+    {
+     "name": "fair-data-regime-baselines",
+     "rule": "Include baselines retrained from scratch under identical data constraints such as held-out exclusions to enable fair comparison of data efficiency or augmentation effects.",
+     "learned_from": "rsi2 r2 02210b43:Address the dependence o"
+    },
+    {
+     "name": "verify-monetary-budget",
+     "rule": "Verify that total planned costs for hardware rentals, cloud subscriptions, and API usage do not exceed the stated budget by referencing current provider pricing and piloting on the exact service tier.",
+     "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "plan-heldout-data-generation",
+     "rule": "Explicitly plan and allocate compute resources for generating all held-out evaluation targets or labels, confirming isolation from training data to prevent leakage.",
+     "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "buffer-service-outages",
+     "rule": "Incorporate substantial contingency buffers in compute and timeline estimates to cover multi-day service outages, throttling, and reliability issues observed in cloud provider documentation and pilots.",
+     "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "select-nontrivial-baselines",
+     "rule": "Strengthen baselines by including non-trivial methods that represent credible alternative approaches beyond simple statistical summaries.",
+     "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "balance-timeline-phases",
+     "rule": "Distribute workload evenly across project phases in the timeline to prevent early overload and reserve capacity for integration, debugging, and contingencies.",
+     "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "pilot-maximum-scale-memory",
+     "rule": "Conduct pilot experiments at the largest input sizes and batch sizes that fit within target hardware memory limits to validate OOM risks, numerical stability, and performance extrapolation to full scale.",
+     "learned_from": "rsi2 r2 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "budget-human-monitoring-long-runs",
+     "rule": "Allocate specific human effort for monitoring, restarting, and debugging extended compute runs, proportional to total wall-clock time and failure rates observed in pilots.",
+     "learned_from": "rsi2 r2 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "estimate-electricity-hardware-costs",
+     "rule": "Calculate and include electricity consumption costs and hardware wear expenses for local prolonged runs using device specifications, utility rates, and lifespan estimates in the total budget.",
+     "learned_from": "rsi2 r2 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "set-tight-failure-thresholds",
+     "rule": "Establish failure thresholds immediately below pilot-measured baseline performance to ensure robust falsifiability against underperformance.",
+     "learned_from": "rsi2 r2 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "pilot-daily-hardware-utilization",
+     "rule": "Pilot extended unattended runs to empirically determine and document sustainable daily compute hours per device, accounting for thermal throttling, power constraints, and interruptions.",
+     "learned_from": "rsi2 r2 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "define-checkpointing-strategy",
+     "rule": "Define checkpointing frequencies, storage requirements, and recovery procedures calibrated to pilot-observed crash and instability rates to prevent progress loss.",
+     "learned_from": "rsi2 r2 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "validate-hardware-for-debugging",
+     "rule": "Pilot full development and debugging workflows on target hardware to confirm absence of bottlenecks such as memory limits or absent parallelism that impede rapid iterations.",
+     "learned_from": "rsi2 r2 53f168d7:Address the limitation o"
+    }
+   ],
+   "candidate_gate": {
+    "tag": "r2-cand",
+    "n_old_rules": 16,
+    "n_new_rules": 30,
+    "mean_old": 7.020833333333334,
+    "mean_new": 7.4375,
+    "diff": 0.4166666666666661,
+    "accept": true,
+    "rule": "accept iff mean(main-review score over the 8 validation drafts with the new set) >= mean(over the 8 drafts with the old set); unrounded; tie accepts",
+    "per_idea_old": {
+     "6b7bfd7e:Condition the airfoil di": 6.666666666666667,
+     "b03a42d4:Address the limitation o": 7.5,
+     "0fa5dfab:Extend the paper's CFD (": 7.083333333333333,
+     "53f168d7:Implement the completion": 6.833333333333334
+    },
+    "per_idea_new": {
+     "6b7bfd7e:Condition the airfoil di": 7.083333333333334,
+     "b03a42d4:Address the limitation o": 7.75,
+     "0fa5dfab:Extend the paper's CFD (": 7.083333333333334,
+     "53f168d7:Implement the completion": 7.833333333333333
+    }
+   },
+   "candidates_accepted": true,
+   "accepted_rules": [
+    {
+     "name": "validate-compute-feasibility",
+     "rule": "Validate compute and timeline estimates by conducting pilot runs on target hardware to measure actual wall-clock time and account for instabilities.",
+     "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+    },
+    {
+     "name": "specify-dataset-sizes",
+     "rule": "Specify exact dataset sizes and sources with citations instead of vague multipliers.",
+     "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+    },
+    {
+     "name": "use-robust-metrics",
+     "rule": "Select evaluation metrics robust to outliers that capture distribution coverage and specify implementation details like normalization.",
+     "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+    },
+    {
+     "name": "pilot-procedure-times",
+     "rule": "Test key procedures on small samples first to confirm time estimates and failure rates.",
+     "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+    },
+    {
+     "name": "cite-official-implementations",
+     "rule": "Cite official code repositories for complex methods and baselines, prioritizing their use over reimplementation and outlining any necessary adaptations.",
+     "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "detail-external-tool-integration",
+     "rule": "Specify interfaces, input validation procedures, and error-handling strategies for integrating third-party software or simulators.",
+     "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "precise-metric-specifications",
+     "rule": "Define metrics with exact formulas, consistent units, and clear computation procedures to avoid ambiguity.",
+     "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "enumerate-experiments-explicitly",
+     "rule": "Explicitly enumerate all planned experiment variants with descriptions, purposes, differences from baselines, individual compute estimates, and accurately sum the totals.",
+     "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "align-claims-with-expectations",
+     "rule": "Align headline performance claims conservatively with detailed expected findings, pilot results, or evidence-based extrapolations.",
+     "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "use-precise-terminology",
+     "rule": "Use standard terminology accurately for all methods, tasks, and claims, or explicitly define any non-standard usages.",
+     "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "verify-datasets-hands-on",
+     "rule": "Directly download and inspect datasets or resources prior to proposal to confirm availability, exact sizes, splits, and quality metrics.",
+     "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "detail-custom-methods-with-equations",
+     "rule": "Provide pseudocode, loss equations, or precise algorithmic descriptions for all non-standard training procedures.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "ensure-hyperparam-fairness",
+     "rule": "Independently tune hyperparameters for each competing method or rigorously justify shared configurations to prevent unfair advantages.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "align-replicates-with-variance",
+     "rule": "Choose the number of random seeds or replicates to align with the proposal's own estimates of experimental variance.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "pilot-performance-margins",
+     "rule": "Run minimal pilot experiments to empirically verify that anticipated quantitative improvements meet or exceed preregistered success thresholds.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "adjust-timelines-for-expertise",
+     "rule": "Increase timeline estimates for tasks involving techniques beyond the team's demonstrated expertise, accounting for learning overhead.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "reconcile-budget-timeline",
+     "rule": "Reconcile aggregated task estimates including overheads with the project's total allocated effort and timeline in a clear summary table, reducing scope or justifying extensions if mismatched.",
+     "learned_from": "rsi2 r2 02210b43:Address the dependence o"
+    },
+    {
+     "name": "fair-data-regime-baselines",
+     "rule": "Include baselines retrained from scratch under identical data constraints such as held-out exclusions to enable fair comparison of data efficiency or augmentation effects.",
+     "learned_from": "rsi2 r2 02210b43:Address the dependence o"
+    },
+    {
+     "name": "verify-monetary-budget",
+     "rule": "Verify that total planned costs for hardware rentals, cloud subscriptions, and API usage do not exceed the stated budget by referencing current provider pricing and piloting on the exact service tier.",
+     "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "plan-heldout-data-generation",
+     "rule": "Explicitly plan and allocate compute resources for generating all held-out evaluation targets or labels, confirming isolation from training data to prevent leakage.",
+     "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "buffer-service-outages",
+     "rule": "Incorporate substantial contingency buffers in compute and timeline estimates to cover multi-day service outages, throttling, and reliability issues observed in cloud provider documentation and pilots.",
+     "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "select-nontrivial-baselines",
+     "rule": "Strengthen baselines by including non-trivial methods that represent credible alternative approaches beyond simple statistical summaries.",
+     "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "balance-timeline-phases",
+     "rule": "Distribute workload evenly across project phases in the timeline to prevent early overload and reserve capacity for integration, debugging, and contingencies.",
+     "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "pilot-maximum-scale-memory",
+     "rule": "Conduct pilot experiments at the largest input sizes and batch sizes that fit within target hardware memory limits to validate OOM risks, numerical stability, and performance extrapolation to full scale.",
+     "learned_from": "rsi2 r2 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "budget-human-monitoring-long-runs",
+     "rule": "Allocate specific human effort for monitoring, restarting, and debugging extended compute runs, proportional to total wall-clock time and failure rates observed in pilots.",
+     "learned_from": "rsi2 r2 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "estimate-electricity-hardware-costs",
+     "rule": "Calculate and include electricity consumption costs and hardware wear expenses for local prolonged runs using device specifications, utility rates, and lifespan estimates in the total budget.",
+     "learned_from": "rsi2 r2 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "set-tight-failure-thresholds",
+     "rule": "Establish failure thresholds immediately below pilot-measured baseline performance to ensure robust falsifiability against underperformance.",
+     "learned_from": "rsi2 r2 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "pilot-daily-hardware-utilization",
+     "rule": "Pilot extended unattended runs to empirically determine and document sustainable daily compute hours per device, accounting for thermal throttling, power constraints, and interruptions.",
+     "learned_from": "rsi2 r2 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "define-checkpointing-strategy",
+     "rule": "Define checkpointing frequencies, storage requirements, and recovery procedures calibrated to pilot-observed crash and instability rates to prevent progress loss.",
+     "learned_from": "rsi2 r2 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "validate-hardware-for-debugging",
+     "rule": "Pilot full development and debugging workflows on target hardware to confirm absence of bottlenecks such as memory limits or absent parallelism that impede rapid iterations.",
+     "learned_from": "rsi2 r2 53f168d7:Address the limitation o"
+    }
+   ],
+   "n_rules_end": 30,
+   "complete": true
+  },
+  "3": {
+   "distill_half": "B",
+   "validate_half": "A",
+   "n_rules_start": 30,
+   "rules_start": [
+    {
+     "name": "validate-compute-feasibility",
+     "rule": "Validate compute and timeline estimates by conducting pilot runs on target hardware to measure actual wall-clock time and account for instabilities.",
+     "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+    },
+    {
+     "name": "specify-dataset-sizes",
+     "rule": "Specify exact dataset sizes and sources with citations instead of vague multipliers.",
+     "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+    },
+    {
+     "name": "use-robust-metrics",
+     "rule": "Select evaluation metrics robust to outliers that capture distribution coverage and specify implementation details like normalization.",
+     "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+    },
+    {
+     "name": "pilot-procedure-times",
+     "rule": "Test key procedures on small samples first to confirm time estimates and failure rates.",
+     "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+    },
+    {
+     "name": "cite-official-implementations",
+     "rule": "Cite official code repositories for complex methods and baselines, prioritizing their use over reimplementation and outlining any necessary adaptations.",
+     "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "detail-external-tool-integration",
+     "rule": "Specify interfaces, input validation procedures, and error-handling strategies for integrating third-party software or simulators.",
+     "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "precise-metric-specifications",
+     "rule": "Define metrics with exact formulas, consistent units, and clear computation procedures to avoid ambiguity.",
+     "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "enumerate-experiments-explicitly",
+     "rule": "Explicitly enumerate all planned experiment variants with descriptions, purposes, differences from baselines, individual compute estimates, and accurately sum the totals.",
+     "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "align-claims-with-expectations",
+     "rule": "Align headline performance claims conservatively with detailed expected findings, pilot results, or evidence-based extrapolations.",
+     "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "use-precise-terminology",
+     "rule": "Use standard terminology accurately for all methods, tasks, and claims, or explicitly define any non-standard usages.",
+     "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "verify-datasets-hands-on",
+     "rule": "Directly download and inspect datasets or resources prior to proposal to confirm availability, exact sizes, splits, and quality metrics.",
+     "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "detail-custom-methods-with-equations",
+     "rule": "Provide pseudocode, loss equations, or precise algorithmic descriptions for all non-standard training procedures.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "ensure-hyperparam-fairness",
+     "rule": "Independently tune hyperparameters for each competing method or rigorously justify shared configurations to prevent unfair advantages.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "align-replicates-with-variance",
+     "rule": "Choose the number of random seeds or replicates to align with the proposal's own estimates of experimental variance.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "pilot-performance-margins",
+     "rule": "Run minimal pilot experiments to empirically verify that anticipated quantitative improvements meet or exceed preregistered success thresholds.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "adjust-timelines-for-expertise",
+     "rule": "Increase timeline estimates for tasks involving techniques beyond the team's demonstrated expertise, accounting for learning overhead.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "reconcile-budget-timeline",
+     "rule": "Reconcile aggregated task estimates including overheads with the project's total allocated effort and timeline in a clear summary table, reducing scope or justifying extensions if mismatched.",
+     "learned_from": "rsi2 r2 02210b43:Address the dependence o"
+    },
+    {
+     "name": "fair-data-regime-baselines",
+     "rule": "Include baselines retrained from scratch under identical data constraints such as held-out exclusions to enable fair comparison of data efficiency or augmentation effects.",
+     "learned_from": "rsi2 r2 02210b43:Address the dependence o"
+    },
+    {
+     "name": "verify-monetary-budget",
+     "rule": "Verify that total planned costs for hardware rentals, cloud subscriptions, and API usage do not exceed the stated budget by referencing current provider pricing and piloting on the exact service tier.",
+     "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "plan-heldout-data-generation",
+     "rule": "Explicitly plan and allocate compute resources for generating all held-out evaluation targets or labels, confirming isolation from training data to prevent leakage.",
+     "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "buffer-service-outages",
+     "rule": "Incorporate substantial contingency buffers in compute and timeline estimates to cover multi-day service outages, throttling, and reliability issues observed in cloud provider documentation and pilots.",
+     "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "select-nontrivial-baselines",
+     "rule": "Strengthen baselines by including non-trivial methods that represent credible alternative approaches beyond simple statistical summaries.",
+     "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "balance-timeline-phases",
+     "rule": "Distribute workload evenly across project phases in the timeline to prevent early overload and reserve capacity for integration, debugging, and contingencies.",
+     "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "pilot-maximum-scale-memory",
+     "rule": "Conduct pilot experiments at the largest input sizes and batch sizes that fit within target hardware memory limits to validate OOM risks, numerical stability, and performance extrapolation to full scale.",
+     "learned_from": "rsi2 r2 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "budget-human-monitoring-long-runs",
+     "rule": "Allocate specific human effort for monitoring, restarting, and debugging extended compute runs, proportional to total wall-clock time and failure rates observed in pilots.",
+     "learned_from": "rsi2 r2 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "estimate-electricity-hardware-costs",
+     "rule": "Calculate and include electricity consumption costs and hardware wear expenses for local prolonged runs using device specifications, utility rates, and lifespan estimates in the total budget.",
+     "learned_from": "rsi2 r2 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "set-tight-failure-thresholds",
+     "rule": "Establish failure thresholds immediately below pilot-measured baseline performance to ensure robust falsifiability against underperformance.",
+     "learned_from": "rsi2 r2 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "pilot-daily-hardware-utilization",
+     "rule": "Pilot extended unattended runs to empirically determine and document sustainable daily compute hours per device, accounting for thermal throttling, power constraints, and interruptions.",
+     "learned_from": "rsi2 r2 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "define-checkpointing-strategy",
+     "rule": "Define checkpointing frequencies, storage requirements, and recovery procedures calibrated to pilot-observed crash and instability rates to prevent progress loss.",
+     "learned_from": "rsi2 r2 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "validate-hardware-for-debugging",
+     "rule": "Pilot full development and debugging workflows on target hardware to confirm absence of bottlenecks such as memory limits or absent parallelism that impede rapid iterations.",
+     "learned_from": "rsi2 r2 53f168d7:Address the limitation o"
+    }
+   ],
+   "candidates": [
+    {
+     "name": "contact-authors-for-unpublished-details",
+     "rule": "Contact original authors to obtain unpublished code, hyperparameters, architectural details, or clarifications before reimplementing methods solely from paper descriptions.",
+     "learned_from": "rsi2 r3 6b7bfd7e:Condition the airfoil di"
+    },
+    {
+     "name": "pilot-substantial-training-scale",
+     "rule": "Conduct pilot training runs scaled to a substantial fraction of full intended duration to empirically confirm stability, generalization behavior, and reliable extrapolation to complete experiments.",
+     "learned_from": "rsi2 r3 6b7bfd7e:Condition the airfoil di"
+    },
+    {
+     "name": "designate-risky-experiments-stretch",
+     "rule": "Designate experiment variants with marginal feasibility or high failure risk as optional stretch goals segregated from core plans to safeguard timelines and budgets.",
+     "learned_from": "rsi2 r3 6b7bfd7e:Condition the airfoil di"
+    },
+    {
+     "name": "respect-data-structure-in-models",
+     "rule": "Design model architectures incorporating inductive biases that match the input data's structural properties (e.g., convolutional or graph layers for spatial/relational data) and validate via pilot reconstruction or representation quality on held-out samples.",
+     "learned_from": "rsi2 r3 b03a42d4:Address the limitation o"
+    },
+    {
+     "name": "select-similar-evaluation-pairs",
+     "rule": "Select evaluation pairs or instances using quantitative similarity metrics such as k-nearest neighbors or clustering thresholds to ensure meaningful and comparable outputs across methods.",
+     "learned_from": "rsi2 r3 b03a42d4:Address the limitation o"
+    },
+    {
+     "name": "evaluate-multiple-interpolation-points",
+     "rule": "Assess interpolation-based methods across a range of interpolation coefficients (e.g., 0.2 to 0.8) to confirm robustness beyond a single midpoint.",
+     "learned_from": "rsi2 r3 b03a42d4:Address the limitation o"
+    },
+    {
+     "name": "detail-statistical-seed-aggregation",
+     "rule": "Explicitly specify statistical test procedures including seed/replicate aggregation method (e.g., per-seed averages or concatenation), power calculations, and pilot-derived variances and effect sizes.",
+     "learned_from": "rsi2 r3 b03a42d4:Address the limitation o"
+    },
+    {
+     "name": "use-symmetric-thresholds",
+     "rule": "Apply symmetric quantitative thresholds relative to baseline performance for both success claims and falsification criteria.",
+     "learned_from": "rsi2 r3 b03a42d4:Address the limitation o"
+    },
+    {
+     "name": "diversify-pilot-evaluations",
+     "rule": "Augment primary pilot metrics with secondary quantitative divergences, qualitative traversals, and embedding visualizations to detect generalization failures like collapse or poor coverage.",
+     "learned_from": "rsi2 r3 b03a42d4:Address the limitation o"
+    },
+    {
+     "name": "shuffle-indices-before-splitting",
+     "rule": "Explicitly shuffle all dataset indices using a fixed random seed and permutation function prior to applying train/validation splits to eliminate biases from inherent ordering.",
+     "learned_from": "rsi2 r3 0fa5dfab:Extend the paper's CFD ("
+    },
+    {
+     "name": "pre-screen-for-procedure-compatibility",
+     "rule": "Pre-screen dataset instances against metadata thresholds or quick checks to exclude those prone to core procedure failures like non-convergence, and document the resulting effective dataset size.",
+     "learned_from": "rsi2 r3 0fa5dfab:Extend the paper's CFD ("
+    },
+    {
+     "name": "use-global-normalization",
+     "rule": "Apply normalization using statistics computed over the entire dataset rather than per-instance values to preserve relative magnitudes across instances.",
+     "learned_from": "rsi2 r3 0fa5dfab:Extend the paper's CFD ("
+    },
+    {
+     "name": "validate-variance-against-noise-floors",
+     "rule": "Cross-check pilot-observed metric standard deviations against independently estimated noise floors from tools, repeated runs, or literature to confirm realism.",
+     "learned_from": "rsi2 r3 0fa5dfab:Extend the paper's CFD ("
+    },
+    {
+     "name": "pilot-full-method-implementation",
+     "rule": "Conduct pilot experiments using complete implementations of the proposed method, incorporating all component interactions and execution protocols, to validate performance claims.",
+     "learned_from": "rsi2 r3 53f168d7:Implement the completion"
+    },
+    {
+     "name": "estimate-chained-reliabilities",
+     "rule": "For multi-component sequential procedures, compute end-to-end success probabilities by multiplying pilot-measured individual component reliabilities and flag or scope down unrealistic chains.",
+     "learned_from": "rsi2 r3 53f168d7:Implement the completion"
+    }
+   ],
+   "candidate_gate": {
+    "tag": "r3-cand",
+    "n_old_rules": 30,
+    "n_new_rules": 45,
+    "mean_old": 7.395833333333333,
+    "mean_new": 7.854166666666667,
+    "diff": 0.4583333333333339,
+    "accept": true,
+    "rule": "accept iff mean(main-review score over the 8 validation drafts with the new set) >= mean(over the 8 drafts with the old set); unrounded; tie accepts",
+    "per_idea_old": {
+     "02210b43:Address the dependence o": 7.833333333333334,
+     "8668c33c:Replace the standard den": 7.0,
+     "d03911db:Combine PyramidTNT's hie": 7.416666666666667,
+     "53f168d7:Address the limitation o": 7.333333333333333
+    },
+    "per_idea_new": {
+     "02210b43:Address the dependence o": 7.666666666666667,
+     "8668c33c:Replace the standard den": 7.583333333333334,
+     "d03911db:Combine PyramidTNT's hie": 8.166666666666668,
+     "53f168d7:Address the limitation o": 8.0
+    }
+   },
+   "candidates_accepted": true,
+   "merge": {
+    "rules": [
+     {
+      "name": "pilot-compute-timeline",
+      "rule": "Validate compute and timeline estimates by conducting pilot runs on target hardware: small samples to confirm time/failure rates, largest inputs/batches for OOM risks/stability/extrapolation, extended unattended for sustainable daily hours/thermal-throttling, full dev/debug workflows for bottlenecks, scaled training for stability/generalization.",
+      "learned_from": "rsi2 merge",
+      "covers": [
+       1,
+       4,
+       24,
+       28,
+       30,
+       32
+      ]
+     },
+     {
+      "name": "dataset-validation",
+      "rule": "Directly download/inspect datasets pre-proposal confirming availability/sizes/splits/quality metrics; specify exact sizes/sources w/ citations; shuffle all indices using fixed random seed/permutation before train/val splits; pre-screen instances vs metadata/thresholds excluding failure-prone, document effective size; normalize using entire-dataset statistics preserving relative magnitudes.",
+      "learned_from": "rsi2 merge",
+      "covers": [
+       2,
+       11,
+       40,
+       41,
+       42
+      ]
+     },
+     {
+      "name": "evaluation-metrics",
+      "rule": "Select metrics robust to outliers capturing distribution coverage, specifying impl details like normalization; define w/ exact formulas/consistent units/clear procedures; select eval pairs/instances using quant similarity metrics (kNN/clustering thresholds); assess interpolation-based methods across coeff range (e.g., 0.2-0.8) confirming robustness.",
+      "learned_from": "rsi2 merge",
+      "covers": [
+       3,
+       7,
+       35,
+       36
+      ]
+     },
+     {
+      "name": "baselines-methods-tuning",
+      "rule": "Cite official repos for complex methods/baselines prioritizing use over reimpl, outlining adaptations; retrain baselines from scratch under identical data constraints for fair data efficiency/aug effects; include non-trivial credible alts beyond stats summaries; independently tune hypers per competing method or justify shared to avoid unfair adv; contact authors for unpublished code/hyperparams/de",
+      "learned_from": "rsi2 merge",
+      "covers": [
+       5,
+       13,
+       18,
+       22,
+       31
+      ]
+     },
+     {
+      "name": "pilot-verification",
+      "rule": "Run minimal pilots w/ complete proposed method incl all component interactions to verify quant improvements meet/exceed prereg thresholds; establish failure thresholds immediately below pilot baseline ensuring falsifiability; apply symmetric quant thresholds rel to baseline for success/falsif; augment primary metrics w/ secondary divergences/qual traversals/embedding viz detecting gen failures; cr",
+      "learned_from": "rsi2 merge",
+      "covers": [
+       15,
+       27,
+       38,
+       39,
+       43,
+       44
+      ]
+     },
+     {
+      "name": "budgets-contingencies",
+      "rule": "Verify total costs for hardware/cloud/API/elec consumption/wear do not exceed budget via current provider pricing/pilots on tier/device specs/utility rates/lifespan; incorporate substantial contingency buffers for multi-day outages/throttling/reliability from cloud docs/pilots.",
+      "learned_from": "rsi2 merge",
+      "covers": [
+       19,
+       21,
+       26
+      ]
+     },
+     {
+      "name": "timeline-allocation",
+      "rule": "Increase timeline for techniques beyond team expertise w/ learning overhead; reconcile agg task estimates incl overheads w/ total effort/timeline in summary table, reduce scope/justify extensions if mismatched; distribute workload evenly across phases reserving for integration/debug/contingencies; allocate specific human effort for monitoring/restarting/debugging extended runs prop to wall-clock t",
+      "learned_from": "rsi2 merge",
+      "covers": [
+       16,
+       17,
+       23,
+       25
+      ]
+     },
+     {
+      "name": "experiment-variants",
+      "rule": "Explicitly enumerate all planned experiment variants w/ descriptions/purposes/diffs from baselines/individual compute estimates, accurately sum totals; designate marginal feasibility/high-risk variants as optional stretch goals segregated from core to safeguard timelines/budgets; for multi-comp seq procedures, compute end-to-end success probs multiplying pilot-measured component reliabilities, fla",
+      "learned_from": "rsi2 merge",
+      "covers": [
+       8,
+       33,
+       45
+      ]
+     },
+     {
+      "name": "nonstd-procedures",
+      "rule": "Specify interfaces/input validation/error-handling strategies for third-party software/simulators; provide pseudocode/loss equations/precise algo descriptions for all non-standard training procedures.",
+      "learned_from": "rsi2 merge",
+      "covers": [
+       6,
+       12
+      ]
+     },
+     {
+      "name": "claims-terminology",
+      "rule": "Align headline perf claims conservatively w/ detailed expected findings/pilot results/evidence extrapolations; use standard terminology accurately for methods/tasks/claims or explicitly define non-standard usages.",
+      "learned_from": "rsi2 merge",
+      "covers": [
+       9,
+       10
+      ]
+     },
+     {
+      "name": "seeds-stat-tests",
+      "rule": "Choose num random seeds/replicates aligning w/ proposal's experimental variance estimates; specify stat test procedures incl seed/replicate agg method (e.g., per-seed avgs/concat), power calcs, pilot-derived variances/effect sizes.",
+      "learned_from": "rsi2 merge",
+      "covers": [
+       14,
+       37
+      ]
+     },
+     {
+      "name": "heldout-compute",
+      "rule": "Explicitly plan/allocate compute resources for generating all held-out eval targets/labels confirming isolation from training data preventing leakage.",
+      "learned_from": "rsi2 merge",
+      "covers": [
+       20
+      ]
+     },
+     {
+      "name": "checkpointing",
+      "rule": "Define checkpointing frequencies/storage reqs/recovery procedures calibrated to pilot-observed crash/instability rates preventing progress loss.",
+      "learned_from": "rsi2 merge",
+      "covers": [
+       29
+      ]
+     },
+     {
+      "name": "architecture-biases",
+      "rule": "Design model arches incorporating inductive biases matching data structures (e.g., conv/graph layers for spatial/relational) and validate via pilot recon/rep quality on held-out samples.",
+      "learned_from": "rsi2 merge",
+      "covers": [
+       34
+      ]
+     }
+    ],
+    "info": {
+     "attempts": [
+      {
+       "n_rules": 14,
+       "uncovered": [],
+       "problems": []
+      }
+     ]
+    }
+   },
+   "merge_gate": {
+    "tag": "r3-merge",
+    "n_old_rules": 45,
+    "n_new_rules": 14,
+    "mean_old": 7.416666666666667,
+    "mean_new": 7.375,
+    "diff": -0.04166666666666696,
+    "accept": false,
+    "rule": "accept iff mean(main-review score over the 8 validation drafts with the new set) >= mean(over the 8 drafts with the old set); unrounded; tie accepts",
+    "per_idea_old": {
+     "02210b43:Address the dependence o": 7.416666666666666,
+     "8668c33c:Replace the standard den": 7.083333333333334,
+     "d03911db:Combine PyramidTNT's hie": 8.0,
+     "53f168d7:Address the limitation o": 7.166666666666666
+    },
+    "per_idea_new": {
+     "02210b43:Address the dependence o": 7.0,
+     "8668c33c:Replace the standard den": 7.75,
+     "d03911db:Combine PyramidTNT's hie": 7.416666666666667,
+     "53f168d7:Address the limitation o": 7.333333333333334
+    }
+   },
+   "consolidation_summary": {
+    "merge_valid": true,
+    "unmerged": 45,
+    "merged": 14,
+    "mean_unmerged": 7.417,
+    "mean_merged": 7.375,
+    "accept": false,
+    "outcome": "kept previous accepted set"
+   },
+   "accepted_rules": [
+    {
+     "name": "validate-compute-feasibility",
+     "rule": "Validate compute and timeline estimates by conducting pilot runs on target hardware to measure actual wall-clock time and account for instabilities.",
+     "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+    },
+    {
+     "name": "specify-dataset-sizes",
+     "rule": "Specify exact dataset sizes and sources with citations instead of vague multipliers.",
+     "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+    },
+    {
+     "name": "use-robust-metrics",
+     "rule": "Select evaluation metrics robust to outliers that capture distribution coverage and specify implementation details like normalization.",
+     "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+    },
+    {
+     "name": "pilot-procedure-times",
+     "rule": "Test key procedures on small samples first to confirm time estimates and failure rates.",
+     "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+    },
+    {
+     "name": "cite-official-implementations",
+     "rule": "Cite official code repositories for complex methods and baselines, prioritizing their use over reimplementation and outlining any necessary adaptations.",
+     "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "detail-external-tool-integration",
+     "rule": "Specify interfaces, input validation procedures, and error-handling strategies for integrating third-party software or simulators.",
+     "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "precise-metric-specifications",
+     "rule": "Define metrics with exact formulas, consistent units, and clear computation procedures to avoid ambiguity.",
+     "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "enumerate-experiments-explicitly",
+     "rule": "Explicitly enumerate all planned experiment variants with descriptions, purposes, differences from baselines, individual compute estimates, and accurately sum the totals.",
+     "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "align-claims-with-expectations",
+     "rule": "Align headline performance claims conservatively with detailed expected findings, pilot results, or evidence-based extrapolations.",
+     "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "use-precise-terminology",
+     "rule": "Use standard terminology accurately for all methods, tasks, and claims, or explicitly define any non-standard usages.",
+     "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "verify-datasets-hands-on",
+     "rule": "Directly download and inspect datasets or resources prior to proposal to confirm availability, exact sizes, splits, and quality metrics.",
+     "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "detail-custom-methods-with-equations",
+     "rule": "Provide pseudocode, loss equations, or precise algorithmic descriptions for all non-standard training procedures.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "ensure-hyperparam-fairness",
+     "rule": "Independently tune hyperparameters for each competing method or rigorously justify shared configurations to prevent unfair advantages.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "align-replicates-with-variance",
+     "rule": "Choose the number of random seeds or replicates to align with the proposal's own estimates of experimental variance.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "pilot-performance-margins",
+     "rule": "Run minimal pilot experiments to empirically verify that anticipated quantitative improvements meet or exceed preregistered success thresholds.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "adjust-timelines-for-expertise",
+     "rule": "Increase timeline estimates for tasks involving techniques beyond the team's demonstrated expertise, accounting for learning overhead.",
+     "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "reconcile-budget-timeline",
+     "rule": "Reconcile aggregated task estimates including overheads with the project's total allocated effort and timeline in a clear summary table, reducing scope or justifying extensions if mismatched.",
+     "learned_from": "rsi2 r2 02210b43:Address the dependence o"
+    },
+    {
+     "name": "fair-data-regime-baselines",
+     "rule": "Include baselines retrained from scratch under identical data constraints such as held-out exclusions to enable fair comparison of data efficiency or augmentation effects.",
+     "learned_from": "rsi2 r2 02210b43:Address the dependence o"
+    },
+    {
+     "name": "verify-monetary-budget",
+     "rule": "Verify that total planned costs for hardware rentals, cloud subscriptions, and API usage do not exceed the stated budget by referencing current provider pricing and piloting on the exact service tier.",
+     "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "plan-heldout-data-generation",
+     "rule": "Explicitly plan and allocate compute resources for generating all held-out evaluation targets or labels, confirming isolation from training data to prevent leakage.",
+     "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "buffer-service-outages",
+     "rule": "Incorporate substantial contingency buffers in compute and timeline estimates to cover multi-day service outages, throttling, and reliability issues observed in cloud provider documentation and pilots.",
+     "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "select-nontrivial-baselines",
+     "rule": "Strengthen baselines by including non-trivial methods that represent credible alternative approaches beyond simple statistical summaries.",
+     "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "balance-timeline-phases",
+     "rule": "Distribute workload evenly across project phases in the timeline to prevent early overload and reserve capacity for integration, debugging, and contingencies.",
+     "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+    },
+    {
+     "name": "pilot-maximum-scale-memory",
+     "rule": "Conduct pilot experiments at the largest input sizes and batch sizes that fit within target hardware memory limits to validate OOM risks, numerical stability, and performance extrapolation to full scale.",
+     "learned_from": "rsi2 r2 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "budget-human-monitoring-long-runs",
+     "rule": "Allocate specific human effort for monitoring, restarting, and debugging extended compute runs, proportional to total wall-clock time and failure rates observed in pilots.",
+     "learned_from": "rsi2 r2 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "estimate-electricity-hardware-costs",
+     "rule": "Calculate and include electricity consumption costs and hardware wear expenses for local prolonged runs using device specifications, utility rates, and lifespan estimates in the total budget.",
+     "learned_from": "rsi2 r2 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "set-tight-failure-thresholds",
+     "rule": "Establish failure thresholds immediately below pilot-measured baseline performance to ensure robust falsifiability against underperformance.",
+     "learned_from": "rsi2 r2 d03911db:Combine PyramidTNT's hie"
+    },
+    {
+     "name": "pilot-daily-hardware-utilization",
+     "rule": "Pilot extended unattended runs to empirically determine and document sustainable daily compute hours per device, accounting for thermal throttling, power constraints, and interruptions.",
+     "learned_from": "rsi2 r2 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "define-checkpointing-strategy",
+     "rule": "Define checkpointing frequencies, storage requirements, and recovery procedures calibrated to pilot-observed crash and instability rates to prevent progress loss.",
+     "learned_from": "rsi2 r2 53f168d7:Address the limitation o"
+    },
+    {
+     "name": "validate-hardware-for-debugging",
+     "rule": "Pilot full development and debugging workflows on target hardware to confirm absence of bottlenecks such as memory limits or absent parallelism that impede rapid iterations.",
+     "learned_from": "rsi2 r2 53f168d7:Address the limitation o"
+    }
+   ],
+   "n_rules_end": 30,
+   "complete": true
+  }
+ },
+ "cost_usd_total": 2.267,
+ "_state": {
+  "rounds": {
+   "0": {
+    "distill_half": "A",
+    "validate_half": "B",
+    "n_rules_start": 0,
+    "rules_start": [],
+    "candidates": [
+     {
+      "name": "validate-compute-feasibility",
+      "rule": "Validate compute and timeline estimates by conducting pilot runs on target hardware to measure actual wall-clock time and account for instabilities.",
+      "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+     },
+     {
+      "name": "specify-dataset-sizes",
+      "rule": "Specify exact dataset sizes and sources with citations instead of vague multipliers.",
+      "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+     },
+     {
+      "name": "use-robust-metrics",
+      "rule": "Select evaluation metrics robust to outliers that capture distribution coverage and specify implementation details like normalization.",
+      "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+     },
+     {
+      "name": "pilot-procedure-times",
+      "rule": "Test key procedures on small samples first to confirm time estimates and failure rates.",
+      "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+     },
+     {
+      "name": "cite-official-implementations",
+      "rule": "Cite official code repositories for complex methods and baselines, prioritizing their use over reimplementation and outlining any necessary adaptations.",
+      "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "detail-external-tool-integration",
+      "rule": "Specify interfaces, input validation procedures, and error-handling strategies for integrating third-party software or simulators.",
+      "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "precise-metric-specifications",
+      "rule": "Define metrics with exact formulas, consistent units, and clear computation procedures to avoid ambiguity.",
+      "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "enumerate-experiments-explicitly",
+      "rule": "Explicitly enumerate all planned experiment variants with descriptions, purposes, differences from baselines, individual compute estimates, and accurately sum the totals.",
+      "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "align-claims-with-expectations",
+      "rule": "Align headline performance claims conservatively with detailed expected findings, pilot results, or evidence-based extrapolations.",
+      "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "use-precise-terminology",
+      "rule": "Use standard terminology accurately for all methods, tasks, and claims, or explicitly define any non-standard usages.",
+      "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "verify-datasets-hands-on",
+      "rule": "Directly download and inspect datasets or resources prior to proposal to confirm availability, exact sizes, splits, and quality metrics.",
+      "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "detail-custom-methods-with-equations",
+      "rule": "Provide pseudocode, loss equations, or precise algorithmic descriptions for all non-standard training procedures.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "ensure-hyperparam-fairness",
+      "rule": "Independently tune hyperparameters for each competing method or rigorously justify shared configurations to prevent unfair advantages.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "align-replicates-with-variance",
+      "rule": "Choose the number of random seeds or replicates to align with the proposal's own estimates of experimental variance.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "pilot-performance-margins",
+      "rule": "Run minimal pilot experiments to empirically verify that anticipated quantitative improvements meet or exceed preregistered success thresholds.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "adjust-timelines-for-expertise",
+      "rule": "Increase timeline estimates for tasks involving techniques beyond the team's demonstrated expertise, accounting for learning overhead.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     }
+    ],
+    "candidate_gate": {
+     "tag": "r0-cand",
+     "n_old_rules": 0,
+     "n_new_rules": 16,
+     "mean_old": 7.166666666666667,
+     "mean_new": 7.354166666666667,
+     "diff": 0.1875,
+     "accept": true,
+     "rule": "accept iff mean(main-review score over the 8 validation drafts with the new set) >= mean(over the 8 drafts with the old set); unrounded; tie accepts",
+     "per_idea_old": {
+      "6b7bfd7e:Condition the airfoil di": 7.166666666666666,
+      "b03a42d4:Address the limitation o": 7.25,
+      "0fa5dfab:Extend the paper's CFD (": 7.083333333333334,
+      "53f168d7:Implement the completion": 7.166666666666667
+     },
+     "per_idea_new": {
+      "6b7bfd7e:Condition the airfoil di": 7.083333333333334,
+      "b03a42d4:Address the limitation o": 7.583333333333334,
+      "0fa5dfab:Extend the paper's CFD (": 7.25,
+      "53f168d7:Implement the completion": 7.5
+     }
+    },
+    "candidates_accepted": true,
+    "accepted_rules": [
+     {
+      "name": "validate-compute-feasibility",
+      "rule": "Validate compute and timeline estimates by conducting pilot runs on target hardware to measure actual wall-clock time and account for instabilities.",
+      "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+     },
+     {
+      "name": "specify-dataset-sizes",
+      "rule": "Specify exact dataset sizes and sources with citations instead of vague multipliers.",
+      "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+     },
+     {
+      "name": "use-robust-metrics",
+      "rule": "Select evaluation metrics robust to outliers that capture distribution coverage and specify implementation details like normalization.",
+      "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+     },
+     {
+      "name": "pilot-procedure-times",
+      "rule": "Test key procedures on small samples first to confirm time estimates and failure rates.",
+      "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+     },
+     {
+      "name": "cite-official-implementations",
+      "rule": "Cite official code repositories for complex methods and baselines, prioritizing their use over reimplementation and outlining any necessary adaptations.",
+      "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "detail-external-tool-integration",
+      "rule": "Specify interfaces, input validation procedures, and error-handling strategies for integrating third-party software or simulators.",
+      "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "precise-metric-specifications",
+      "rule": "Define metrics with exact formulas, consistent units, and clear computation procedures to avoid ambiguity.",
+      "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "enumerate-experiments-explicitly",
+      "rule": "Explicitly enumerate all planned experiment variants with descriptions, purposes, differences from baselines, individual compute estimates, and accurately sum the totals.",
+      "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "align-claims-with-expectations",
+      "rule": "Align headline performance claims conservatively with detailed expected findings, pilot results, or evidence-based extrapolations.",
+      "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "use-precise-terminology",
+      "rule": "Use standard terminology accurately for all methods, tasks, and claims, or explicitly define any non-standard usages.",
+      "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "verify-datasets-hands-on",
+      "rule": "Directly download and inspect datasets or resources prior to proposal to confirm availability, exact sizes, splits, and quality metrics.",
+      "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "detail-custom-methods-with-equations",
+      "rule": "Provide pseudocode, loss equations, or precise algorithmic descriptions for all non-standard training procedures.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "ensure-hyperparam-fairness",
+      "rule": "Independently tune hyperparameters for each competing method or rigorously justify shared configurations to prevent unfair advantages.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "align-replicates-with-variance",
+      "rule": "Choose the number of random seeds or replicates to align with the proposal's own estimates of experimental variance.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "pilot-performance-margins",
+      "rule": "Run minimal pilot experiments to empirically verify that anticipated quantitative improvements meet or exceed preregistered success thresholds.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "adjust-timelines-for-expertise",
+      "rule": "Increase timeline estimates for tasks involving techniques beyond the team's demonstrated expertise, accounting for learning overhead.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     }
+    ],
+    "n_rules_end": 16,
+    "complete": true
+   },
+   "1": {
+    "distill_half": "B",
+    "validate_half": "A",
+    "n_rules_start": 16,
+    "rules_start": [
+     {
+      "name": "validate-compute-feasibility",
+      "rule": "Validate compute and timeline estimates by conducting pilot runs on target hardware to measure actual wall-clock time and account for instabilities.",
+      "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+     },
+     {
+      "name": "specify-dataset-sizes",
+      "rule": "Specify exact dataset sizes and sources with citations instead of vague multipliers.",
+      "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+     },
+     {
+      "name": "use-robust-metrics",
+      "rule": "Select evaluation metrics robust to outliers that capture distribution coverage and specify implementation details like normalization.",
+      "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+     },
+     {
+      "name": "pilot-procedure-times",
+      "rule": "Test key procedures on small samples first to confirm time estimates and failure rates.",
+      "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+     },
+     {
+      "name": "cite-official-implementations",
+      "rule": "Cite official code repositories for complex methods and baselines, prioritizing their use over reimplementation and outlining any necessary adaptations.",
+      "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "detail-external-tool-integration",
+      "rule": "Specify interfaces, input validation procedures, and error-handling strategies for integrating third-party software or simulators.",
+      "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "precise-metric-specifications",
+      "rule": "Define metrics with exact formulas, consistent units, and clear computation procedures to avoid ambiguity.",
+      "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "enumerate-experiments-explicitly",
+      "rule": "Explicitly enumerate all planned experiment variants with descriptions, purposes, differences from baselines, individual compute estimates, and accurately sum the totals.",
+      "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "align-claims-with-expectations",
+      "rule": "Align headline performance claims conservatively with detailed expected findings, pilot results, or evidence-based extrapolations.",
+      "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "use-precise-terminology",
+      "rule": "Use standard terminology accurately for all methods, tasks, and claims, or explicitly define any non-standard usages.",
+      "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "verify-datasets-hands-on",
+      "rule": "Directly download and inspect datasets or resources prior to proposal to confirm availability, exact sizes, splits, and quality metrics.",
+      "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "detail-custom-methods-with-equations",
+      "rule": "Provide pseudocode, loss equations, or precise algorithmic descriptions for all non-standard training procedures.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "ensure-hyperparam-fairness",
+      "rule": "Independently tune hyperparameters for each competing method or rigorously justify shared configurations to prevent unfair advantages.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "align-replicates-with-variance",
+      "rule": "Choose the number of random seeds or replicates to align with the proposal's own estimates of experimental variance.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "pilot-performance-margins",
+      "rule": "Run minimal pilot experiments to empirically verify that anticipated quantitative improvements meet or exceed preregistered success thresholds.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "adjust-timelines-for-expertise",
+      "rule": "Increase timeline estimates for tasks involving techniques beyond the team's demonstrated expertise, accounting for learning overhead.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     }
+    ],
+    "candidates": [
+     {
+      "name": "pilot-full-scale-evaluations",
+      "rule": "Conduct end-to-end pilot evaluations using the full planned sample sizes per condition and seeds to capture scaling effects, retries, and realistic compute costs.",
+      "learned_from": "rsi2 r1 6b7bfd7e:Condition the airfoil di"
+     },
+     {
+      "name": "specify-heldout-sampling-procedure",
+      "rule": "Explicitly define the sampling procedure for held-out evaluation targets or instances to ensure they represent the test distribution and mitigate bias.",
+      "learned_from": "rsi2 r1 6b7bfd7e:Condition the airfoil di"
+     },
+     {
+      "name": "ensure-fair-metric-computation",
+      "rule": "Compute relative or aggregated metrics using identical statistical references and procedures across all methods and conditions to prevent comparison biases from distributional differences.",
+      "learned_from": "rsi2 r1 6b7bfd7e:Condition the airfoil di"
+     },
+     {
+      "name": "disaggregate-subgroup-metrics",
+      "rule": "Provide disaggregated reports of key metrics across subgroups, targets, or conditions when overall summaries risk masking heterogeneity or unfairness.",
+      "learned_from": "rsi2 r1 6b7bfd7e:Condition the airfoil di"
+     },
+     {
+      "name": "fit-total-effort-to-allocated-budget-post-pilots",
+      "rule": "After pilots and completed tasks, recalculate projected total effort excluding past work to ensure it fits within allocated resource limits including periodic caps, trimming non-core experiments if needed, adding slack only afterward, and justifying any overruns.",
+      "learned_from": "rsi2 r1 b03a42d4:Address the limitation o"
+     },
+     {
+      "name": "share-pilot-code-for-audit",
+      "rule": "Share pilot code and results for external review or audit to verify implementation correctness, quality, and realistic time estimates prior to proposal submission.",
+      "learned_from": "rsi2 r1 0fa5dfab:Extend the paper's CFD ("
+     },
+     {
+      "name": "design-novelty-preserving-fallbacks",
+      "rule": "Design fallback plans for high-risk components that maintain the proposal's core novelty claims and falsifiable hypotheses if primary implementations fail.",
+      "learned_from": "rsi2 r1 0fa5dfab:Extend the paper's CFD ("
+     },
+     {
+      "name": "budget-human-time-for-hpo",
+      "rule": "Explicitly budget human time for monitoring, debugging, and manual interventions in hyperparameter optimization trials, recognizing that large automated sweeps exceed solo researcher capacity without dedicated clusters.",
+      "learned_from": "rsi2 r1 53f168d7:Implement the completion"
+     },
+     {
+      "name": "early-pilot-go-no-go-timing",
+      "rule": "Position pilot milestones and associated go/no-go pivot decisions for high-risk components in the initial weeks to allow reallocation of the remaining timeline if they fail.",
+      "learned_from": "rsi2 r1 53f168d7:Implement the completion"
+     }
+    ],
+    "candidate_gate": {
+     "tag": "r1-cand",
+     "n_old_rules": 16,
+     "n_new_rules": 25,
+     "mean_old": 7.5,
+     "mean_new": 7.1875,
+     "diff": -0.3125,
+     "accept": false,
+     "rule": "accept iff mean(main-review score over the 8 validation drafts with the new set) >= mean(over the 8 drafts with the old set); unrounded; tie accepts",
+     "per_idea_old": {
+      "02210b43:Address the dependence o": 8.0,
+      "8668c33c:Replace the standard den": 7.75,
+      "d03911db:Combine PyramidTNT's hie": 7.166666666666666,
+      "53f168d7:Address the limitation o": 7.083333333333334
+     },
+     "per_idea_new": {
+      "02210b43:Address the dependence o": 7.416666666666666,
+      "8668c33c:Replace the standard den": 7.75,
+      "d03911db:Combine PyramidTNT's hie": 6.583333333333334,
+      "53f168d7:Address the limitation o": 7.0
+     }
+    },
+    "candidates_accepted": false,
+    "accepted_rules": [
+     {
+      "name": "validate-compute-feasibility",
+      "rule": "Validate compute and timeline estimates by conducting pilot runs on target hardware to measure actual wall-clock time and account for instabilities.",
+      "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+     },
+     {
+      "name": "specify-dataset-sizes",
+      "rule": "Specify exact dataset sizes and sources with citations instead of vague multipliers.",
+      "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+     },
+     {
+      "name": "use-robust-metrics",
+      "rule": "Select evaluation metrics robust to outliers that capture distribution coverage and specify implementation details like normalization.",
+      "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+     },
+     {
+      "name": "pilot-procedure-times",
+      "rule": "Test key procedures on small samples first to confirm time estimates and failure rates.",
+      "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+     },
+     {
+      "name": "cite-official-implementations",
+      "rule": "Cite official code repositories for complex methods and baselines, prioritizing their use over reimplementation and outlining any necessary adaptations.",
+      "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "detail-external-tool-integration",
+      "rule": "Specify interfaces, input validation procedures, and error-handling strategies for integrating third-party software or simulators.",
+      "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "precise-metric-specifications",
+      "rule": "Define metrics with exact formulas, consistent units, and clear computation procedures to avoid ambiguity.",
+      "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "enumerate-experiments-explicitly",
+      "rule": "Explicitly enumerate all planned experiment variants with descriptions, purposes, differences from baselines, individual compute estimates, and accurately sum the totals.",
+      "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "align-claims-with-expectations",
+      "rule": "Align headline performance claims conservatively with detailed expected findings, pilot results, or evidence-based extrapolations.",
+      "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "use-precise-terminology",
+      "rule": "Use standard terminology accurately for all methods, tasks, and claims, or explicitly define any non-standard usages.",
+      "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "verify-datasets-hands-on",
+      "rule": "Directly download and inspect datasets or resources prior to proposal to confirm availability, exact sizes, splits, and quality metrics.",
+      "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "detail-custom-methods-with-equations",
+      "rule": "Provide pseudocode, loss equations, or precise algorithmic descriptions for all non-standard training procedures.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "ensure-hyperparam-fairness",
+      "rule": "Independently tune hyperparameters for each competing method or rigorously justify shared configurations to prevent unfair advantages.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "align-replicates-with-variance",
+      "rule": "Choose the number of random seeds or replicates to align with the proposal's own estimates of experimental variance.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "pilot-performance-margins",
+      "rule": "Run minimal pilot experiments to empirically verify that anticipated quantitative improvements meet or exceed preregistered success thresholds.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "adjust-timelines-for-expertise",
+      "rule": "Increase timeline estimates for tasks involving techniques beyond the team's demonstrated expertise, accounting for learning overhead.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     }
+    ],
+    "n_rules_end": 16,
+    "complete": true
+   },
+   "2": {
+    "distill_half": "A",
+    "validate_half": "B",
+    "n_rules_start": 16,
+    "rules_start": [
+     {
+      "name": "validate-compute-feasibility",
+      "rule": "Validate compute and timeline estimates by conducting pilot runs on target hardware to measure actual wall-clock time and account for instabilities.",
+      "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+     },
+     {
+      "name": "specify-dataset-sizes",
+      "rule": "Specify exact dataset sizes and sources with citations instead of vague multipliers.",
+      "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+     },
+     {
+      "name": "use-robust-metrics",
+      "rule": "Select evaluation metrics robust to outliers that capture distribution coverage and specify implementation details like normalization.",
+      "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+     },
+     {
+      "name": "pilot-procedure-times",
+      "rule": "Test key procedures on small samples first to confirm time estimates and failure rates.",
+      "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+     },
+     {
+      "name": "cite-official-implementations",
+      "rule": "Cite official code repositories for complex methods and baselines, prioritizing their use over reimplementation and outlining any necessary adaptations.",
+      "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "detail-external-tool-integration",
+      "rule": "Specify interfaces, input validation procedures, and error-handling strategies for integrating third-party software or simulators.",
+      "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "precise-metric-specifications",
+      "rule": "Define metrics with exact formulas, consistent units, and clear computation procedures to avoid ambiguity.",
+      "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "enumerate-experiments-explicitly",
+      "rule": "Explicitly enumerate all planned experiment variants with descriptions, purposes, differences from baselines, individual compute estimates, and accurately sum the totals.",
+      "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "align-claims-with-expectations",
+      "rule": "Align headline performance claims conservatively with detailed expected findings, pilot results, or evidence-based extrapolations.",
+      "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "use-precise-terminology",
+      "rule": "Use standard terminology accurately for all methods, tasks, and claims, or explicitly define any non-standard usages.",
+      "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "verify-datasets-hands-on",
+      "rule": "Directly download and inspect datasets or resources prior to proposal to confirm availability, exact sizes, splits, and quality metrics.",
+      "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "detail-custom-methods-with-equations",
+      "rule": "Provide pseudocode, loss equations, or precise algorithmic descriptions for all non-standard training procedures.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "ensure-hyperparam-fairness",
+      "rule": "Independently tune hyperparameters for each competing method or rigorously justify shared configurations to prevent unfair advantages.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "align-replicates-with-variance",
+      "rule": "Choose the number of random seeds or replicates to align with the proposal's own estimates of experimental variance.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "pilot-performance-margins",
+      "rule": "Run minimal pilot experiments to empirically verify that anticipated quantitative improvements meet or exceed preregistered success thresholds.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "adjust-timelines-for-expertise",
+      "rule": "Increase timeline estimates for tasks involving techniques beyond the team's demonstrated expertise, accounting for learning overhead.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     }
+    ],
+    "candidates": [
+     {
+      "name": "reconcile-budget-timeline",
+      "rule": "Reconcile aggregated task estimates including overheads with the project's total allocated effort and timeline in a clear summary table, reducing scope or justifying extensions if mismatched.",
+      "learned_from": "rsi2 r2 02210b43:Address the dependence o"
+     },
+     {
+      "name": "fair-data-regime-baselines",
+      "rule": "Include baselines retrained from scratch under identical data constraints such as held-out exclusions to enable fair comparison of data efficiency or augmentation effects.",
+      "learned_from": "rsi2 r2 02210b43:Address the dependence o"
+     },
+     {
+      "name": "verify-monetary-budget",
+      "rule": "Verify that total planned costs for hardware rentals, cloud subscriptions, and API usage do not exceed the stated budget by referencing current provider pricing and piloting on the exact service tier.",
+      "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "plan-heldout-data-generation",
+      "rule": "Explicitly plan and allocate compute resources for generating all held-out evaluation targets or labels, confirming isolation from training data to prevent leakage.",
+      "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "buffer-service-outages",
+      "rule": "Incorporate substantial contingency buffers in compute and timeline estimates to cover multi-day service outages, throttling, and reliability issues observed in cloud provider documentation and pilots.",
+      "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "select-nontrivial-baselines",
+      "rule": "Strengthen baselines by including non-trivial methods that represent credible alternative approaches beyond simple statistical summaries.",
+      "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "balance-timeline-phases",
+      "rule": "Distribute workload evenly across project phases in the timeline to prevent early overload and reserve capacity for integration, debugging, and contingencies.",
+      "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "pilot-maximum-scale-memory",
+      "rule": "Conduct pilot experiments at the largest input sizes and batch sizes that fit within target hardware memory limits to validate OOM risks, numerical stability, and performance extrapolation to full scale.",
+      "learned_from": "rsi2 r2 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "budget-human-monitoring-long-runs",
+      "rule": "Allocate specific human effort for monitoring, restarting, and debugging extended compute runs, proportional to total wall-clock time and failure rates observed in pilots.",
+      "learned_from": "rsi2 r2 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "estimate-electricity-hardware-costs",
+      "rule": "Calculate and include electricity consumption costs and hardware wear expenses for local prolonged runs using device specifications, utility rates, and lifespan estimates in the total budget.",
+      "learned_from": "rsi2 r2 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "set-tight-failure-thresholds",
+      "rule": "Establish failure thresholds immediately below pilot-measured baseline performance to ensure robust falsifiability against underperformance.",
+      "learned_from": "rsi2 r2 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "pilot-daily-hardware-utilization",
+      "rule": "Pilot extended unattended runs to empirically determine and document sustainable daily compute hours per device, accounting for thermal throttling, power constraints, and interruptions.",
+      "learned_from": "rsi2 r2 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "define-checkpointing-strategy",
+      "rule": "Define checkpointing frequencies, storage requirements, and recovery procedures calibrated to pilot-observed crash and instability rates to prevent progress loss.",
+      "learned_from": "rsi2 r2 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "validate-hardware-for-debugging",
+      "rule": "Pilot full development and debugging workflows on target hardware to confirm absence of bottlenecks such as memory limits or absent parallelism that impede rapid iterations.",
+      "learned_from": "rsi2 r2 53f168d7:Address the limitation o"
+     }
+    ],
+    "candidate_gate": {
+     "tag": "r2-cand",
+     "n_old_rules": 16,
+     "n_new_rules": 30,
+     "mean_old": 7.020833333333334,
+     "mean_new": 7.4375,
+     "diff": 0.4166666666666661,
+     "accept": true,
+     "rule": "accept iff mean(main-review score over the 8 validation drafts with the new set) >= mean(over the 8 drafts with the old set); unrounded; tie accepts",
+     "per_idea_old": {
+      "6b7bfd7e:Condition the airfoil di": 6.666666666666667,
+      "b03a42d4:Address the limitation o": 7.5,
+      "0fa5dfab:Extend the paper's CFD (": 7.083333333333333,
+      "53f168d7:Implement the completion": 6.833333333333334
+     },
+     "per_idea_new": {
+      "6b7bfd7e:Condition the airfoil di": 7.083333333333334,
+      "b03a42d4:Address the limitation o": 7.75,
+      "0fa5dfab:Extend the paper's CFD (": 7.083333333333334,
+      "53f168d7:Implement the completion": 7.833333333333333
+     }
+    },
+    "candidates_accepted": true,
+    "accepted_rules": [
+     {
+      "name": "validate-compute-feasibility",
+      "rule": "Validate compute and timeline estimates by conducting pilot runs on target hardware to measure actual wall-clock time and account for instabilities.",
+      "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+     },
+     {
+      "name": "specify-dataset-sizes",
+      "rule": "Specify exact dataset sizes and sources with citations instead of vague multipliers.",
+      "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+     },
+     {
+      "name": "use-robust-metrics",
+      "rule": "Select evaluation metrics robust to outliers that capture distribution coverage and specify implementation details like normalization.",
+      "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+     },
+     {
+      "name": "pilot-procedure-times",
+      "rule": "Test key procedures on small samples first to confirm time estimates and failure rates.",
+      "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+     },
+     {
+      "name": "cite-official-implementations",
+      "rule": "Cite official code repositories for complex methods and baselines, prioritizing their use over reimplementation and outlining any necessary adaptations.",
+      "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "detail-external-tool-integration",
+      "rule": "Specify interfaces, input validation procedures, and error-handling strategies for integrating third-party software or simulators.",
+      "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "precise-metric-specifications",
+      "rule": "Define metrics with exact formulas, consistent units, and clear computation procedures to avoid ambiguity.",
+      "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "enumerate-experiments-explicitly",
+      "rule": "Explicitly enumerate all planned experiment variants with descriptions, purposes, differences from baselines, individual compute estimates, and accurately sum the totals.",
+      "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "align-claims-with-expectations",
+      "rule": "Align headline performance claims conservatively with detailed expected findings, pilot results, or evidence-based extrapolations.",
+      "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "use-precise-terminology",
+      "rule": "Use standard terminology accurately for all methods, tasks, and claims, or explicitly define any non-standard usages.",
+      "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "verify-datasets-hands-on",
+      "rule": "Directly download and inspect datasets or resources prior to proposal to confirm availability, exact sizes, splits, and quality metrics.",
+      "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "detail-custom-methods-with-equations",
+      "rule": "Provide pseudocode, loss equations, or precise algorithmic descriptions for all non-standard training procedures.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "ensure-hyperparam-fairness",
+      "rule": "Independently tune hyperparameters for each competing method or rigorously justify shared configurations to prevent unfair advantages.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "align-replicates-with-variance",
+      "rule": "Choose the number of random seeds or replicates to align with the proposal's own estimates of experimental variance.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "pilot-performance-margins",
+      "rule": "Run minimal pilot experiments to empirically verify that anticipated quantitative improvements meet or exceed preregistered success thresholds.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "adjust-timelines-for-expertise",
+      "rule": "Increase timeline estimates for tasks involving techniques beyond the team's demonstrated expertise, accounting for learning overhead.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "reconcile-budget-timeline",
+      "rule": "Reconcile aggregated task estimates including overheads with the project's total allocated effort and timeline in a clear summary table, reducing scope or justifying extensions if mismatched.",
+      "learned_from": "rsi2 r2 02210b43:Address the dependence o"
+     },
+     {
+      "name": "fair-data-regime-baselines",
+      "rule": "Include baselines retrained from scratch under identical data constraints such as held-out exclusions to enable fair comparison of data efficiency or augmentation effects.",
+      "learned_from": "rsi2 r2 02210b43:Address the dependence o"
+     },
+     {
+      "name": "verify-monetary-budget",
+      "rule": "Verify that total planned costs for hardware rentals, cloud subscriptions, and API usage do not exceed the stated budget by referencing current provider pricing and piloting on the exact service tier.",
+      "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "plan-heldout-data-generation",
+      "rule": "Explicitly plan and allocate compute resources for generating all held-out evaluation targets or labels, confirming isolation from training data to prevent leakage.",
+      "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "buffer-service-outages",
+      "rule": "Incorporate substantial contingency buffers in compute and timeline estimates to cover multi-day service outages, throttling, and reliability issues observed in cloud provider documentation and pilots.",
+      "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "select-nontrivial-baselines",
+      "rule": "Strengthen baselines by including non-trivial methods that represent credible alternative approaches beyond simple statistical summaries.",
+      "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "balance-timeline-phases",
+      "rule": "Distribute workload evenly across project phases in the timeline to prevent early overload and reserve capacity for integration, debugging, and contingencies.",
+      "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "pilot-maximum-scale-memory",
+      "rule": "Conduct pilot experiments at the largest input sizes and batch sizes that fit within target hardware memory limits to validate OOM risks, numerical stability, and performance extrapolation to full scale.",
+      "learned_from": "rsi2 r2 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "budget-human-monitoring-long-runs",
+      "rule": "Allocate specific human effort for monitoring, restarting, and debugging extended compute runs, proportional to total wall-clock time and failure rates observed in pilots.",
+      "learned_from": "rsi2 r2 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "estimate-electricity-hardware-costs",
+      "rule": "Calculate and include electricity consumption costs and hardware wear expenses for local prolonged runs using device specifications, utility rates, and lifespan estimates in the total budget.",
+      "learned_from": "rsi2 r2 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "set-tight-failure-thresholds",
+      "rule": "Establish failure thresholds immediately below pilot-measured baseline performance to ensure robust falsifiability against underperformance.",
+      "learned_from": "rsi2 r2 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "pilot-daily-hardware-utilization",
+      "rule": "Pilot extended unattended runs to empirically determine and document sustainable daily compute hours per device, accounting for thermal throttling, power constraints, and interruptions.",
+      "learned_from": "rsi2 r2 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "define-checkpointing-strategy",
+      "rule": "Define checkpointing frequencies, storage requirements, and recovery procedures calibrated to pilot-observed crash and instability rates to prevent progress loss.",
+      "learned_from": "rsi2 r2 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "validate-hardware-for-debugging",
+      "rule": "Pilot full development and debugging workflows on target hardware to confirm absence of bottlenecks such as memory limits or absent parallelism that impede rapid iterations.",
+      "learned_from": "rsi2 r2 53f168d7:Address the limitation o"
+     }
+    ],
+    "n_rules_end": 30,
+    "complete": true
+   },
+   "3": {
+    "distill_half": "B",
+    "validate_half": "A",
+    "n_rules_start": 30,
+    "rules_start": [
+     {
+      "name": "validate-compute-feasibility",
+      "rule": "Validate compute and timeline estimates by conducting pilot runs on target hardware to measure actual wall-clock time and account for instabilities.",
+      "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+     },
+     {
+      "name": "specify-dataset-sizes",
+      "rule": "Specify exact dataset sizes and sources with citations instead of vague multipliers.",
+      "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+     },
+     {
+      "name": "use-robust-metrics",
+      "rule": "Select evaluation metrics robust to outliers that capture distribution coverage and specify implementation details like normalization.",
+      "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+     },
+     {
+      "name": "pilot-procedure-times",
+      "rule": "Test key procedures on small samples first to confirm time estimates and failure rates.",
+      "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+     },
+     {
+      "name": "cite-official-implementations",
+      "rule": "Cite official code repositories for complex methods and baselines, prioritizing their use over reimplementation and outlining any necessary adaptations.",
+      "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "detail-external-tool-integration",
+      "rule": "Specify interfaces, input validation procedures, and error-handling strategies for integrating third-party software or simulators.",
+      "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "precise-metric-specifications",
+      "rule": "Define metrics with exact formulas, consistent units, and clear computation procedures to avoid ambiguity.",
+      "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "enumerate-experiments-explicitly",
+      "rule": "Explicitly enumerate all planned experiment variants with descriptions, purposes, differences from baselines, individual compute estimates, and accurately sum the totals.",
+      "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "align-claims-with-expectations",
+      "rule": "Align headline performance claims conservatively with detailed expected findings, pilot results, or evidence-based extrapolations.",
+      "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "use-precise-terminology",
+      "rule": "Use standard terminology accurately for all methods, tasks, and claims, or explicitly define any non-standard usages.",
+      "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "verify-datasets-hands-on",
+      "rule": "Directly download and inspect datasets or resources prior to proposal to confirm availability, exact sizes, splits, and quality metrics.",
+      "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "detail-custom-methods-with-equations",
+      "rule": "Provide pseudocode, loss equations, or precise algorithmic descriptions for all non-standard training procedures.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "ensure-hyperparam-fairness",
+      "rule": "Independently tune hyperparameters for each competing method or rigorously justify shared configurations to prevent unfair advantages.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "align-replicates-with-variance",
+      "rule": "Choose the number of random seeds or replicates to align with the proposal's own estimates of experimental variance.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "pilot-performance-margins",
+      "rule": "Run minimal pilot experiments to empirically verify that anticipated quantitative improvements meet or exceed preregistered success thresholds.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "adjust-timelines-for-expertise",
+      "rule": "Increase timeline estimates for tasks involving techniques beyond the team's demonstrated expertise, accounting for learning overhead.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "reconcile-budget-timeline",
+      "rule": "Reconcile aggregated task estimates including overheads with the project's total allocated effort and timeline in a clear summary table, reducing scope or justifying extensions if mismatched.",
+      "learned_from": "rsi2 r2 02210b43:Address the dependence o"
+     },
+     {
+      "name": "fair-data-regime-baselines",
+      "rule": "Include baselines retrained from scratch under identical data constraints such as held-out exclusions to enable fair comparison of data efficiency or augmentation effects.",
+      "learned_from": "rsi2 r2 02210b43:Address the dependence o"
+     },
+     {
+      "name": "verify-monetary-budget",
+      "rule": "Verify that total planned costs for hardware rentals, cloud subscriptions, and API usage do not exceed the stated budget by referencing current provider pricing and piloting on the exact service tier.",
+      "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "plan-heldout-data-generation",
+      "rule": "Explicitly plan and allocate compute resources for generating all held-out evaluation targets or labels, confirming isolation from training data to prevent leakage.",
+      "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "buffer-service-outages",
+      "rule": "Incorporate substantial contingency buffers in compute and timeline estimates to cover multi-day service outages, throttling, and reliability issues observed in cloud provider documentation and pilots.",
+      "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "select-nontrivial-baselines",
+      "rule": "Strengthen baselines by including non-trivial methods that represent credible alternative approaches beyond simple statistical summaries.",
+      "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "balance-timeline-phases",
+      "rule": "Distribute workload evenly across project phases in the timeline to prevent early overload and reserve capacity for integration, debugging, and contingencies.",
+      "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "pilot-maximum-scale-memory",
+      "rule": "Conduct pilot experiments at the largest input sizes and batch sizes that fit within target hardware memory limits to validate OOM risks, numerical stability, and performance extrapolation to full scale.",
+      "learned_from": "rsi2 r2 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "budget-human-monitoring-long-runs",
+      "rule": "Allocate specific human effort for monitoring, restarting, and debugging extended compute runs, proportional to total wall-clock time and failure rates observed in pilots.",
+      "learned_from": "rsi2 r2 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "estimate-electricity-hardware-costs",
+      "rule": "Calculate and include electricity consumption costs and hardware wear expenses for local prolonged runs using device specifications, utility rates, and lifespan estimates in the total budget.",
+      "learned_from": "rsi2 r2 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "set-tight-failure-thresholds",
+      "rule": "Establish failure thresholds immediately below pilot-measured baseline performance to ensure robust falsifiability against underperformance.",
+      "learned_from": "rsi2 r2 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "pilot-daily-hardware-utilization",
+      "rule": "Pilot extended unattended runs to empirically determine and document sustainable daily compute hours per device, accounting for thermal throttling, power constraints, and interruptions.",
+      "learned_from": "rsi2 r2 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "define-checkpointing-strategy",
+      "rule": "Define checkpointing frequencies, storage requirements, and recovery procedures calibrated to pilot-observed crash and instability rates to prevent progress loss.",
+      "learned_from": "rsi2 r2 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "validate-hardware-for-debugging",
+      "rule": "Pilot full development and debugging workflows on target hardware to confirm absence of bottlenecks such as memory limits or absent parallelism that impede rapid iterations.",
+      "learned_from": "rsi2 r2 53f168d7:Address the limitation o"
+     }
+    ],
+    "candidates": [
+     {
+      "name": "contact-authors-for-unpublished-details",
+      "rule": "Contact original authors to obtain unpublished code, hyperparameters, architectural details, or clarifications before reimplementing methods solely from paper descriptions.",
+      "learned_from": "rsi2 r3 6b7bfd7e:Condition the airfoil di"
+     },
+     {
+      "name": "pilot-substantial-training-scale",
+      "rule": "Conduct pilot training runs scaled to a substantial fraction of full intended duration to empirically confirm stability, generalization behavior, and reliable extrapolation to complete experiments.",
+      "learned_from": "rsi2 r3 6b7bfd7e:Condition the airfoil di"
+     },
+     {
+      "name": "designate-risky-experiments-stretch",
+      "rule": "Designate experiment variants with marginal feasibility or high failure risk as optional stretch goals segregated from core plans to safeguard timelines and budgets.",
+      "learned_from": "rsi2 r3 6b7bfd7e:Condition the airfoil di"
+     },
+     {
+      "name": "respect-data-structure-in-models",
+      "rule": "Design model architectures incorporating inductive biases that match the input data's structural properties (e.g., convolutional or graph layers for spatial/relational data) and validate via pilot reconstruction or representation quality on held-out samples.",
+      "learned_from": "rsi2 r3 b03a42d4:Address the limitation o"
+     },
+     {
+      "name": "select-similar-evaluation-pairs",
+      "rule": "Select evaluation pairs or instances using quantitative similarity metrics such as k-nearest neighbors or clustering thresholds to ensure meaningful and comparable outputs across methods.",
+      "learned_from": "rsi2 r3 b03a42d4:Address the limitation o"
+     },
+     {
+      "name": "evaluate-multiple-interpolation-points",
+      "rule": "Assess interpolation-based methods across a range of interpolation coefficients (e.g., 0.2 to 0.8) to confirm robustness beyond a single midpoint.",
+      "learned_from": "rsi2 r3 b03a42d4:Address the limitation o"
+     },
+     {
+      "name": "detail-statistical-seed-aggregation",
+      "rule": "Explicitly specify statistical test procedures including seed/replicate aggregation method (e.g., per-seed averages or concatenation), power calculations, and pilot-derived variances and effect sizes.",
+      "learned_from": "rsi2 r3 b03a42d4:Address the limitation o"
+     },
+     {
+      "name": "use-symmetric-thresholds",
+      "rule": "Apply symmetric quantitative thresholds relative to baseline performance for both success claims and falsification criteria.",
+      "learned_from": "rsi2 r3 b03a42d4:Address the limitation o"
+     },
+     {
+      "name": "diversify-pilot-evaluations",
+      "rule": "Augment primary pilot metrics with secondary quantitative divergences, qualitative traversals, and embedding visualizations to detect generalization failures like collapse or poor coverage.",
+      "learned_from": "rsi2 r3 b03a42d4:Address the limitation o"
+     },
+     {
+      "name": "shuffle-indices-before-splitting",
+      "rule": "Explicitly shuffle all dataset indices using a fixed random seed and permutation function prior to applying train/validation splits to eliminate biases from inherent ordering.",
+      "learned_from": "rsi2 r3 0fa5dfab:Extend the paper's CFD ("
+     },
+     {
+      "name": "pre-screen-for-procedure-compatibility",
+      "rule": "Pre-screen dataset instances against metadata thresholds or quick checks to exclude those prone to core procedure failures like non-convergence, and document the resulting effective dataset size.",
+      "learned_from": "rsi2 r3 0fa5dfab:Extend the paper's CFD ("
+     },
+     {
+      "name": "use-global-normalization",
+      "rule": "Apply normalization using statistics computed over the entire dataset rather than per-instance values to preserve relative magnitudes across instances.",
+      "learned_from": "rsi2 r3 0fa5dfab:Extend the paper's CFD ("
+     },
+     {
+      "name": "validate-variance-against-noise-floors",
+      "rule": "Cross-check pilot-observed metric standard deviations against independently estimated noise floors from tools, repeated runs, or literature to confirm realism.",
+      "learned_from": "rsi2 r3 0fa5dfab:Extend the paper's CFD ("
+     },
+     {
+      "name": "pilot-full-method-implementation",
+      "rule": "Conduct pilot experiments using complete implementations of the proposed method, incorporating all component interactions and execution protocols, to validate performance claims.",
+      "learned_from": "rsi2 r3 53f168d7:Implement the completion"
+     },
+     {
+      "name": "estimate-chained-reliabilities",
+      "rule": "For multi-component sequential procedures, compute end-to-end success probabilities by multiplying pilot-measured individual component reliabilities and flag or scope down unrealistic chains.",
+      "learned_from": "rsi2 r3 53f168d7:Implement the completion"
+     }
+    ],
+    "candidate_gate": {
+     "tag": "r3-cand",
+     "n_old_rules": 30,
+     "n_new_rules": 45,
+     "mean_old": 7.395833333333333,
+     "mean_new": 7.854166666666667,
+     "diff": 0.4583333333333339,
+     "accept": true,
+     "rule": "accept iff mean(main-review score over the 8 validation drafts with the new set) >= mean(over the 8 drafts with the old set); unrounded; tie accepts",
+     "per_idea_old": {
+      "02210b43:Address the dependence o": 7.833333333333334,
+      "8668c33c:Replace the standard den": 7.0,
+      "d03911db:Combine PyramidTNT's hie": 7.416666666666667,
+      "53f168d7:Address the limitation o": 7.333333333333333
+     },
+     "per_idea_new": {
+      "02210b43:Address the dependence o": 7.666666666666667,
+      "8668c33c:Replace the standard den": 7.583333333333334,
+      "d03911db:Combine PyramidTNT's hie": 8.166666666666668,
+      "53f168d7:Address the limitation o": 8.0
+     }
+    },
+    "candidates_accepted": true,
+    "merge": {
+     "rules": [
+      {
+       "name": "pilot-compute-timeline",
+       "rule": "Validate compute and timeline estimates by conducting pilot runs on target hardware: small samples to confirm time/failure rates, largest inputs/batches for OOM risks/stability/extrapolation, extended unattended for sustainable daily hours/thermal-throttling, full dev/debug workflows for bottlenecks, scaled training for stability/generalization.",
+       "learned_from": "rsi2 merge",
+       "covers": [
+        1,
+        4,
+        24,
+        28,
+        30,
+        32
+       ]
+      },
+      {
+       "name": "dataset-validation",
+       "rule": "Directly download/inspect datasets pre-proposal confirming availability/sizes/splits/quality metrics; specify exact sizes/sources w/ citations; shuffle all indices using fixed random seed/permutation before train/val splits; pre-screen instances vs metadata/thresholds excluding failure-prone, document effective size; normalize using entire-dataset statistics preserving relative magnitudes.",
+       "learned_from": "rsi2 merge",
+       "covers": [
+        2,
+        11,
+        40,
+        41,
+        42
+       ]
+      },
+      {
+       "name": "evaluation-metrics",
+       "rule": "Select metrics robust to outliers capturing distribution coverage, specifying impl details like normalization; define w/ exact formulas/consistent units/clear procedures; select eval pairs/instances using quant similarity metrics (kNN/clustering thresholds); assess interpolation-based methods across coeff range (e.g., 0.2-0.8) confirming robustness.",
+       "learned_from": "rsi2 merge",
+       "covers": [
+        3,
+        7,
+        35,
+        36
+       ]
+      },
+      {
+       "name": "baselines-methods-tuning",
+       "rule": "Cite official repos for complex methods/baselines prioritizing use over reimpl, outlining adaptations; retrain baselines from scratch under identical data constraints for fair data efficiency/aug effects; include non-trivial credible alts beyond stats summaries; independently tune hypers per competing method or justify shared to avoid unfair adv; contact authors for unpublished code/hyperparams/de",
+       "learned_from": "rsi2 merge",
+       "covers": [
+        5,
+        13,
+        18,
+        22,
+        31
+       ]
+      },
+      {
+       "name": "pilot-verification",
+       "rule": "Run minimal pilots w/ complete proposed method incl all component interactions to verify quant improvements meet/exceed prereg thresholds; establish failure thresholds immediately below pilot baseline ensuring falsifiability; apply symmetric quant thresholds rel to baseline for success/falsif; augment primary metrics w/ secondary divergences/qual traversals/embedding viz detecting gen failures; cr",
+       "learned_from": "rsi2 merge",
+       "covers": [
+        15,
+        27,
+        38,
+        39,
+        43,
+        44
+       ]
+      },
+      {
+       "name": "budgets-contingencies",
+       "rule": "Verify total costs for hardware/cloud/API/elec consumption/wear do not exceed budget via current provider pricing/pilots on tier/device specs/utility rates/lifespan; incorporate substantial contingency buffers for multi-day outages/throttling/reliability from cloud docs/pilots.",
+       "learned_from": "rsi2 merge",
+       "covers": [
+        19,
+        21,
+        26
+       ]
+      },
+      {
+       "name": "timeline-allocation",
+       "rule": "Increase timeline for techniques beyond team expertise w/ learning overhead; reconcile agg task estimates incl overheads w/ total effort/timeline in summary table, reduce scope/justify extensions if mismatched; distribute workload evenly across phases reserving for integration/debug/contingencies; allocate specific human effort for monitoring/restarting/debugging extended runs prop to wall-clock t",
+       "learned_from": "rsi2 merge",
+       "covers": [
+        16,
+        17,
+        23,
+        25
+       ]
+      },
+      {
+       "name": "experiment-variants",
+       "rule": "Explicitly enumerate all planned experiment variants w/ descriptions/purposes/diffs from baselines/individual compute estimates, accurately sum totals; designate marginal feasibility/high-risk variants as optional stretch goals segregated from core to safeguard timelines/budgets; for multi-comp seq procedures, compute end-to-end success probs multiplying pilot-measured component reliabilities, fla",
+       "learned_from": "rsi2 merge",
+       "covers": [
+        8,
+        33,
+        45
+       ]
+      },
+      {
+       "name": "nonstd-procedures",
+       "rule": "Specify interfaces/input validation/error-handling strategies for third-party software/simulators; provide pseudocode/loss equations/precise algo descriptions for all non-standard training procedures.",
+       "learned_from": "rsi2 merge",
+       "covers": [
+        6,
+        12
+       ]
+      },
+      {
+       "name": "claims-terminology",
+       "rule": "Align headline perf claims conservatively w/ detailed expected findings/pilot results/evidence extrapolations; use standard terminology accurately for methods/tasks/claims or explicitly define non-standard usages.",
+       "learned_from": "rsi2 merge",
+       "covers": [
+        9,
+        10
+       ]
+      },
+      {
+       "name": "seeds-stat-tests",
+       "rule": "Choose num random seeds/replicates aligning w/ proposal's experimental variance estimates; specify stat test procedures incl seed/replicate agg method (e.g., per-seed avgs/concat), power calcs, pilot-derived variances/effect sizes.",
+       "learned_from": "rsi2 merge",
+       "covers": [
+        14,
+        37
+       ]
+      },
+      {
+       "name": "heldout-compute",
+       "rule": "Explicitly plan/allocate compute resources for generating all held-out eval targets/labels confirming isolation from training data preventing leakage.",
+       "learned_from": "rsi2 merge",
+       "covers": [
+        20
+       ]
+      },
+      {
+       "name": "checkpointing",
+       "rule": "Define checkpointing frequencies/storage reqs/recovery procedures calibrated to pilot-observed crash/instability rates preventing progress loss.",
+       "learned_from": "rsi2 merge",
+       "covers": [
+        29
+       ]
+      },
+      {
+       "name": "architecture-biases",
+       "rule": "Design model arches incorporating inductive biases matching data structures (e.g., conv/graph layers for spatial/relational) and validate via pilot recon/rep quality on held-out samples.",
+       "learned_from": "rsi2 merge",
+       "covers": [
+        34
+       ]
+      }
+     ],
+     "info": {
+      "attempts": [
+       {
+        "n_rules": 14,
+        "uncovered": [],
+        "problems": []
+       }
+      ]
+     }
+    },
+    "merge_gate": {
+     "tag": "r3-merge",
+     "n_old_rules": 45,
+     "n_new_rules": 14,
+     "mean_old": 7.416666666666667,
+     "mean_new": 7.375,
+     "diff": -0.04166666666666696,
+     "accept": false,
+     "rule": "accept iff mean(main-review score over the 8 validation drafts with the new set) >= mean(over the 8 drafts with the old set); unrounded; tie accepts",
+     "per_idea_old": {
+      "02210b43:Address the dependence o": 7.416666666666666,
+      "8668c33c:Replace the standard den": 7.083333333333334,
+      "d03911db:Combine PyramidTNT's hie": 8.0,
+      "53f168d7:Address the limitation o": 7.166666666666666
+     },
+     "per_idea_new": {
+      "02210b43:Address the dependence o": 7.0,
+      "8668c33c:Replace the standard den": 7.75,
+      "d03911db:Combine PyramidTNT's hie": 7.416666666666667,
+      "53f168d7:Address the limitation o": 7.333333333333334
+     }
+    },
+    "consolidation_summary": {
+     "merge_valid": true,
+     "unmerged": 45,
+     "merged": 14,
+     "mean_unmerged": 7.417,
+     "mean_merged": 7.375,
+     "accept": false,
+     "outcome": "kept previous accepted set"
+    },
+    "accepted_rules": [
+     {
+      "name": "validate-compute-feasibility",
+      "rule": "Validate compute and timeline estimates by conducting pilot runs on target hardware to measure actual wall-clock time and account for instabilities.",
+      "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+     },
+     {
+      "name": "specify-dataset-sizes",
+      "rule": "Specify exact dataset sizes and sources with citations instead of vague multipliers.",
+      "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+     },
+     {
+      "name": "use-robust-metrics",
+      "rule": "Select evaluation metrics robust to outliers that capture distribution coverage and specify implementation details like normalization.",
+      "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+     },
+     {
+      "name": "pilot-procedure-times",
+      "rule": "Test key procedures on small samples first to confirm time estimates and failure rates.",
+      "learned_from": "rsi2 r0 02210b43:Address the dependence o"
+     },
+     {
+      "name": "cite-official-implementations",
+      "rule": "Cite official code repositories for complex methods and baselines, prioritizing their use over reimplementation and outlining any necessary adaptations.",
+      "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "detail-external-tool-integration",
+      "rule": "Specify interfaces, input validation procedures, and error-handling strategies for integrating third-party software or simulators.",
+      "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "precise-metric-specifications",
+      "rule": "Define metrics with exact formulas, consistent units, and clear computation procedures to avoid ambiguity.",
+      "learned_from": "rsi2 r0 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "enumerate-experiments-explicitly",
+      "rule": "Explicitly enumerate all planned experiment variants with descriptions, purposes, differences from baselines, individual compute estimates, and accurately sum the totals.",
+      "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "align-claims-with-expectations",
+      "rule": "Align headline performance claims conservatively with detailed expected findings, pilot results, or evidence-based extrapolations.",
+      "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "use-precise-terminology",
+      "rule": "Use standard terminology accurately for all methods, tasks, and claims, or explicitly define any non-standard usages.",
+      "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "verify-datasets-hands-on",
+      "rule": "Directly download and inspect datasets or resources prior to proposal to confirm availability, exact sizes, splits, and quality metrics.",
+      "learned_from": "rsi2 r0 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "detail-custom-methods-with-equations",
+      "rule": "Provide pseudocode, loss equations, or precise algorithmic descriptions for all non-standard training procedures.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "ensure-hyperparam-fairness",
+      "rule": "Independently tune hyperparameters for each competing method or rigorously justify shared configurations to prevent unfair advantages.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "align-replicates-with-variance",
+      "rule": "Choose the number of random seeds or replicates to align with the proposal's own estimates of experimental variance.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "pilot-performance-margins",
+      "rule": "Run minimal pilot experiments to empirically verify that anticipated quantitative improvements meet or exceed preregistered success thresholds.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "adjust-timelines-for-expertise",
+      "rule": "Increase timeline estimates for tasks involving techniques beyond the team's demonstrated expertise, accounting for learning overhead.",
+      "learned_from": "rsi2 r0 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "reconcile-budget-timeline",
+      "rule": "Reconcile aggregated task estimates including overheads with the project's total allocated effort and timeline in a clear summary table, reducing scope or justifying extensions if mismatched.",
+      "learned_from": "rsi2 r2 02210b43:Address the dependence o"
+     },
+     {
+      "name": "fair-data-regime-baselines",
+      "rule": "Include baselines retrained from scratch under identical data constraints such as held-out exclusions to enable fair comparison of data efficiency or augmentation effects.",
+      "learned_from": "rsi2 r2 02210b43:Address the dependence o"
+     },
+     {
+      "name": "verify-monetary-budget",
+      "rule": "Verify that total planned costs for hardware rentals, cloud subscriptions, and API usage do not exceed the stated budget by referencing current provider pricing and piloting on the exact service tier.",
+      "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "plan-heldout-data-generation",
+      "rule": "Explicitly plan and allocate compute resources for generating all held-out evaluation targets or labels, confirming isolation from training data to prevent leakage.",
+      "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "buffer-service-outages",
+      "rule": "Incorporate substantial contingency buffers in compute and timeline estimates to cover multi-day service outages, throttling, and reliability issues observed in cloud provider documentation and pilots.",
+      "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "select-nontrivial-baselines",
+      "rule": "Strengthen baselines by including non-trivial methods that represent credible alternative approaches beyond simple statistical summaries.",
+      "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "balance-timeline-phases",
+      "rule": "Distribute workload evenly across project phases in the timeline to prevent early overload and reserve capacity for integration, debugging, and contingencies.",
+      "learned_from": "rsi2 r2 8668c33c:Replace the standard den"
+     },
+     {
+      "name": "pilot-maximum-scale-memory",
+      "rule": "Conduct pilot experiments at the largest input sizes and batch sizes that fit within target hardware memory limits to validate OOM risks, numerical stability, and performance extrapolation to full scale.",
+      "learned_from": "rsi2 r2 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "budget-human-monitoring-long-runs",
+      "rule": "Allocate specific human effort for monitoring, restarting, and debugging extended compute runs, proportional to total wall-clock time and failure rates observed in pilots.",
+      "learned_from": "rsi2 r2 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "estimate-electricity-hardware-costs",
+      "rule": "Calculate and include electricity consumption costs and hardware wear expenses for local prolonged runs using device specifications, utility rates, and lifespan estimates in the total budget.",
+      "learned_from": "rsi2 r2 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "set-tight-failure-thresholds",
+      "rule": "Establish failure thresholds immediately below pilot-measured baseline performance to ensure robust falsifiability against underperformance.",
+      "learned_from": "rsi2 r2 d03911db:Combine PyramidTNT's hie"
+     },
+     {
+      "name": "pilot-daily-hardware-utilization",
+      "rule": "Pilot extended unattended runs to empirically determine and document sustainable daily compute hours per device, accounting for thermal throttling, power constraints, and interruptions.",
+      "learned_from": "rsi2 r2 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "define-checkpointing-strategy",
+      "rule": "Define checkpointing frequencies, storage requirements, and recovery procedures calibrated to pilot-observed crash and instability rates to prevent progress loss.",
+      "learned_from": "rsi2 r2 53f168d7:Address the limitation o"
+     },
+     {
+      "name": "validate-hardware-for-debugging",
+      "rule": "Pilot full development and debugging workflows on target hardware to confirm absence of bottlenecks such as memory limits or absent parallelism that impede rapid iterations.",
+      "learned_from": "rsi2 r2 53f168d7:Address the limitation o"
+     }
+    ],
+    "n_rules_end": 30,
+    "complete": true
+   }
+  },
+  "cost_usd": 2.2665185
+ }
+}

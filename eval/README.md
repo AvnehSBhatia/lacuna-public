@@ -8,6 +8,7 @@ This folder measures one thing: when a paper has already done an idea, does Lacu
 - `ideas.jsonl`: each paper's core idea rewritten as a student's proposal (`idea_en`, two or three sentences, at most 60 words, no coined names or results). Test ideas also have a translation (`idea_xx`) into Chinese, Spanish, Hindi or Arabic, 24 per language.
 - `variants.jsonl`: `idea_short` (one sentence, at most 20 words) and `idea_nearmiss` (same problem, a core approach the abstract does not use; `nearmiss_changed` names the swap).
 - `controls.jsonl`: 36 ideas that join the method of one paper with the problem of a paper from another category. No source exists.
+- `controls_same.jsonl`: 36 ideas built the same way but within one field: the method of one test paper joined with the problem of a different test paper in the same primary category, three per category. Same writing rules as the ideas (two or three sentences, at most 60 words, no coined names, no results); the combination is something neither source does. Rows carry `kind: "same_field"` alongside the `controls.jsonl` fields. Cross-category controls can be dismissed on topic alone, so these are the harder false-alarm test. No source exists.
 - `venue_papers.jsonl` / `venue_ideas.jsonl`: journal and conference papers from the same window with no arXiv version (no arXiv location in OpenAlex and no arXiv paper with the same title), three from each of twelve fields, sampled by `build_venue_set.py`. They test whether the check finds work that arXiv search cannot.
 
 Ideas, translations, variants and controls were written by Claude Opus 5.5 from titles and abstracts. The arXiv sets use only arXiv metadata (CC0); the venue set uses OpenAlex metadata (CC0).
@@ -68,3 +69,44 @@ A check makes two model calls (the query plan and the label), five arXiv searche
 ## Results
 
 Filled in from `results/` once the runs finish.
+
+## Human check (`build_judge_items.py`, `judge.py`, `score_human.py`)
+
+A person reads an idea and one paper the new check (`v2_full`) named as closest, and answers "Does this paper already do this idea?" with one key: `1` yes (same problem and same core approach), `2` partly (the problem or the approach), `3` no, `S` skip or unsure, `Backspace` back.
+
+- Items (`data/judge_items.jsonl`, at most 60, seed 2027): every non-blocked `v2_full` row in `test_en`, `test_xx`, `venue`, `controls` and `test_nearmiss` (once it exists) that names a work, in strata: labeled `already_published` naming a work that is not the source, controls labeled `already_published`, near misses labeled `already_published` (all of these first), 15 rows flagged correctly (named work is the source) as a sanity anchor, then `partial` rows naming a non-source work and controls labeled `partial`, sampled in proportion when they do not all fit. The idea shown is the English text from the data files (for `test_xx`, the original English idea); an English idea and its translation that named the same paper are one item. Titles, venues, years and abstracts come from the local caches only. Item ids are stable, items already judged are always kept, and reruns keep the order of items already listed, so rebuild whenever more results land.
+- The page shows only the idea and the paper (title, venue, year, abstract), never the system's label or the item's stratum. Each answer is appended to `results/human_judgments.jsonl` the moment it is given (item id, answer, UTC time, seconds on the item); the page resumes at the first unanswered item. A second judge types a name on the start screen or passes `--judge`, and gets `results/human_judgments.<name>.jsonl`.
+- `score_human.py` reports, per judge: precision of `already_published` labels (strict = yes, lenient = yes or partly), on the judged sample and weighted by each stratum's size among the `v2_full` rows; how often a named work that is not the source is genuine prior work; control false alarms as judged (an `already_published` label on a control the judge does not call yes) next to the benchmark's count; and, with two judges, raw agreement and Cohen's kappa (three-way and yes vs not). Skips are left out of every denominator.
+
+```bash
+.venv/bin/python eval/build_judge_items.py     # rerun as results land
+.venv/bin/python eval/judge.py                 # opens the browser; the author's answers
+.venv/bin/python eval/judge.py --judge sahil   # a second judge, separate file
+.venv/bin/python eval/score_human.py           # add --json for machine-readable output
+```
+
+## Reproducing the paper's numbers
+
+Every number in the COLING 2027 paper is a LaTeX macro written by `paper/tools/make_numbers.py` from the files in `results/`. It needs no API key and makes no network calls:
+
+```bash
+python paper/tools/make_numbers.py   # writes paper/numbers.tex
+```
+
+The scripts behind each result file:
+
+| script | what it produces |
+|---|---|
+| `run_prior_work.py` | every condition on the English, translated, short, near-miss, control and venue sets (`test_*.jsonl`, `controls*.jsonl`, `venue*.jsonl`; `.oa` files hold the OpenAlex runs) |
+| `baseline_ais.py` | the AI Scientist novelty check, adapted (`*.ais.jsonl`) |
+| `separation.py` | AUROC of the labels, test ideas against controls (`separation.json`) |
+| `stability.py` | relabeling the same retrieved works twice more (`stability.json`) |
+| `overlap.py`, `leakage.py` | word overlap with the source abstract, BM25 ranks, overlap terciles (`overlap.json`, `leakage.json`) |
+| `build_reworded.py`, `build_paraphrase.py` | ideas rewritten without the abstract's content words (`data/reworded.jsonl`) |
+| `facets.py` | an alternative per-facet labeler, not used in the paper's tables (`*.facets.jsonl`) |
+| `build_judge_items.py`, `judge.py`, `score_human.py` | the author's blind check of named works (`human_judgments.jsonl`, `human_check.json`) |
+| `rsi.py`, `rsi2.py` | the self-improvement loop, without and with the acceptance test (`rsi.json`, `rsi2.json`) |
+| `rsi_xjudge.py`, `rsi_cjudge.py` | blind pairwise judges from two other model families (`rsi_xjudge.json`, `rsi_cjudge.json`) |
+| `rsi_lenmatch.py` | the same comparison with every draft held to 600 words (`rsi_lenmatch.json`) |
+
+Rerunning the scripts themselves needs the keys in `.env.example` and makes paid model calls.

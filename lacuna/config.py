@@ -148,6 +148,12 @@ RATE_RUNS_GLOBAL_DAY = int(os.environ.get("LACUNA_RATE_RUNS_GLOBAL_DAY", "0"))
 # by the run-creation caps above (runs/day × this).
 ACTIONS_PER_RUN = int(os.environ.get("LACUNA_ACTIONS_PER_RUN", "45"))
 GUARDRAILS_MAX = int(os.environ.get("LACUNA_GUARDRAILS_MAX", "40"))
+# When a review would push the learned store past GUARDRAILS_MAX, one reviewer-model
+# call merges overlapping rules (old + new) into at most GUARDRAILS_MERGE_TO rules,
+# with every old rule mapped to a merged one (guardrails.add, stages.merge_guardrails).
+# Off = the old hard cap: new rules past the cap are dropped.
+GUARDRAILS_CONSOLIDATE = os.environ.get("LACUNA_GUARDRAILS_CONSOLIDATE", "1").lower() not in ("0", "false", "no")
+GUARDRAILS_MERGE_TO = int(os.environ.get("LACUNA_GUARDRAILS_MERGE_TO", "30"))
 # Second LLM pass that reviews the drafted proposal for known failure modes and revises it.
 PROPOSAL_REVIEW = os.environ.get("LACUNA_PROPOSAL_REVIEW", "1").lower() not in ("0", "false", "no")
 # Deployment for the reviewer-role passes (_revise_proposal, revise_with_review,

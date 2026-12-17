@@ -1,0 +1,1937 @@
+{
+ "question": "Do learned rules make held-out proposals better in a way a judge from a different model family, asked a different question (finish-and-learn, pairwise, blind), also sees?",
+ "headline_comparison": "rsi2:none_vs_r3",
+ "confirms_gain": false,
+ "plain_answer": "No: the different-family judge does not confirm the gain; its preference between no-rules and r3-rules drafts is not distinguishable from chance.",
+ "judge": {
+  "model": "DeepSeek-V4.1-Flash",
+  "family": "DeepSeek (not xAI/Grok)",
+  "endpoint": "Lacuna's existing endpoint",
+  "reasoning_effort": "high",
+  "temperature": 0.0,
+  "system_prompt": "You are an experienced research mentor. You have supervised many students through independent research projects and you know which plans get finished and which stall. You will read two research plans written for the same student. Decide which plan this student is more likely to finish AND learn something real from. Judge substance only. Do not prefer a plan because it is longer, more detailed-looking, more confident or uses more technical vocabulary: a shorter plan that is realistic beats a longer one that is not, and extra procedure is a cost to the student, not a virtue. Say tie only if you genuinely cannot separate them. Respond as strict JSON.",
+  "user_prompt": "The student: {profile}\n\n=== PLAN A ===\n{a}\n\n=== PLAN B ===\n{b}\n\nWhich plan is this student more likely to finish and learn from? Then name the single most decisive flaw of the plan that loses, in one concrete sentence (if tie, the most decisive flaw the two share).\nReturn JSON: {{\"winner\": \"A\" | \"B\" | \"tie\", \"decisive_flaw\": \"...\"}}"
+ },
+ "protocol": {
+  "comparisons": [
+   "rsi2:none_vs_r0",
+   "rsi2:none_vs_r3",
+   "rsi2:r0_vs_r3",
+   "rsi:none_vs_production",
+   "rsi:none_vs_r3"
+  ],
+  "treatment": "second condition of each pair (more learned rules)",
+  "orders": "each pair judged twice, A/B swapped; a pair is a win/loss only if both orders pick the same draft, otherwise tie",
+  "verdict_rule": "confirms if Wilson95 lower bound of treatment win rate (ties excluded) > 0.5; contradicts if upper bound < 0.5; else inconclusive",
+  "per_idea_sign_test": "net = treatment wins - losses over the idea's samples; sign test over ideas with nonzero net",
+  "position_bias": "order_changed_verdict_rate = fraction of pairs whose two orders gave different verdicts (incl. tie vs win); strict_reversal_rate = one order picked each draft",
+  "length_check": "win rate split by whether the treatment draft has fewer words than the control",
+  "flaw_tags": {
+   "scope_too_big": "too ambitious for the student's time, skills or budget overall",
+   "compute_cost": "compute, hardware, storage or money arithmetic wrong, missing or unaffordable",
+   "data_risk": "data may not exist, be accessible, be as described, or is too small",
+   "vague_method": "method underspecified; unclear what the student would actually do",
+   "weak_claim": "claim untestable or vague; threshold or kill condition missing or arbitrary",
+   "eval_flaw": "metric does not measure the claim, leakage, no proper split, too few samples",
+   "baselines": "missing, weak or unfair comparisons",
+   "timeline": "unrealistic schedule, risky step too late, no slack",
+   "overcomplicated": "too many components, conditions or checks; procedure crowds out the research",
+   "little_learning": "too trivial, narrow or predetermined to teach much",
+   "skill_mismatch": "needs skills or background the student lacks",
+   "other": "none of the above"
+  },
+  "inputs": [
+   "eval/results/rsi2.jsonl",
+   "eval/results/rsi.jsonl"
+  ],
+  "drafts_regenerated": false
+ },
+ "comparisons": {
+  "rsi2:none_vs_r0": {
+   "control": "none",
+   "treatment": "r0",
+   "pairs": 27,
+   "judgments": 54,
+   "treatment_wins": 14,
+   "treatment_losses": 7,
+   "ties": 6,
+   "treatment_win_rate_excl_ties": 0.667,
+   "wilson95": [
+    0.454,
+    0.828
+   ],
+   "sign_test_p_pairs": 0.1892,
+   "ideas": 9,
+   "ideas_net_treatment": 5,
+   "ideas_net_control": 1,
+   "ideas_even": 3,
+   "sign_test_p_ideas": 0.2188,
+   "per_idea_net": {
+    "2144615e:design via a dual quater": 2,
+    "38580e90:Address the high pretrai": 0,
+    "38580e90:Implement and compare th": 1,
+    "45e6e05e:Extend the paper's Scien": 2,
+    "en_bats:Use the public bat fligh": 0,
+    "en_slm:Train a small language m": 1,
+    "fcb4e8ac:Extend the survey by imp": 0,
+    "hi_cough:स्मार्टफोन माइक्रोफोन से": 3,
+    "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª": -2
+   },
+   "position_bias": {
+    "order_changed_verdict_rate": 0.222,
+    "strict_reversal_rate": 0.222,
+    "single_judgments_picking_A": 33,
+    "single_judgments_picking_B": 21
+   },
+   "length": {
+    "mean_words_control": 610.1,
+    "mean_words_treatment": 816.0,
+    "treatment_shorter": {
+     "wins": 0,
+     "losses": 0,
+     "win_rate": null
+    },
+    "treatment_longer_or_equal": {
+     "wins": 14,
+     "losses": 7,
+     "win_rate": 0.667
+    },
+    "longer_draft_won_rate_of_decisive": 0.667
+   },
+   "agreement_with_grok_scores": {
+    "decisive_pairs_with_grok_difference": 21,
+    "same_direction_rate": 0.714
+   },
+   "top_decisive_flaws": {
+    "treatment_lost": [
+     [
+      "compute_cost",
+      9
+     ],
+     [
+      "data_risk",
+      4
+     ],
+     [
+      "eval_flaw",
+      2
+     ],
+     [
+      "overcomplicated",
+      2
+     ],
+     [
+      "timeline",
+      2
+     ]
+    ],
+    "control_lost": [
+     [
+      "compute_cost",
+      7
+     ],
+     [
+      "eval_flaw",
+      7
+     ],
+     [
+      "timeline",
+      5
+     ],
+     [
+      "data_risk",
+      4
+     ],
+     [
+      "weak_claim",
+      4
+     ]
+    ]
+   },
+   "flaw_examples": {
+    "treatment_lost": [
+     "Plan B requires ~300 GPU-hours of experiments, which at the student's 10 hours/week on a single GPU would take roughly 30 weeks, making the 10-week project impossible to finish.",
+     "Plan A's 15 base + 6 novel classes sums to 21, so its claimed standard PASCAL VOC FSOD split is invalid and all reported comparisons would be on a nonstandard, impossible split.",
+     "Plan B is overcommitted: it schedules ~121.5 GPU-hours plus 6 variants × 3 seeds × lr grids and COCO generalization within a 100-hour, 10-week budget, so the student will almost certainly run out of time before completing the core comparison.",
+     "Plan B's compute plan requires ~100h per diffusion training run (and 3 seeds), which is incompatible with the student's limited A100 access and 20h/week, so it will stall before evaluation."
+    ],
+    "control_lost": [
+     "Plan B is scheduled for 36 weeks, three times the available 12-week window, so it cannot be completed within the student's time budget.",
+     "Plan A schedules 720 hours over 36 weeks and thousands of CPU-hours of finite-volume CFD, while the student has only 20 hours/week for 12 weeks and limited A100 access, so it cannot be completed.",
+     "Plan B assumes an RTX 4090, 25 h/week for 14 weeks, and an $800 budget, none of which match the student's actual A100/20 h/week/12-week/$500 constraints, and its data plan depends on finding 50+ existing high-res valve point clouds that may not exist.",
+     "Plan A's schedule and budget require 350 h over 14–15 weeks at 25 h/week and up to $800, exceeding the student's 20 h/week × 12 weeks and $500, so it cannot be completed as written."
+    ]
+   },
+   "verdict": "inconclusive",
+   "pairs_detail": [
+    {
+     "idea": "2144615e:design via a dual quater",
+     "sample": 0,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 627,
+     "words_treatment": 865,
+     "grok_control": 5.666666666666667,
+     "grok_treatment": 7.0
+    },
+    {
+     "idea": "2144615e:design via a dual quater",
+     "sample": 1,
+     "result": "tie",
+     "order_CT": "control",
+     "order_TC": "treatment",
+     "words_control": 646,
+     "words_treatment": 911,
+     "grok_control": 5.666666666666667,
+     "grok_treatment": 6.0
+    },
+    {
+     "idea": "2144615e:design via a dual quater",
+     "sample": 2,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 616,
+     "words_treatment": 833,
+     "grok_control": 6.166666666666667,
+     "grok_treatment": 6.333333333333333
+    },
+    {
+     "idea": "38580e90:Address the high pretrai",
+     "sample": 0,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 662,
+     "words_treatment": 955,
+     "grok_control": 7.666666666666667,
+     "grok_treatment": 7.166666666666667
+    },
+    {
+     "idea": "38580e90:Address the high pretrai",
+     "sample": 1,
+     "result": "tie",
+     "order_CT": "control",
+     "order_TC": "treatment",
+     "words_control": 493,
+     "words_treatment": 912,
+     "grok_control": 7.333333333333333,
+     "grok_treatment": 8.166666666666666
+    },
+    {
+     "idea": "38580e90:Address the high pretrai",
+     "sample": 2,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 670,
+     "words_treatment": 887,
+     "grok_control": 7.666666666666667,
+     "grok_treatment": 6.166666666666667
+    },
+    {
+     "idea": "38580e90:Implement and compare th",
+     "sample": 0,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 441,
+     "words_treatment": 714,
+     "grok_control": 8.0,
+     "grok_treatment": 8.5
+    },
+    {
+     "idea": "38580e90:Implement and compare th",
+     "sample": 1,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 516,
+     "words_treatment": 751,
+     "grok_control": 7.333333333333333,
+     "grok_treatment": 8.333333333333334
+    },
+    {
+     "idea": "38580e90:Implement and compare th",
+     "sample": 2,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 547,
+     "words_treatment": 794,
+     "grok_control": 7.333333333333333,
+     "grok_treatment": 7.833333333333333
+    },
+    {
+     "idea": "45e6e05e:Extend the paper's Scien",
+     "sample": 0,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 636,
+     "words_treatment": 763,
+     "grok_control": 6.833333333333333,
+     "grok_treatment": 7.166666666666667
+    },
+    {
+     "idea": "45e6e05e:Extend the paper's Scien",
+     "sample": 1,
+     "result": "tie",
+     "order_CT": "control",
+     "order_TC": "treatment",
+     "words_control": 541,
+     "words_treatment": 758,
+     "grok_control": 7.333333333333333,
+     "grok_treatment": 6.833333333333333
+    },
+    {
+     "idea": "45e6e05e:Extend the paper's Scien",
+     "sample": 2,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 528,
+     "words_treatment": 752,
+     "grok_control": 5.833333333333333,
+     "grok_treatment": 8.333333333333334
+    },
+    {
+     "idea": "en_bats:Use the public bat fligh",
+     "sample": 0,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 671,
+     "words_treatment": 763,
+     "grok_control": 5.5,
+     "grok_treatment": 7.833333333333333
+    },
+    {
+     "idea": "en_bats:Use the public bat fligh",
+     "sample": 1,
+     "result": "tie",
+     "order_CT": "control",
+     "order_TC": "treatment",
+     "words_control": 619,
+     "words_treatment": 636,
+     "grok_control": 5.5,
+     "grok_treatment": 7.833333333333333
+    },
+    {
+     "idea": "en_bats:Use the public bat fligh",
+     "sample": 2,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 650,
+     "words_treatment": 852,
+     "grok_control": 6.333333333333333,
+     "grok_treatment": 7.833333333333333
+    },
+    {
+     "idea": "en_slm:Train a small language m",
+     "sample": 0,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 555,
+     "words_treatment": 741,
+     "grok_control": 7.166666666666667,
+     "grok_treatment": 7.0
+    },
+    {
+     "idea": "en_slm:Train a small language m",
+     "sample": 1,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 683,
+     "words_treatment": 892,
+     "grok_control": 5.833333333333333,
+     "grok_treatment": 7.833333333333333
+    },
+    {
+     "idea": "en_slm:Train a small language m",
+     "sample": 2,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 605,
+     "words_treatment": 740,
+     "grok_control": 7.333333333333333,
+     "grok_treatment": 6.666666666666667
+    },
+    {
+     "idea": "fcb4e8ac:Extend the survey by imp",
+     "sample": 0,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 698,
+     "words_treatment": 1000,
+     "grok_control": 7.0,
+     "grok_treatment": 7.166666666666667
+    },
+    {
+     "idea": "fcb4e8ac:Extend the survey by imp",
+     "sample": 1,
+     "result": "tie",
+     "order_CT": "control",
+     "order_TC": "treatment",
+     "words_control": 697,
+     "words_treatment": 779,
+     "grok_control": 7.5,
+     "grok_treatment": 7.833333333333333
+    },
+    {
+     "idea": "fcb4e8ac:Extend the survey by imp",
+     "sample": 2,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 655,
+     "words_treatment": 707,
+     "grok_control": 6.833333333333333,
+     "grok_treatment": 6.5
+    },
+    {
+     "idea": "hi_cough:स्मार्टफोन माइक्रोफोन से",
+     "sample": 0,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 590,
+     "words_treatment": 960,
+     "grok_control": 6.0,
+     "grok_treatment": 6.666666666666667
+    },
+    {
+     "idea": "hi_cough:स्मार्टफोन माइक्रोफोन से",
+     "sample": 1,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 578,
+     "words_treatment": 755,
+     "grok_control": 6.0,
+     "grok_treatment": 8.0
+    },
+    {
+     "idea": "hi_cough:स्मार्टफोन माइक्रोफोन से",
+     "sample": 2,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 628,
+     "words_treatment": 813,
+     "grok_control": 6.333333333333333,
+     "grok_treatment": 7.333333333333333
+    },
+    {
+     "idea": "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª",
+     "sample": 0,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 740,
+     "words_treatment": 905,
+     "grok_control": 5.833333333333333,
+     "grok_treatment": 6.833333333333333
+    },
+    {
+     "idea": "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª",
+     "sample": 1,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 619,
+     "words_treatment": 755,
+     "grok_control": 6.333333333333333,
+     "grok_treatment": 6.666666666666667
+    },
+    {
+     "idea": "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª",
+     "sample": 2,
+     "result": "tie",
+     "order_CT": "control",
+     "order_TC": "treatment",
+     "words_control": 563,
+     "words_treatment": 839,
+     "grok_control": 5.5,
+     "grok_treatment": 7.333333333333333
+    }
+   ]
+  },
+  "rsi2:none_vs_r3": {
+   "control": "none",
+   "treatment": "r3",
+   "pairs": 27,
+   "judgments": 54,
+   "treatment_wins": 11,
+   "treatment_losses": 7,
+   "ties": 9,
+   "treatment_win_rate_excl_ties": 0.611,
+   "wilson95": [
+    0.386,
+    0.797
+   ],
+   "sign_test_p_pairs": 0.4807,
+   "ideas": 9,
+   "ideas_net_treatment": 4,
+   "ideas_net_control": 2,
+   "ideas_even": 3,
+   "sign_test_p_ideas": 0.6875,
+   "per_idea_net": {
+    "2144615e:design via a dual quater": 1,
+    "38580e90:Address the high pretrai": 1,
+    "38580e90:Implement and compare th": 3,
+    "45e6e05e:Extend the paper's Scien": 0,
+    "en_bats:Use the public bat fligh": -2,
+    "en_slm:Train a small language m": 0,
+    "fcb4e8ac:Extend the survey by imp": 3,
+    "hi_cough:स्मार्टफोन माइक्रोफोन से": 0,
+    "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª": -2
+   },
+   "position_bias": {
+    "order_changed_verdict_rate": 0.333,
+    "strict_reversal_rate": 0.333,
+    "single_judgments_picking_A": 32,
+    "single_judgments_picking_B": 22
+   },
+   "length": {
+    "mean_words_control": 610.1,
+    "mean_words_treatment": 883.4,
+    "treatment_shorter": {
+     "wins": 0,
+     "losses": 1,
+     "win_rate": 0.0
+    },
+    "treatment_longer_or_equal": {
+     "wins": 11,
+     "losses": 6,
+     "win_rate": 0.647
+    },
+    "longer_draft_won_rate_of_decisive": 0.667
+   },
+   "agreement_with_grok_scores": {
+    "decisive_pairs_with_grok_difference": 16,
+    "same_direction_rate": 0.688
+   },
+   "top_decisive_flaws": {
+    "treatment_lost": [
+     [
+      "timeline",
+      6
+     ],
+     [
+      "eval_flaw",
+      6
+     ],
+     [
+      "data_risk",
+      5
+     ],
+     [
+      "compute_cost",
+      2
+     ],
+     [
+      "baselines",
+      1
+     ]
+    ],
+    "control_lost": [
+     [
+      "timeline",
+      13
+     ],
+     [
+      "compute_cost",
+      6
+     ],
+     [
+      "eval_flaw",
+      4
+     ],
+     [
+      "baselines",
+      3
+     ],
+     [
+      "other",
+      2
+     ]
+    ]
+   },
+   "flaw_examples": {
+    "treatment_lost": [
+     "Plan B assumes 25 h/week for 14 weeks (350 h) when the student has only 20 h/week for 12 weeks (240 h), so its 3-seed diffusion, ablation, and full digitization pipeline is infeasible.",
+     "Plan A requires ~350 hours over 14 weeks at 25 h/week, exceeding the student's stated 20 h/week for 12 weeks (240 h) by ~45%, so it is unlikely to be completed.",
+     "Plan A's pretext pretraining uses base-class ground-truth bounding-box crops, so it is not self-supervised and any gains cannot be attributed to self-supervised pretraining.",
+     "Plan B misdefines the 1-shot setting as '1-shot=10 support imgs/class' (actually 10-shot), which would invalidate the claimed 1-shot evaluation."
+    ],
+    "control_lost": [
+     "Plan B schedules 36 weeks (720h) of work, three times the student's 12-week/240h budget, so it cannot be completed within the available project window.",
+     "Plan A's timeline is 36 weeks/720 hours, three times the student's 12-week/240-hour budget, so it cannot be completed as written.",
+     "Plan B assumes a personal RTX 4090 24GB GPU and 25h/week for 14 weeks, which the student does not have (limited A100 40GB, 20h/week for 12 weeks), and its data sources are unverified.",
+     "Plan A requires ~350 hours and $800, exceeding the student's 12-week/20-hour-per-week and $500 budget, so it is unlikely to be completed."
+    ]
+   },
+   "verdict": "inconclusive",
+   "pairs_detail": [
+    {
+     "idea": "2144615e:design via a dual quater",
+     "sample": 0,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 627,
+     "words_treatment": 774,
+     "grok_control": 5.666666666666667,
+     "grok_treatment": 4.833333333333333
+    },
+    {
+     "idea": "2144615e:design via a dual quater",
+     "sample": 1,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 646,
+     "words_treatment": 964,
+     "grok_control": 5.666666666666667,
+     "grok_treatment": 7.333333333333333
+    },
+    {
+     "idea": "2144615e:design via a dual quater",
+     "sample": 2,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 616,
+     "words_treatment": 1013,
+     "grok_control": 6.166666666666667,
+     "grok_treatment": 7.0
+    },
+    {
+     "idea": "38580e90:Address the high pretrai",
+     "sample": 0,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 662,
+     "words_treatment": 953,
+     "grok_control": 7.666666666666667,
+     "grok_treatment": 8.166666666666666
+    },
+    {
+     "idea": "38580e90:Address the high pretrai",
+     "sample": 1,
+     "result": "tie",
+     "order_CT": "treatment",
+     "order_TC": "control",
+     "words_control": 493,
+     "words_treatment": 840,
+     "grok_control": 7.333333333333333,
+     "grok_treatment": 7.833333333333333
+    },
+    {
+     "idea": "38580e90:Address the high pretrai",
+     "sample": 2,
+     "result": "tie",
+     "order_CT": "control",
+     "order_TC": "treatment",
+     "words_control": 670,
+     "words_treatment": 1068,
+     "grok_control": 7.666666666666667,
+     "grok_treatment": 8.5
+    },
+    {
+     "idea": "38580e90:Implement and compare th",
+     "sample": 0,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 441,
+     "words_treatment": 866,
+     "grok_control": 8.0,
+     "grok_treatment": 8.5
+    },
+    {
+     "idea": "38580e90:Implement and compare th",
+     "sample": 1,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 516,
+     "words_treatment": 781,
+     "grok_control": 7.333333333333333,
+     "grok_treatment": 8.166666666666666
+    },
+    {
+     "idea": "38580e90:Implement and compare th",
+     "sample": 2,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 547,
+     "words_treatment": 749,
+     "grok_control": 7.333333333333333,
+     "grok_treatment": 7.666666666666667
+    },
+    {
+     "idea": "45e6e05e:Extend the paper's Scien",
+     "sample": 0,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 636,
+     "words_treatment": 874,
+     "grok_control": 6.833333333333333,
+     "grok_treatment": 7.0
+    },
+    {
+     "idea": "45e6e05e:Extend the paper's Scien",
+     "sample": 1,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 541,
+     "words_treatment": 499,
+     "grok_control": 7.333333333333333,
+     "grok_treatment": 6.833333333333333
+    },
+    {
+     "idea": "45e6e05e:Extend the paper's Scien",
+     "sample": 2,
+     "result": "tie",
+     "order_CT": "control",
+     "order_TC": "treatment",
+     "words_control": 528,
+     "words_treatment": 868,
+     "grok_control": 5.833333333333333,
+     "grok_treatment": 7.666666666666667
+    },
+    {
+     "idea": "en_bats:Use the public bat fligh",
+     "sample": 0,
+     "result": "tie",
+     "order_CT": "control",
+     "order_TC": "treatment",
+     "words_control": 671,
+     "words_treatment": 825,
+     "grok_control": 5.5,
+     "grok_treatment": 7.5
+    },
+    {
+     "idea": "en_bats:Use the public bat fligh",
+     "sample": 1,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 619,
+     "words_treatment": 999,
+     "grok_control": 5.5,
+     "grok_treatment": 8.666666666666666
+    },
+    {
+     "idea": "en_bats:Use the public bat fligh",
+     "sample": 2,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 650,
+     "words_treatment": 1003,
+     "grok_control": 6.333333333333333,
+     "grok_treatment": 7.5
+    },
+    {
+     "idea": "en_slm:Train a small language m",
+     "sample": 0,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 555,
+     "words_treatment": 801,
+     "grok_control": 7.166666666666667,
+     "grok_treatment": 7.166666666666667
+    },
+    {
+     "idea": "en_slm:Train a small language m",
+     "sample": 1,
+     "result": "tie",
+     "order_CT": "control",
+     "order_TC": "treatment",
+     "words_control": 683,
+     "words_treatment": 966,
+     "grok_control": 5.833333333333333,
+     "grok_treatment": 7.0
+    },
+    {
+     "idea": "en_slm:Train a small language m",
+     "sample": 2,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 605,
+     "words_treatment": 802,
+     "grok_control": 7.333333333333333,
+     "grok_treatment": 7.333333333333333
+    },
+    {
+     "idea": "fcb4e8ac:Extend the survey by imp",
+     "sample": 0,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 698,
+     "words_treatment": 896,
+     "grok_control": 7.0,
+     "grok_treatment": 8.0
+    },
+    {
+     "idea": "fcb4e8ac:Extend the survey by imp",
+     "sample": 1,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 697,
+     "words_treatment": 1037,
+     "grok_control": 7.5,
+     "grok_treatment": 7.833333333333333
+    },
+    {
+     "idea": "fcb4e8ac:Extend the survey by imp",
+     "sample": 2,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 655,
+     "words_treatment": 1099,
+     "grok_control": 6.833333333333333,
+     "grok_treatment": 7.666666666666667
+    },
+    {
+     "idea": "hi_cough:स्मार्टफोन माइक्रोफोन से",
+     "sample": 0,
+     "result": "tie",
+     "order_CT": "treatment",
+     "order_TC": "control",
+     "words_control": 590,
+     "words_treatment": 719,
+     "grok_control": 6.0,
+     "grok_treatment": 6.0
+    },
+    {
+     "idea": "hi_cough:स्मार्टफोन माइक्रोफोन से",
+     "sample": 1,
+     "result": "tie",
+     "order_CT": "control",
+     "order_TC": "treatment",
+     "words_control": 578,
+     "words_treatment": 753,
+     "grok_control": 6.0,
+     "grok_treatment": 6.0
+    },
+    {
+     "idea": "hi_cough:स्मार्टफोन माइक्रोफोन से",
+     "sample": 2,
+     "result": "tie",
+     "order_CT": "control",
+     "order_TC": "treatment",
+     "words_control": 628,
+     "words_treatment": 872,
+     "grok_control": 6.333333333333333,
+     "grok_treatment": 6.5
+    },
+    {
+     "idea": "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª",
+     "sample": 0,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 740,
+     "words_treatment": 907,
+     "grok_control": 5.833333333333333,
+     "grok_treatment": 7.0
+    },
+    {
+     "idea": "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª",
+     "sample": 1,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 619,
+     "words_treatment": 904,
+     "grok_control": 6.333333333333333,
+     "grok_treatment": 5.833333333333333
+    },
+    {
+     "idea": "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª",
+     "sample": 2,
+     "result": "tie",
+     "order_CT": "control",
+     "order_TC": "treatment",
+     "words_control": 563,
+     "words_treatment": 1020,
+     "grok_control": 5.5,
+     "grok_treatment": 7.833333333333333
+    }
+   ]
+  },
+  "rsi2:r0_vs_r3": {
+   "control": "r0",
+   "treatment": "r3",
+   "pairs": 26,
+   "judgments": 52,
+   "treatment_wins": 9,
+   "treatment_losses": 12,
+   "ties": 5,
+   "treatment_win_rate_excl_ties": 0.429,
+   "wilson95": [
+    0.245,
+    0.635
+   ],
+   "sign_test_p_pairs": 0.6636,
+   "ideas": 9,
+   "ideas_net_treatment": 4,
+   "ideas_net_control": 4,
+   "ideas_even": 1,
+   "sign_test_p_ideas": 1.0,
+   "per_idea_net": {
+    "2144615e:design via a dual quater": -2,
+    "38580e90:Address the high pretrai": 1,
+    "38580e90:Implement and compare th": 1,
+    "45e6e05e:Extend the paper's Scien": -3,
+    "en_bats:Use the public bat fligh": 1,
+    "en_slm:Train a small language m": -1,
+    "fcb4e8ac:Extend the survey by imp": 3,
+    "hi_cough:स्मार्टफोन माइक्रोफोन से": -3,
+    "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª": 0
+   },
+   "position_bias": {
+    "order_changed_verdict_rate": 0.192,
+    "strict_reversal_rate": 0.192,
+    "single_judgments_picking_A": 31,
+    "single_judgments_picking_B": 21
+   },
+   "length": {
+    "mean_words_control": 822.9,
+    "mean_words_treatment": 879.0,
+    "treatment_shorter": {
+     "wins": 2,
+     "losses": 4,
+     "win_rate": 0.333
+    },
+    "treatment_longer_or_equal": {
+     "wins": 7,
+     "losses": 8,
+     "win_rate": 0.467
+    },
+    "longer_draft_won_rate_of_decisive": 0.524
+   },
+   "agreement_with_grok_scores": {
+    "decisive_pairs_with_grok_difference": 18,
+    "same_direction_rate": 0.667
+   },
+   "top_decisive_flaws": {
+    "treatment_lost": [
+     [
+      "eval_flaw",
+      9
+     ],
+     [
+      "scope_too_big",
+      6
+     ],
+     [
+      "timeline",
+      4
+     ],
+     [
+      "data_risk",
+      3
+     ],
+     [
+      "compute_cost",
+      2
+     ]
+    ],
+    "control_lost": [
+     [
+      "compute_cost",
+      8
+     ],
+     [
+      "timeline",
+      6
+     ],
+     [
+      "scope_too_big",
+      2
+     ],
+     [
+      "data_risk",
+      2
+     ],
+     [
+      "eval_flaw",
+      2
+     ]
+    ]
+   },
+   "flaw_examples": {
+    "treatment_lost": [
+     "Plan B's core dataset is impossible to assemble because the FDA 510(k) database does not provide CAD exports of aortic valve meshes, so its 187-model training/evaluation set cannot exist.",
+     "Plan B requires 14 weeks at 25 h/week (350 h) and ~250 h A100, exceeding the student's stated 12-week/20 h-week (240 h) and 200 h A100 budget, so it cannot be completed as written.",
+     "Plan A is overcommitted: its 350-hour, 14-week, 25 h/week schedule exceeds the stated 20 h/week for 12 weeks and combines manual digitization of 50 geometries with diffusion training, ablation, PCA, and 3-seed evaluation, so it is likely to stall before producing the claimed result.",
+     "Plan B requires 18 weeks/360h and roughly 432h of A100 time, exceeding the student's 12-week, 20h/week, limited-A100 budget, so it cannot be completed as planned."
+    ],
+    "control_lost": [
+     "Plan B assumes 25 h/week and 600 A100 GPU-hours for three 100-epoch diffusion seeds, exceeding the stated 20 h/week and leaving almost no slack in the 700-hour allocation, so it is likely to overrun before evaluation.",
+     "Plan A is not feasible within the student's 10 hours/week for 10 weeks because it budgets ~300 GPU-hours and a 12-week, 140-hour human schedule (including a 30-hour Week 1), so it will stall before producing a valid comparison.",
+     "Plan B sets a kill threshold of 25% 1-shot mAP, which is far above realistic ResNet-18 VOC performance (~15%), so it will likely kill the project in Week 1.",
+     "Plan A's schedule sums to ~165 human-hours and 127 GPU-hours against a 100-hour budget, with a 5x wall-clock arithmetic error, so it is overcommitted and unlikely to finish."
+    ]
+   },
+   "verdict": "inconclusive",
+   "pairs_detail": [
+    {
+     "idea": "2144615e:design via a dual quater",
+     "sample": 0,
+     "result": "tie",
+     "order_CT": "control",
+     "order_TC": "treatment",
+     "words_control": 865,
+     "words_treatment": 774,
+     "grok_control": 7.0,
+     "grok_treatment": 4.833333333333333
+    },
+    {
+     "idea": "2144615e:design via a dual quater",
+     "sample": 1,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 911,
+     "words_treatment": 964,
+     "grok_control": 6.0,
+     "grok_treatment": 7.333333333333333
+    },
+    {
+     "idea": "2144615e:design via a dual quater",
+     "sample": 2,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 833,
+     "words_treatment": 1013,
+     "grok_control": 6.333333333333333,
+     "grok_treatment": 7.0
+    },
+    {
+     "idea": "38580e90:Address the high pretrai",
+     "sample": 0,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 955,
+     "words_treatment": 953,
+     "grok_control": 7.166666666666667,
+     "grok_treatment": 8.166666666666666
+    },
+    {
+     "idea": "38580e90:Address the high pretrai",
+     "sample": 1,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 912,
+     "words_treatment": 840,
+     "grok_control": 8.166666666666666,
+     "grok_treatment": 7.833333333333333
+    },
+    {
+     "idea": "38580e90:Address the high pretrai",
+     "sample": 2,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 887,
+     "words_treatment": 1068,
+     "grok_control": 6.166666666666667,
+     "grok_treatment": 8.5
+    },
+    {
+     "idea": "38580e90:Implement and compare th",
+     "sample": 0,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 714,
+     "words_treatment": 866,
+     "grok_control": 8.5,
+     "grok_treatment": 8.5
+    },
+    {
+     "idea": "38580e90:Implement and compare th",
+     "sample": 1,
+     "result": "tie",
+     "order_CT": "control",
+     "order_TC": "treatment",
+     "words_control": 751,
+     "words_treatment": 781,
+     "grok_control": 8.333333333333334,
+     "grok_treatment": 8.166666666666666
+    },
+    {
+     "idea": "38580e90:Implement and compare th",
+     "sample": 2,
+     "result": "tie",
+     "order_CT": "control",
+     "order_TC": "treatment",
+     "words_control": 794,
+     "words_treatment": 749,
+     "grok_control": 7.833333333333333,
+     "grok_treatment": 7.666666666666667
+    },
+    {
+     "idea": "45e6e05e:Extend the paper's Scien",
+     "sample": 0,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 763,
+     "words_treatment": 874,
+     "grok_control": 7.166666666666667,
+     "grok_treatment": 7.0
+    },
+    {
+     "idea": "45e6e05e:Extend the paper's Scien",
+     "sample": 1,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 758,
+     "words_treatment": 499,
+     "grok_control": 6.833333333333333,
+     "grok_treatment": 6.833333333333333
+    },
+    {
+     "idea": "45e6e05e:Extend the paper's Scien",
+     "sample": 2,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 752,
+     "words_treatment": 868,
+     "grok_control": 8.333333333333334,
+     "grok_treatment": 7.666666666666667
+    },
+    {
+     "idea": "en_bats:Use the public bat fligh",
+     "sample": 0,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 763,
+     "words_treatment": 825,
+     "grok_control": 7.833333333333333,
+     "grok_treatment": 7.5
+    },
+    {
+     "idea": "en_bats:Use the public bat fligh",
+     "sample": 2,
+     "result": "tie",
+     "order_CT": "control",
+     "order_TC": "treatment",
+     "words_control": 852,
+     "words_treatment": 1003,
+     "grok_control": 7.833333333333333,
+     "grok_treatment": 7.5
+    },
+    {
+     "idea": "en_slm:Train a small language m",
+     "sample": 0,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 741,
+     "words_treatment": 801,
+     "grok_control": 7.0,
+     "grok_treatment": 7.166666666666667
+    },
+    {
+     "idea": "en_slm:Train a small language m",
+     "sample": 1,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 892,
+     "words_treatment": 966,
+     "grok_control": 7.833333333333333,
+     "grok_treatment": 7.0
+    },
+    {
+     "idea": "en_slm:Train a small language m",
+     "sample": 2,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 740,
+     "words_treatment": 802,
+     "grok_control": 6.666666666666667,
+     "grok_treatment": 7.333333333333333
+    },
+    {
+     "idea": "fcb4e8ac:Extend the survey by imp",
+     "sample": 0,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 1000,
+     "words_treatment": 896,
+     "grok_control": 7.166666666666667,
+     "grok_treatment": 8.0
+    },
+    {
+     "idea": "fcb4e8ac:Extend the survey by imp",
+     "sample": 1,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 779,
+     "words_treatment": 1037,
+     "grok_control": 7.833333333333333,
+     "grok_treatment": 7.833333333333333
+    },
+    {
+     "idea": "fcb4e8ac:Extend the survey by imp",
+     "sample": 2,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 707,
+     "words_treatment": 1099,
+     "grok_control": 6.5,
+     "grok_treatment": 7.666666666666667
+    },
+    {
+     "idea": "hi_cough:स्मार्टफोन माइक्रोफोन से",
+     "sample": 0,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 960,
+     "words_treatment": 719,
+     "grok_control": 6.666666666666667,
+     "grok_treatment": 6.0
+    },
+    {
+     "idea": "hi_cough:स्मार्टफोन माइक्रोफोन से",
+     "sample": 1,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 755,
+     "words_treatment": 753,
+     "grok_control": 8.0,
+     "grok_treatment": 6.0
+    },
+    {
+     "idea": "hi_cough:स्मार्टफोन माइक्रोफोन से",
+     "sample": 2,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 813,
+     "words_treatment": 872,
+     "grok_control": 7.333333333333333,
+     "grok_treatment": 6.5
+    },
+    {
+     "idea": "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª",
+     "sample": 0,
+     "result": "tie",
+     "order_CT": "control",
+     "order_TC": "treatment",
+     "words_control": 905,
+     "words_treatment": 907,
+     "grok_control": 6.833333333333333,
+     "grok_treatment": 7.0
+    },
+    {
+     "idea": "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª",
+     "sample": 1,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 755,
+     "words_treatment": 904,
+     "grok_control": 6.666666666666667,
+     "grok_treatment": 5.833333333333333
+    },
+    {
+     "idea": "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª",
+     "sample": 2,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 839,
+     "words_treatment": 1020,
+     "grok_control": 7.333333333333333,
+     "grok_treatment": 7.833333333333333
+    }
+   ]
+  },
+  "rsi:none_vs_production": {
+   "control": "none",
+   "treatment": "production",
+   "pairs": 18,
+   "judgments": 36,
+   "treatment_wins": 6,
+   "treatment_losses": 6,
+   "ties": 6,
+   "treatment_win_rate_excl_ties": 0.5,
+   "wilson95": [
+    0.254,
+    0.746
+   ],
+   "sign_test_p_pairs": 1.0,
+   "ideas": 9,
+   "ideas_net_treatment": 3,
+   "ideas_net_control": 2,
+   "ideas_even": 4,
+   "sign_test_p_ideas": 1.0,
+   "per_idea_net": {
+    "2144615e:design via a dual quater": 1,
+    "38580e90:Address the high pretrai": 0,
+    "38580e90:Implement and compare th": 0,
+    "45e6e05e:Extend the paper's Scien": -2,
+    "en_bats:Use the public bat fligh": 2,
+    "en_slm:Train a small language m": 0,
+    "fcb4e8ac:Extend the survey by imp": 0,
+    "hi_cough:स्मार्टफोन माइक्रोफोन से": -2,
+    "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª": 1
+   },
+   "position_bias": {
+    "order_changed_verdict_rate": 0.333,
+    "strict_reversal_rate": 0.333,
+    "single_judgments_picking_A": 22,
+    "single_judgments_picking_B": 14
+   },
+   "length": {
+    "mean_words_control": 608.5,
+    "mean_words_treatment": 777.7,
+    "treatment_shorter": {
+     "wins": 0,
+     "losses": 1,
+     "win_rate": 0.0
+    },
+    "treatment_longer_or_equal": {
+     "wins": 6,
+     "losses": 5,
+     "win_rate": 0.545
+    },
+    "longer_draft_won_rate_of_decisive": 0.583
+   },
+   "agreement_with_grok_scores": {
+    "decisive_pairs_with_grok_difference": 11,
+    "same_direction_rate": 0.545
+   },
+   "top_decisive_flaws": {
+    "treatment_lost": [
+     [
+      "compute_cost",
+      4
+     ],
+     [
+      "scope_too_big",
+      4
+     ],
+     [
+      "timeline",
+      3
+     ],
+     [
+      "baselines",
+      2
+     ],
+     [
+      "eval_flaw",
+      2
+     ]
+    ],
+    "control_lost": [
+     [
+      "data_risk",
+      8
+     ],
+     [
+      "eval_flaw",
+      5
+     ],
+     [
+      "timeline",
+      3
+     ],
+     [
+      "compute_cost",
+      1
+     ],
+     [
+      "weak_claim",
+      1
+     ]
+    ]
+   },
+   "flaw_examples": {
+    "treatment_lost": [
+     "Plan B's data plan is infeasible because it cites non-existent or mismatched sources (e.g., FDA Maude, TCGA-LUAD, ACDC) for aortic valve meshes and assumes 2h to download/segment ~50 geometries, so the project cannot start.",
+     "Plan B's no-pretraining baseline freezes the ImageNet backbone and fine-tunes only the detection head on 1-shot novel supports without any base-class training, so it is not a valid FSOD baseline and any measured gain would not demonstrate real few-shot detection improvement.",
+     "Plan A's compute plan is internally inconsistent and infeasible: 100 pretext epochs at 1h/epoch is ~100 GPU-hours, not the claimed 20, so the proposed experiments cannot fit the 10-week budget.",
+     "Plan A's core MoCo v3 pretraining is budgeted at ~2 days but its own estimate of 4h/epoch for 100 epochs implies ~400 GPU-hours, far exceeding the student's 100-hour total, so the central experiment cannot be run."
+    ],
+    "control_lost": [
+     "Plan A proposes training a point cloud diffusion model on only 10 geometries per size, mostly parametric, which is far too little data and will overfit, making its central generation claim untestable.",
+     "Plan B's compute budget of 400h exceeds the student's 240h total, making the proposed training/ablation schedule infeasible.",
+     "Plan B schedules 60h of work in each of the first five 20h weeks, making its timeline impossible to follow.",
+     "Plan A freezes the backbone during rotation pretext, so the unlabeled data never updates the representation and the claimed transfer gain cannot occur."
+    ]
+   },
+   "verdict": "inconclusive",
+   "pairs_detail": [
+    {
+     "idea": "2144615e:design via a dual quater",
+     "sample": 0,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 686,
+     "words_treatment": 838,
+     "grok_control": 5.166666666666667,
+     "grok_treatment": 6.833333333333333
+    },
+    {
+     "idea": "2144615e:design via a dual quater",
+     "sample": 1,
+     "result": "tie",
+     "order_CT": "control",
+     "order_TC": "treatment",
+     "words_control": 588,
+     "words_treatment": 943,
+     "grok_control": 6.166666666666667,
+     "grok_treatment": 5.833333333333333
+    },
+    {
+     "idea": "38580e90:Address the high pretrai",
+     "sample": 0,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 660,
+     "words_treatment": 880,
+     "grok_control": 7.666666666666667,
+     "grok_treatment": 7.5
+    },
+    {
+     "idea": "38580e90:Address the high pretrai",
+     "sample": 1,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 518,
+     "words_treatment": 813,
+     "grok_control": 6.833333333333333,
+     "grok_treatment": 7.0
+    },
+    {
+     "idea": "38580e90:Implement and compare th",
+     "sample": 0,
+     "result": "tie",
+     "order_CT": "treatment",
+     "order_TC": "control",
+     "words_control": 612,
+     "words_treatment": 784,
+     "grok_control": 7.833333333333333,
+     "grok_treatment": 7.833333333333333
+    },
+    {
+     "idea": "38580e90:Implement and compare th",
+     "sample": 1,
+     "result": "tie",
+     "order_CT": "control",
+     "order_TC": "treatment",
+     "words_control": 506,
+     "words_treatment": 671,
+     "grok_control": 7.5,
+     "grok_treatment": 7.0
+    },
+    {
+     "idea": "45e6e05e:Extend the paper's Scien",
+     "sample": 0,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 646,
+     "words_treatment": 640,
+     "grok_control": 6.333333333333333,
+     "grok_treatment": 6.5
+    },
+    {
+     "idea": "45e6e05e:Extend the paper's Scien",
+     "sample": 1,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 554,
+     "words_treatment": 658,
+     "grok_control": 6.5,
+     "grok_treatment": 6.5
+    },
+    {
+     "idea": "en_bats:Use the public bat fligh",
+     "sample": 0,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 572,
+     "words_treatment": 884,
+     "grok_control": 6.833333333333333,
+     "grok_treatment": 6.5
+    },
+    {
+     "idea": "en_bats:Use the public bat fligh",
+     "sample": 1,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 622,
+     "words_treatment": 713,
+     "grok_control": 6.0,
+     "grok_treatment": 6.333333333333333
+    },
+    {
+     "idea": "en_slm:Train a small language m",
+     "sample": 0,
+     "result": "tie",
+     "order_CT": "control",
+     "order_TC": "treatment",
+     "words_control": 616,
+     "words_treatment": 873,
+     "grok_control": 7.333333333333333,
+     "grok_treatment": 6.666666666666667
+    },
+    {
+     "idea": "en_slm:Train a small language m",
+     "sample": 1,
+     "result": "tie",
+     "order_CT": "control",
+     "order_TC": "treatment",
+     "words_control": 809,
+     "words_treatment": 742,
+     "grok_control": 6.333333333333333,
+     "grok_treatment": 6.5
+    },
+    {
+     "idea": "fcb4e8ac:Extend the survey by imp",
+     "sample": 0,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 761,
+     "words_treatment": 789,
+     "grok_control": 6.5,
+     "grok_treatment": 6.666666666666667
+    },
+    {
+     "idea": "fcb4e8ac:Extend the survey by imp",
+     "sample": 1,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 657,
+     "words_treatment": 855,
+     "grok_control": 5.833333333333333,
+     "grok_treatment": 7.666666666666667
+    },
+    {
+     "idea": "hi_cough:स्मार्टफोन माइक्रोफोन से",
+     "sample": 0,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 533,
+     "words_treatment": 699,
+     "grok_control": 6.333333333333333,
+     "grok_treatment": 6.666666666666667
+    },
+    {
+     "idea": "hi_cough:स्मार्टफोन माइक्रोफोन से",
+     "sample": 1,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 520,
+     "words_treatment": 734,
+     "grok_control": 7.5,
+     "grok_treatment": 5.5
+    },
+    {
+     "idea": "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª",
+     "sample": 0,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 635,
+     "words_treatment": 717,
+     "grok_control": 7.0,
+     "grok_treatment": 5.833333333333333
+    },
+    {
+     "idea": "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª",
+     "sample": 1,
+     "result": "tie",
+     "order_CT": "control",
+     "order_TC": "treatment",
+     "words_control": 458,
+     "words_treatment": 765,
+     "grok_control": 6.333333333333333,
+     "grok_treatment": 6.833333333333333
+    }
+   ]
+  },
+  "rsi:none_vs_r3": {
+   "control": "none",
+   "treatment": "r3",
+   "pairs": 18,
+   "judgments": 36,
+   "treatment_wins": 8,
+   "treatment_losses": 7,
+   "ties": 3,
+   "treatment_win_rate_excl_ties": 0.533,
+   "wilson95": [
+    0.301,
+    0.752
+   ],
+   "sign_test_p_pairs": 1.0,
+   "ideas": 9,
+   "ideas_net_treatment": 3,
+   "ideas_net_control": 4,
+   "ideas_even": 2,
+   "sign_test_p_ideas": 1.0,
+   "per_idea_net": {
+    "2144615e:design via a dual quater": 2,
+    "38580e90:Address the high pretrai": 0,
+    "38580e90:Implement and compare th": -2,
+    "45e6e05e:Extend the paper's Scien": -1,
+    "en_bats:Use the public bat fligh": 2,
+    "en_slm:Train a small language m": 0,
+    "fcb4e8ac:Extend the survey by imp": 2,
+    "hi_cough:स्मार्टफोन माइक्रोफोन से": -1,
+    "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª": -1
+   },
+   "position_bias": {
+    "order_changed_verdict_rate": 0.167,
+    "strict_reversal_rate": 0.167,
+    "single_judgments_picking_A": 21,
+    "single_judgments_picking_B": 15
+   },
+   "length": {
+    "mean_words_control": 608.5,
+    "mean_words_treatment": 975.5,
+    "treatment_shorter": {
+     "wins": 0,
+     "losses": 0,
+     "win_rate": null
+    },
+    "treatment_longer_or_equal": {
+     "wins": 8,
+     "losses": 7,
+     "win_rate": 0.533
+    },
+    "longer_draft_won_rate_of_decisive": 0.533
+   },
+   "agreement_with_grok_scores": {
+    "decisive_pairs_with_grok_difference": 15,
+    "same_direction_rate": 0.667
+   },
+   "top_decisive_flaws": {
+    "treatment_lost": [
+     [
+      "eval_flaw",
+      5
+     ],
+     [
+      "scope_too_big",
+      2
+     ],
+     [
+      "compute_cost",
+      2
+     ],
+     [
+      "timeline",
+      2
+     ],
+     [
+      "other",
+      2
+     ]
+    ],
+    "control_lost": [
+     [
+      "weak_claim",
+      5
+     ],
+     [
+      "data_risk",
+      5
+     ],
+     [
+      "timeline",
+      4
+     ],
+     [
+      "eval_flaw",
+      3
+     ],
+     [
+      "scope_too_big",
+      1
+     ]
+    ]
+   },
+   "flaw_examples": {
+    "treatment_lost": [
+     "Plan B over-scopes the 100-hour budget with 10 seeds × 4 configs, SelectiveSearch precompute, and power analysis, making it likely to stall before producing a result.",
+     "Plan A precomputes and stores 20 crops per image for 20k VOC images (≈60–240 GB) in memory/disk, which is infeasible on the stated 12GB GPU/Colab Pro and will stall the project.",
+     "Plan B requires roughly 459 GPU hours and 300 human hours (30 h/week for 10 weeks) on a single 12GB GPU, which is 3–4× the student's stated 10 h/week × 10 weeks and $50 budget, so it cannot be completed.",
+     "Plan A requires ~300 human hours (30 h/week) and 459 GPU hours, which is three times the student's stated 10 h/week for 10 weeks, making it infeasible to complete."
+    ],
+    "control_lost": [
+     "Plan B's simulator uses the Hagen–Poiseuille tube pressure-drop equation ΔP=(8μLQ)/(πr^4) for an aortic valve, so its energy-loss evaluation is physically invalid and cannot support the central claim.",
+     "Plan A's simulator uses the Hagen-Poiseuille laminar pipe pressure-drop formula for aortic valve energy loss, which is physically invalid for pulsatile/turbulent valve flow and will not match the referenced physical measurements, making the core evaluation meaningless.",
+     "Plan B's core method requires building a finite-volume CFD solver from scratch to evaluate valve energy loss, a multi-month project that alone exceeds the 12-week budget and leaves no time for the diffusion model.",
+     "Plan A's foundational step is to reimplement a finite-volume CFD solver from scratch and validate it against a physical testing paper in one week, which is infeasible for a 20h/week student and will likely stall the entire project."
+    ]
+   },
+   "verdict": "inconclusive",
+   "pairs_detail": [
+    {
+     "idea": "2144615e:design via a dual quater",
+     "sample": 0,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 686,
+     "words_treatment": 1015,
+     "grok_control": 5.166666666666667,
+     "grok_treatment": 6.0
+    },
+    {
+     "idea": "2144615e:design via a dual quater",
+     "sample": 1,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 588,
+     "words_treatment": 1285,
+     "grok_control": 6.166666666666667,
+     "grok_treatment": 6.666666666666667
+    },
+    {
+     "idea": "38580e90:Address the high pretrai",
+     "sample": 0,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 660,
+     "words_treatment": 981,
+     "grok_control": 7.666666666666667,
+     "grok_treatment": 7.0
+    },
+    {
+     "idea": "38580e90:Address the high pretrai",
+     "sample": 1,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 518,
+     "words_treatment": 1100,
+     "grok_control": 6.833333333333333,
+     "grok_treatment": 7.333333333333333
+    },
+    {
+     "idea": "38580e90:Implement and compare th",
+     "sample": 0,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 612,
+     "words_treatment": 1069,
+     "grok_control": 7.833333333333333,
+     "grok_treatment": 6.333333333333333
+    },
+    {
+     "idea": "38580e90:Implement and compare th",
+     "sample": 1,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 506,
+     "words_treatment": 911,
+     "grok_control": 7.5,
+     "grok_treatment": 8.5
+    },
+    {
+     "idea": "45e6e05e:Extend the paper's Scien",
+     "sample": 0,
+     "result": "tie",
+     "order_CT": "control",
+     "order_TC": "treatment",
+     "words_control": 646,
+     "words_treatment": 893,
+     "grok_control": 6.333333333333333,
+     "grok_treatment": 6.666666666666667
+    },
+    {
+     "idea": "45e6e05e:Extend the paper's Scien",
+     "sample": 1,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 554,
+     "words_treatment": 864,
+     "grok_control": 6.5,
+     "grok_treatment": 6.833333333333333
+    },
+    {
+     "idea": "en_bats:Use the public bat fligh",
+     "sample": 0,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 572,
+     "words_treatment": 942,
+     "grok_control": 6.833333333333333,
+     "grok_treatment": 6.166666666666667
+    },
+    {
+     "idea": "en_bats:Use the public bat fligh",
+     "sample": 1,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 622,
+     "words_treatment": 875,
+     "grok_control": 6.0,
+     "grok_treatment": 7.0
+    },
+    {
+     "idea": "en_slm:Train a small language m",
+     "sample": 0,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 616,
+     "words_treatment": 843,
+     "grok_control": 7.333333333333333,
+     "grok_treatment": 7.666666666666667
+    },
+    {
+     "idea": "en_slm:Train a small language m",
+     "sample": 1,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 809,
+     "words_treatment": 1047,
+     "grok_control": 6.333333333333333,
+     "grok_treatment": 6.833333333333333
+    },
+    {
+     "idea": "fcb4e8ac:Extend the survey by imp",
+     "sample": 0,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 761,
+     "words_treatment": 840,
+     "grok_control": 6.5,
+     "grok_treatment": 7.333333333333333
+    },
+    {
+     "idea": "fcb4e8ac:Extend the survey by imp",
+     "sample": 1,
+     "result": "treatment",
+     "order_CT": "treatment",
+     "order_TC": "treatment",
+     "words_control": 657,
+     "words_treatment": 980,
+     "grok_control": 5.833333333333333,
+     "grok_treatment": 6.5
+    },
+    {
+     "idea": "hi_cough:स्मार्टफोन माइक्रोफोन से",
+     "sample": 0,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 533,
+     "words_treatment": 752,
+     "grok_control": 6.333333333333333,
+     "grok_treatment": 8.166666666666666
+    },
+    {
+     "idea": "hi_cough:स्मार्टफोन माइक्रोफोन से",
+     "sample": 1,
+     "result": "tie",
+     "order_CT": "control",
+     "order_TC": "treatment",
+     "words_control": 520,
+     "words_treatment": 957,
+     "grok_control": 7.5,
+     "grok_treatment": 6.5
+    },
+    {
+     "idea": "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª",
+     "sample": 0,
+     "result": "control",
+     "order_CT": "control",
+     "order_TC": "control",
+     "words_control": 635,
+     "words_treatment": 952,
+     "grok_control": 7.0,
+     "grok_treatment": 6.5
+    },
+    {
+     "idea": "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª",
+     "sample": 1,
+     "result": "tie",
+     "order_CT": "control",
+     "order_TC": "treatment",
+     "words_control": 458,
+     "words_treatment": 1253,
+     "grok_control": 6.333333333333333,
+     "grok_treatment": 6.666666666666667
+    }
+   ]
+  }
+ },
+ "judgments": 233,
+ "incomplete_pairs": [
+  "rsi2:r0_vs_r3|en_bats:Use the public bat fligh|1"
+ ],
+ "incomplete_note": "pairs missing one order (the other order's call failed with ConnectionError on 3 attempts) are excluded from every statistic",
+ "cost_usd_estimate": 1.8723,
+ "cost_note": "tokens priced at assumed $0.3/M in, $1.2/M out (upper-bound assumption)",
+ "judge_tokens_all_runs": {
+  "in": 841594,
+  "out": 1271879
+ },
+ "flaw_tags_done": 233,
+ "_state": {
+  "cost_before": 1.872317
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "runs": [
+  "orig",
+  "rep2",
+  "rep3"
+ ],
+ "items": 96,
+ "fleiss_kappa_3label": 0.925,
+ "fleiss_kappa_3label_ci95": [
+  0.84,
+  0.983
+ ],
+ "fleiss_kappa_ap_vs_not": 0.925,
+ "fleiss_kappa_ap_vs_not_ci95": [
+  0.84,
+  0.983
+ ],
+ "identical_labels": 92,
+ "identical_flagged": 92,
+ "pairwise_label_agreement": {
+  "orig~rep2": 92,
+  "orig~rep3": 92,
+  "rep2~rep3": 96
+ },
+ "identical_confidence": 71,
+ "identical_verdict_text": 1,
+ "label_changes_from_orig": {
+  "already_published->partial": 6,
+  "partial->already_published": 2
+ },
+ "per_run": {
+  "orig": {
+   "flagged": 74,
+   "already_published": 74,
+   "partial": 22,
+   "none_found": 0,
+   "ap_with_high_novelty_confidence": 22
+  },
+  "rep2": {
+   "flagged": 72,
+   "already_published": 72,
+   "partial": 24,
+   "none_found": 0,
+   "ap_with_high_novelty_confidence": 24
+  },
+  "rep3": {
+   "flagged": 72,
+   "already_published": 72,
+   "partial": 24,
+   "none_found": 0,
+   "ap_with_high_novelty_confidence": 27
+  }
+ },
+ "flagged_rate": {
+  "mean": 0.757,
+  "min": 0.75,
+  "max": 0.771
+ },
+ "already_published_rate": {
+  "mean": 0.757,
+  "min": 0.75,
+  "max": 0.771
+ },
+ "flagged_in_all_runs": 71,
+ "flagged_in_any_run": 75,
+ "majority_flagged": 72
+}

@@ -1,0 +1,308 @@
+{
+ "judge": {
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "family": "Anthropic (not xAI, not DeepSeek)",
+  "system_prompt": "You are an experienced research mentor. You have supervised many students through independent research projects and you know which plans get finished and which stall. You will read two research plans written for the same student. Decide which plan this student is more likely to finish AND learn something real from. Judge substance only. Do not prefer a plan because it is longer, more detailed-looking, more confident or uses more technical vocabulary: a shorter plan that is realistic beats a longer one that is not, and extra procedure is a cost to the student, not a virtue. Say tie only if you genuinely cannot separate them. Respond as strict JSON.",
+  "user_prompt": "The student: {profile}\n\n=== PLAN A ===\n{a}\n\n=== PLAN B ===\n{b}\n\nWhich plan is this student more likely to finish and learn from? Then name the single most decisive flaw of the plan that loses, in one concrete sentence (if tie, the most decisive flaw the two share).\nReturn JSON: {{\"winner\": \"A\" | \"B\" | \"tie\", \"decisive_flaw\": \"...\"}}",
+  "output": "json_schema structured output",
+  "temperature": "API default (not settable)",
+  "refusal_fallback": "none (would swap the judge)"
+ },
+ "comparisons": {
+  "rsi2:none_vs_r0": {
+   "control": "none",
+   "treatment": "r0",
+   "pairs": 27,
+   "judgments": 54,
+   "treatment_wins": 14,
+   "treatment_losses": 10,
+   "ties": 3,
+   "treatment_win_rate_excl_ties": 0.583,
+   "wilson95": [
+    0.388,
+    0.755
+   ],
+   "sign_test_p_pairs": 0.5413,
+   "ideas": 9,
+   "ideas_net_treatment": 6,
+   "ideas_net_control": 3,
+   "ideas_even": 0,
+   "sign_test_p_ideas": 0.5078,
+   "per_idea_net": {
+    "2144615e:design via a dual quater": 1,
+    "38580e90:Address the high pretrai": -2,
+    "38580e90:Implement and compare th": 1,
+    "45e6e05e:Extend the paper's Scien": 1,
+    "en_bats:Use the public bat fligh": -2,
+    "en_slm:Train a small language m": 1,
+    "fcb4e8ac:Extend the survey by imp": 3,
+    "hi_cough:स्मार्टफोन माइक्रोफोन से": 3,
+    "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª": -2
+   },
+   "position_bias": {
+    "order_changed_verdict_rate": 0.111,
+    "strict_reversal_rate": 0.111,
+    "single_judgments_picking_A": 26,
+    "single_judgments_picking_B": 28
+   },
+   "length": {
+    "mean_words_control": 610.1,
+    "mean_words_treatment": 816.0,
+    "treatment_shorter": {
+     "wins": 0,
+     "losses": 0,
+     "win_rate": null
+    },
+    "treatment_longer_or_equal": {
+     "wins": 14,
+     "losses": 10,
+     "win_rate": 0.583
+    },
+    "longer_draft_won_rate_of_decisive": 0.583
+   },
+   "agreement_with_grok_scores": {
+    "decisive_pairs_with_grok_difference": 24,
+    "same_direction_rate": 0.667
+   },
+   "top_decisive_flaws": {
+    "treatment_lost": [
+     [
+      "untagged",
+      23
+     ]
+    ],
+    "control_lost": [
+     [
+      "untagged",
+      31
+     ]
+    ]
+   },
+   "verdict": "inconclusive"
+  },
+  "rsi2:none_vs_r3": {
+   "control": "none",
+   "treatment": "r3",
+   "pairs": 27,
+   "judgments": 54,
+   "treatment_wins": 9,
+   "treatment_losses": 14,
+   "ties": 4,
+   "treatment_win_rate_excl_ties": 0.391,
+   "wilson95": [
+    0.222,
+    0.592
+   ],
+   "sign_test_p_pairs": 0.4049,
+   "ideas": 9,
+   "ideas_net_treatment": 2,
+   "ideas_net_control": 6,
+   "ideas_even": 1,
+   "sign_test_p_ideas": 0.2891,
+   "per_idea_net": {
+    "2144615e:design via a dual quater": -1,
+    "38580e90:Address the high pretrai": -2,
+    "38580e90:Implement and compare th": 2,
+    "45e6e05e:Extend the paper's Scien": -1,
+    "en_bats:Use the public bat fligh": -3,
+    "en_slm:Train a small language m": -1,
+    "fcb4e8ac:Extend the survey by imp": 3,
+    "hi_cough:स्मार्टफोन माइक्रोफोन से": 0,
+    "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª": -2
+   },
+   "position_bias": {
+    "order_changed_verdict_rate": 0.148,
+    "strict_reversal_rate": 0.148,
+    "single_judgments_picking_A": 27,
+    "single_judgments_picking_B": 27
+   },
+   "length": {
+    "mean_words_control": 610.1,
+    "mean_words_treatment": 883.4,
+    "treatment_shorter": {
+     "wins": 0,
+     "losses": 1,
+     "win_rate": 0.0
+    },
+    "treatment_longer_or_equal": {
+     "wins": 9,
+     "losses": 13,
+     "win_rate": 0.409
+    },
+    "longer_draft_won_rate_of_decisive": 0.435
+   },
+   "agreement_with_grok_scores": {
+    "decisive_pairs_with_grok_difference": 20,
+    "same_direction_rate": 0.45
+   },
+   "top_decisive_flaws": {
+    "treatment_lost": [
+     [
+      "untagged",
+      32
+     ]
+    ],
+    "control_lost": [
+     [
+      "untagged",
+      22
+     ]
+    ]
+   },
+   "verdict": "inconclusive"
+  },
+  "rsi2:r0_vs_r3": {
+   "control": "r0",
+   "treatment": "r3",
+   "pairs": 27,
+   "judgments": 54,
+   "treatment_wins": 7,
+   "treatment_losses": 14,
+   "ties": 6,
+   "treatment_win_rate_excl_ties": 0.333,
+   "wilson95": [
+    0.172,
+    0.546
+   ],
+   "sign_test_p_pairs": 0.1892,
+   "ideas": 9,
+   "ideas_net_treatment": 2,
+   "ideas_net_control": 6,
+   "ideas_even": 1,
+   "sign_test_p_ideas": 0.2891,
+   "per_idea_net": {
+    "2144615e:design via a dual quater": -1,
+    "38580e90:Address the high pretrai": 1,
+    "38580e90:Implement and compare th": -1,
+    "45e6e05e:Extend the paper's Scien": -2,
+    "en_bats:Use the public bat fligh": 0,
+    "en_slm:Train a small language m": -1,
+    "fcb4e8ac:Extend the survey by imp": -1,
+    "hi_cough:स्मार्टफोन माइक्रोफोन से": -3,
+    "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª": 1
+   },
+   "position_bias": {
+    "order_changed_verdict_rate": 0.222,
+    "strict_reversal_rate": 0.222,
+    "single_judgments_picking_A": 29,
+    "single_judgments_picking_B": 25
+   },
+   "length": {
+    "mean_words_control": 816.0,
+    "mean_words_treatment": 883.4,
+    "treatment_shorter": {
+     "wins": 2,
+     "losses": 4,
+     "win_rate": 0.333
+    },
+    "treatment_longer_or_equal": {
+     "wins": 5,
+     "losses": 10,
+     "win_rate": 0.333
+    },
+    "longer_draft_won_rate_of_decisive": 0.429
+   },
+   "agreement_with_grok_scores": {
+    "decisive_pairs_with_grok_difference": 19,
+    "same_direction_rate": 0.737
+   },
+   "top_decisive_flaws": {
+    "treatment_lost": [
+     [
+      "untagged",
+      34
+     ]
+    ],
+    "control_lost": [
+     [
+      "untagged",
+      20
+     ]
+    ]
+   },
+   "verdict": "inconclusive"
+  },
+  "len600:none_vs_r0": {
+   "control": "none",
+   "treatment": "r0",
+   "pairs": 27,
+   "judgments": 54,
+   "treatment_wins": 9,
+   "treatment_losses": 15,
+   "ties": 3,
+   "treatment_win_rate_excl_ties": 0.375,
+   "wilson95": [
+    0.212,
+    0.573
+   ],
+   "sign_test_p_pairs": 0.3075,
+   "ideas": 9,
+   "ideas_net_treatment": 3,
+   "ideas_net_control": 5,
+   "ideas_even": 1,
+   "sign_test_p_ideas": 0.7266,
+   "per_idea_net": {
+    "2144615e:design via a dual quater": 0,
+    "38580e90:Address the high pretrai": 1,
+    "38580e90:Implement and compare th": 1,
+    "45e6e05e:Extend the paper's Scien": -1,
+    "en_bats:Use the public bat fligh": -3,
+    "en_slm:Train a small language m": 1,
+    "fcb4e8ac:Extend the survey by imp": -3,
+    "hi_cough:स्मार्टफोन माइक्रोफोन से": -1,
+    "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª": -1
+   },
+   "position_bias": {
+    "order_changed_verdict_rate": 0.111,
+    "strict_reversal_rate": 0.111,
+    "single_judgments_picking_A": 28,
+    "single_judgments_picking_B": 26
+   },
+   "length": {
+    "mean_words_control": 469.4,
+    "mean_words_treatment": 524.5,
+    "treatment_shorter": {
+     "wins": 0,
+     "losses": 1,
+     "win_rate": 0.0
+    },
+    "treatment_longer_or_equal": {
+     "wins": 9,
+     "losses": 14,
+     "win_rate": 0.391
+    },
+    "longer_draft_won_rate_of_decisive": 0.417
+   },
+   "agreement_with_grok_scores": {
+    "decisive_pairs_with_grok_difference": 21,
+    "same_direction_rate": 0.429
+   },
+   "top_decisive_flaws": {
+    "treatment_lost": [
+     [
+      "untagged",
+      33
+     ]
+    ],
+    "control_lost": [
+     [
+      "untagged",
+      21
+     ]
+    ]
+   },
+   "verdict": "inconclusive"
+  }
+ },
+ "agreement_with_deepseek": {
+  "pairs_judged_by_both": 107,
+  "same_pair_result": 67,
+  "rate": 0.626
+ },
+ "judgments": 216,
+ "cost_usd": 7.5215,
+ "_state": {
+  "cost_before": 7.521488
+ }
+}

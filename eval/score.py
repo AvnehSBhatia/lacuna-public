@@ -17,7 +17,7 @@ import math
 from collections import defaultdict
 from pathlib import Path
 
-ORDER = ["llm_only", "arxiv_naive", "openalex_naive", "deployed", "v2_arxiv", "v2_openalex", "v2_full"]
+ORDER = ["llm_only", "arxiv_naive", "openalex_naive", "deployed", "deployed_oa", "v2_arxiv", "v2_openalex", "v2_full"]
 
 
 def wilson(k, n, z=1.96):

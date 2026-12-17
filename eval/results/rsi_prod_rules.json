@@ -1,0 +1,202 @@
+[
+ {
+  "name": "define-achievable-targets",
+  "rule": "Ensure the proposed target is physically attainable given domain constraints and rewrite the research question to precisely match.",
+  "learned_from": "run promptqa2"
+ },
+ {
+  "name": "avoid-lossy-targets",
+  "rule": "When conditioning on derived or aggregated metrics like ratios, use the full set of underlying variables or explicitly justify the choice.",
+  "learned_from": "run promptqa2"
+ },
+ {
+  "name": "preempt-lit-review",
+  "rule": "Conduct and cite a thorough literature review before drafting to accurately frame novelty and gaps.",
+  "learned_from": "run promptqa2"
+ },
+ {
+  "name": "avoid-binning-continuous",
+  "rule": "Avoid discretizing continuous variables into bins; embed them continuously such as with sinusoidal encodings.",
+  "learned_from": "run promptqa2"
+ },
+ {
+  "name": "define-gen-tests",
+  "rule": "Define generalization test sets explicitly, clarifying held-out combinations or regimes.",
+  "learned_from": "run promptqa2"
+ },
+ {
+  "name": "domain-appropriate-reps",
+  "rule": "Use input representations and post-processing appropriate to the domain, including validity filters for generated outputs.",
+  "learned_from": "run promptqa2"
+ },
+ {
+  "name": "justify-fixed-params",
+  "rule": "Explicitly justify fixed parameters across varying conditions and plan sensitivity analyses.",
+  "learned_from": "run promptqa2"
+ },
+ {
+  "name": "include-broad-baselines",
+  "rule": "Include a diverse set of baselines, including non-generative methods like optimization or retrieval.",
+  "learned_from": "run promptqa2"
+ },
+ {
+  "name": "domain-metrics",
+  "rule": "Select evaluation metrics semantically relevant to the domain instead of generic ones from unrelated fields.",
+  "learned_from": "run promptqa2"
+ },
+ {
+  "name": "match-compute-budget",
+  "rule": "Verify that the full experimental plan, including cross-validation, fits the stated compute budget.",
+  "learned_from": "run promptqa2"
+ },
+ {
+  "name": "report-with-validity",
+  "rule": "Report primary metrics alongside domain validity indicators like convergence or feasibility rates.",
+  "learned_from": "run promptqa2"
+ },
+ {
+  "name": "replicate-first",
+  "rule": "First replicate and report baseline performance before extending to novel methods.",
+  "learned_from": "run promptqa2"
+ },
+ {
+  "name": "budget-data-cleaning",
+  "rule": "Budget time for cleaning raw data sources, including handling inconsistencies and non-convergences.",
+  "learned_from": "run promptqa2"
+ },
+ {
+  "name": "clean-citations",
+  "rule": "Remove irrelevant or erroneous citations to maintain reviewer trust.",
+  "learned_from": "run promptqa2"
+ },
+ {
+  "name": "fair-baseline-comparisons",
+  "rule": "Ensure baselines receive equivalent conditioning or information advantages as the proposed method to enable fair performance comparisons.",
+  "learned_from": "run 02210b43"
+ },
+ {
+  "name": "separate-metric-reporting",
+  "rule": "Report performance separately for each evaluation metric rather than using composite averages for primary claims.",
+  "learned_from": "run 02210b43"
+ },
+ {
+  "name": "substantiate-predictions",
+  "rule": "Justify any quantitative predictions of performance improvements with evidence or analysis rather than speculation.",
+  "learned_from": "run 02210b43"
+ },
+ {
+  "name": "specify-processing-parameters",
+  "rule": "Explicitly specify all parameters and assumptions in data generation, simulation, or preprocessing pipelines.",
+  "learned_from": "run 02210b43"
+ },
+ {
+  "name": "pilot-estimate-validation",
+  "rule": "Conduct pilot experiments early to validate time and compute estimates before committing to the full plan.",
+  "learned_from": "run 02210b43"
+ },
+ {
+  "name": "precise-metric-definitions",
+  "rule": "Define evaluation metrics precisely using standard terminology without conflating distinct methods.",
+  "learned_from": "run 02210b43"
+ },
+ {
+  "name": "recompute-augmentation-labels",
+  "rule": "Recompute all derived labels accurately whenever data augmentations alter underlying properties.",
+  "learned_from": "run 02210b43"
+ },
+ {
+  "name": "per-instance-training",
+  "rule": "Base training epochs and batches on unique instances rather than total derived samples when data are highly correlated across instances.",
+  "learned_from": "run 02210b43"
+ },
+ {
+  "name": "align-claims-to-resolved-scope",
+  "rule": "Reframe all claims, titles, abstracts, and terminology to precisely match the scale, complexity, and conditions of the resolved experimental scope.",
+  "learned_from": "run eebbf9ba"
+ },
+ {
+  "name": "validate-surrogate-model-fidelity",
+  "rule": "Select and validate surrogate models or distributions that preserve the essential statistical properties, such as asymmetry, positivity constraints, and heavy tails, of the target phenomenon.",
+  "learned_from": "run eebbf9ba"
+ },
+ {
+  "name": "include-mitigation-augmented-baselines",
+  "rule": "Incorporate baselines augmented with conventional techniques that directly address the primary challenge to isolate the novel contribution.",
+  "learned_from": "run eebbf9ba"
+ },
+ {
+  "name": "justify-data-acquisition-tradeoffs",
+  "rule": "Explicitly describe and justify the selected data acquisition method in the methods section, evaluating common alternatives and addressing trade-offs such as accuracy versus reproducibility.",
+  "learned_from": "run 499b7d3a"
+ },
+ {
+  "name": "justify-metric-thresholds",
+  "rule": "Justify all numerical thresholds in evaluation metrics with empirical analyses such as ROC curves, calibration sweeps, or sensitivity tests.",
+  "learned_from": "run 35fdca48"
+ },
+ {
+  "name": "use-state-of-the-art-baselines",
+  "rule": "Include state-of-the-art baselines competitive with the proposed method to preempt claims of underpowered comparisons.",
+  "learned_from": "run 35fdca48"
+ },
+ {
+  "name": "avoid-trivial-task-design",
+  "rule": "Introduce realistic uncertainties, delays, or conflicts into the task to ensure it demands the novel mechanism rather than exploiting deterministic correlations.",
+  "learned_from": "run 35fdca48"
+ },
+ {
+  "name": "align-architecture-to-dataflow",
+  "rule": "Design model architectures whose nodes, edges, and recurrent structures mirror the target process's computational dataflow graph.",
+  "learned_from": "run 1366a167"
+ },
+ {
+  "name": "use-multiple-independent-generators",
+  "rule": "Generate datasets using at least two independent implementations of the target process and cross-evaluate models trained on one against data from the other.",
+  "learned_from": "run 1366a167"
+ },
+ {
+  "name": "define-higher-order-features-exactly",
+  "rule": "Define higher-order interaction features using precise mathematical formulas over multiple related input instances, such as four-point finite differences.",
+  "learned_from": "run 1366a167"
+ },
+ {
+  "name": "prioritize-distinguisher-tasks",
+  "rule": "Frame primary evaluations as classification tasks distinguishing trajectories from the target process versus matched random or control processes.",
+  "learned_from": "run 1366a167"
+ },
+ {
+  "name": "integrate-into-production-framework",
+  "rule": "Implement the proposed method as a native extension within established production frameworks to incorporate critical optimizations like advanced memory management and batching.",
+  "learned_from": "run b13e61ba"
+ },
+ {
+  "name": "minimize-profiling-overhead",
+  "rule": "Design monitoring and decision components to incur negligible overhead through approximations, sampling, or asynchronous execution to preserve net performance gains.",
+  "learned_from": "run b13e61ba"
+ },
+ {
+  "name": "benchmark-dynamic-workloads",
+  "rule": "Evaluate under stochastic non-stationary workload distributions while reporting tail performance metrics such as high-percentile latencies alongside averages.",
+  "learned_from": "run b13e61ba"
+ },
+ {
+  "name": "avoid-inplace-mutations",
+  "rule": "Implement dynamic transformations on data structures using separate allocation pools and atomic logical-to-physical remapping instead of in-place modifications to maintain low-level kernel alignment invariants.",
+  "learned_from": "run b13e61ba"
+ },
+ {
+  "name": "batch-hardware-transfers",
+  "rule": "Aggregate small data transfers across hardware boundaries into contiguous chunks meeting minimum size thresholds to saturate bandwidth and minimize per-transfer overheads.",
+  "learned_from": "run b13e61ba"
+ },
+ {
+  "name": "validate-selection-polarity",
+  "rule": "Explicitly define whether high or low values of proxy metrics signal retention or eviction priorities, and include ablations testing the inverted polarity.",
+  "learned_from": "run b13e61ba"
+ },
+ {
+  "name": "formalize-heuristic-policies",
+  "rule": "Reframe ad-hoc heuristic rules governing decisions as a single composite objective function balancing all constrained performance dimensions.",
+  "learned_from": "run b13e61ba"
+ }
+]

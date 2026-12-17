@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lacuna human check</title>
+<style>
+  :root {
+    --bg: #f6f1e7; --ink: #1d1b18; --muted: #6b645a; --line: #d9d0bf;
+    --accent: #b5501c; --card: #fffdf8;
+    --yes: #2f6b3a; --part: #9a6a12; --no: #8a2a20; --skip: #555;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); }
+  body { font: 19px/1.55 "STIX Two Text", Georgia, "Times New Roman", serif; display: flex; flex-direction: column; }
+  .mono { font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; }
+  header { display: flex; align-items: center; gap: 18px; padding: 12px 28px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  header .count { color: var(--muted); white-space: nowrap; }
+  header .saved { color: var(--muted); min-width: 120px; text-align: right; white-space: nowrap; }
+  header .saved.err { color: var(--no); font-weight: 600; }
+  .bar { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .bar > div { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  main { flex: 1; display: grid; grid-template-columns: 1fr 1.25fr; gap: 0; min-height: 0; }
+  section { padding: 26px 34px; overflow-y: auto; min-height: 0; }
+  section + section { border-left: 1px solid var(--line); background: var(--card); }
+  .label { font: 600 12px/1 "IBM Plex Mono", ui-monospace, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+  .idea { font-size: 25px; line-height: 1.5; }
+  .title { font-size: 25px; line-height: 1.3; font-weight: 600; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 15px; margin-bottom: 16px; }
+  .abstract { font-size: 19px; }
+  footer { border-top: 1px solid var(--line); padding: 14px 28px 18px; }
+  .q { font-size: 21px; font-weight: 600; margin-bottom: 10px; }
+  .keys { display: flex; gap: 12px; flex-wrap: wrap; }
+  .key { display: flex; align-items: center; gap: 10px; border: 1.5px solid var(--line); border-radius: 6px; padding: 8px 14px; font-size: 16px; cursor: pointer; background: var(--card); user-select: none; }
+  .key b { font: 700 15px/1 "IBM Plex Mono", ui-monospace, Menlo, monospace; border: 1.5px solid currentColor; border-radius: 4px; padding: 4px 8px; }
+  .key[data-k="1"] b { color: var(--yes); } .key[data-k="2"] b { color: var(--part); }
+  .key[data-k="3"] b { color: var(--no); } .key[data-k="s"] b { color: var(--skip); }
+  .key.on { border-color: var(--accent); background: #fbe9dc; }
+  .key.flash { transform: scale(.97); }
+  .hint { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  .screen { flex: 1; display: none; align-items: center; justify-content: center; padding: 30px; }
+  .screen.show { display: flex; }
+  .panel { max-width: 760px; font-size: 20px; }
+  .panel h1 { font-size: 32px; margin: 0 0 12px; }
+  .panel li { margin: 6px 0; }
+  .panel input { font: 20px "STIX Two Text", Georgia, serif; padding: 6px 10px; border: 1.5px solid var(--line); border-radius: 5px; width: 260px; background: var(--card); }
+  .panel button { font: 600 18px "STIX Two Text", Georgia, serif; padding: 8px 22px; border: 0; border-radius: 5px; background: var(--accent); color: #fff; cursor: pointer; margin-left: 10px; }
+  .hidden { display: none !important; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } section + section { border-left: 0; border-top: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<header>
+  <span class="mono count" id="count">0 / 0</span>
+  <div class="bar"><div id="bar"></div></div>
+  <span class="mono saved" id="saved"></span>
+</header>
+
+<div class="screen show" id="start">
+  <div class="panel">
+    <h1>Does this paper already do this idea?</h1>
+    <p>Each screen shows a research idea on the left and one published paper on the right. Read the idea, skim the paper, press one key.</p>
+    <ul>
+      <li><b class="mono">1</b> Yes: the same problem and the same core approach.</li>
+      <li><b class="mono">2</b> Partly: it shares the problem or the approach, not both.</li>
+      <li><b class="mono">3</b> No.</li>
+      <li><b class="mono">S</b> Skip or unsure. <b class="mono">Backspace</b> goes back; pressing a key again replaces the answer.</li>
+    </ul>
+    <p>Answers save the moment you press a key. Close the tab at any time; you resume where you left off.</p>
+    <p>Your name (leave blank if you are the author):
+      <input id="name" autocomplete="off" spellcheck="false"><button id="go">Start (Enter)</button></p>
+    <p class="hint mono" id="startinfo"></p>
+  </div>
+</div>
+
+<main class="hidden" id="item">
+  <section><div class="label">The idea</div><div class="idea" id="idea"></div></section>
+  <section>
+    <div class="label">The paper</div>
+    <h2 class="title" id="ptitle"></h2>
+    <div class="meta mono" id="pmeta"></div>
+    <div class="abstract" id="pabs"></div>
+  </section>
+</main>
+
+<footer class="hidden" id="foot">
+  <div class="q">Does this paper already do this idea?</div>
+  <div class="keys">
+    <div class="key" data-k="1"><b>1</b> Yes, same problem and same core approach</div>
+    <div class="key" data-k="2"><b>2</b> Partly (problem or approach)</div>
+    <div class="key" data-k="3"><b>3</b> No</div>
+    <div class="key" data-k="s"><b>S</b> Skip / unsure</div>
+  </div>
+  <div class="hint mono">Backspace previous &middot; &rarr; next without answering</div>
+</footer>
+
+<div class="screen" id="done">
+  <div class="panel">
+    <h1>Done. Thank you.</h1>
+    <p id="donestats"></p>
+    <p>Your answers are in <span class="mono" id="donefile"></span>. You can close this tab.
+      Press <b class="mono">Backspace</b> to revisit the last item, or <b class="mono">R</b> to go through the skipped ones.</p>
+  </div>
+</div>
+
+<script>
+const LABELS = {"1": "yes", "2": "partly", "3": "no", "s": "skip"};
+const $ = id => document.getElementById(id);
+let S = {items: [], answers: {}, judge: "", file: ""};
+let idx = -1, shownAt = 0, mode = "start", queue = Promise.resolve(), pending = 0;
+const params = new URLSearchParams(location.search);
+
+async function load(judge) {
+  const r = await fetch("/api/state?judge=" + encodeURIComponent(judge || ""));
+  S = await r.json();
+  $("startinfo").textContent = `${S.items.length} items, ${Object.keys(S.answers).length} answered so far -> ${S.file}`;
+  progress();
+}
+
+function progress() {
+  const n = S.items.length, a = S.items.filter(it => S.answers[it.id]).length;
+  $("count").textContent = `${a} / ${n}`;
+  $("bar").style.width = (n ? 100 * a / n : 0) + "%";
+}
+
+function firstUnanswered(from) {
+  for (let i = Math.max(0, from); i < S.items.length; i++) if (!S.answers[S.items[i].id]) return i;
+  for (let i = 0; i < Math.min(from, S.items.length); i++) if (!S.answers[S.items[i].id]) return i;
+  return -1;
+}
+
+function show(screen) {
+  mode = screen;
+  $("start").classList.toggle("show", screen === "start");
+  $("done").classList.toggle("show", screen === "done");
+  $("item").classList.toggle("hidden", screen !== "item");
+  $("foot").classList.toggle("hidden", screen !== "item");
+}
+
+function render(i) {
+  if (i < 0 || i >= S.items.length) return finish();
+  idx = i;
+  const it = S.items[i];
+  $("idea").textContent = it.idea;
+  $("ptitle").textContent = it.paper.title || "(untitled)";
+  $("pmeta").textContent = [it.paper.venue, it.paper.year].filter(Boolean).join(", ");
+  $("pabs").textContent = it.paper.abstract || "(No abstract in the local records; judge from the title or press S.)";
+  document.querySelectorAll(".key").forEach(k => {
+    const ans = S.answers[it.id];
+    k.classList.toggle("on", !!ans && LABELS[k.dataset.k] === ans);
+  });
+  document.querySelectorAll("section").forEach(s => s.scrollTop = 0);
+  show("item");
+  shownAt = performance.now();
+  progress();
+}
+
+function finish() {
+  reviewSkipped = false;
+  const c = {yes: 0, partly: 0, no: 0, skip: 0};
+  S.items.forEach(it => { const a = S.answers[it.id]; if (a) c[a]++; });
+  $("donestats").textContent = `${S.items.length} items: ${c.yes} yes, ${c.partly} partly, ${c.no} no, ${c.skip} skipped.`;
+  $("donefile").textContent = S.file;
+  idx = S.items.length;
+  show("done");
+  progress();
+}
+
+function save(item_id, key, seconds) {
+  pending++;
+  $("saved").classList.remove("err");
+  $("saved").textContent = "saving...";
+  // Sequential, so the file keeps the order answers were given; retried until it lands.
+  queue = queue.then(async () => {
+    for (let attempt = 0; ; attempt++) {
+      try {
+        const r = await fetch("/api/answer", {method: "POST", headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({item_id, key, seconds, judge: S.judge})});
+        if (r.ok) break;
+        throw new Error(await r.text());
+      } catch (e) {
+        $("saved").classList.add("err");
+        $("saved").textContent = "NOT SAVED, retrying (is judge.py running?)";
+        await new Promise(res => setTimeout(res, Math.min(8000, 1000 * (attempt + 1))));
+      }
+    }
+    pending--;
+    if (!pending) { $("saved").classList.remove("err"); $("saved").textContent = "saved"; }
+  });
+}
+
+function answer(k) {
+  if (mode !== "item") return;
+  const it = S.items[idx];
+  const el = document.querySelector(`.key[data-k="${k}"]`);
+  el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 120);
+  S.answers[it.id] = LABELS[k];
+  save(it.id, k, (performance.now() - shownAt) / 1000);
+  let next = firstUnanswered(idx + 1);
+  if (reviewSkipped) {  // R on the done screen: walk the remaining skipped items
+    const rest = S.items.findIndex((x, j) => j > idx && S.answers[x.id] === "skip");
+    next = rest >= 0 ? rest : next;
+  }
+  next < 0 ? finish() : render(next);
+}
+
+async function start() {
+  const name = $("name").value.trim();
+  if (name !== (S.judge || "")) {
+    await load(name);
+    const url = new URL(location.href);
+    name ? url.searchParams.set("judge", S.judge) : url.searchParams.delete("judge");
+    history.replaceState(null, "", url);
+  }
+  const i = firstUnanswered(0);
+  i < 0 ? finish() : render(i);
+}
+
+let reviewSkipped = false;
+document.addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (mode === "start") { if (e.key === "Enter") { e.preventDefault(); start(); } return; }
+  const k = e.key.toLowerCase();
+  if (mode === "item" && LABELS[k]) { e.preventDefault(); answer(k); return; }
+  if (e.key === "Backspace") { e.preventDefault(); if (idx > 0) render(idx - 1); return; }
+  if (mode === "item" && e.key === "ArrowRight") { e.preventDefault(); render(idx + 1); return; }
+  if (mode === "item" && e.key === "ArrowLeft") { e.preventDefault(); if (idx > 0) render(idx - 1); return; }
+  if (mode === "done" && k === "r") {
+    const i = S.items.findIndex(it => S.answers[it.id] === "skip");
+    if (i >= 0) { reviewSkipped = true; render(i); }
+  }
+});
+document.querySelectorAll(".key").forEach(el => el.addEventListener("click", () => answer(el.dataset.k)));
+$("go").addEventListener("click", start);
+window.addEventListener("beforeunload", e => { if (pending) { e.preventDefault(); e.returnValue = ""; } });
+
+(async () => {
+  await load(params.get("judge") || "");
+  $("name").value = S.judge || "";
+  $("name").focus();
+})();
+</script>
+</body>
+</html>

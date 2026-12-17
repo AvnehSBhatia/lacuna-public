@@ -31,10 +31,13 @@ class StorageError(RuntimeError):
 
 def _cmd(*args) -> object:
     """Run one Redis command; returns its result field."""
-    r = _session.post(REDIS_URL, json=[str(a) for a in args], timeout=15)
-    if r.status_code != 200:
-        raise StorageError(f"storage {args[0]} failed: HTTP {r.status_code} {r.text[:160]}")
-    body = r.json()
+    try:
+        r = _session.post(REDIS_URL, json=[str(a) for a in args], timeout=15)
+        if r.status_code != 200:
+            raise StorageError(f"storage {args[0]} failed: HTTP {r.status_code} {r.text[:160]}")
+        body = r.json()
+    except (requests.RequestException, ValueError) as exc:  # network blip, timeout, non-JSON reply
+        raise StorageError(f"storage {args[0]} failed: {type(exc).__name__}: {str(exc)[:160]}") from exc
     if "error" in body:
         raise StorageError(f"storage {args[0]} failed: {body['error'][:160]}")
     return body.get("result")
@@ -44,15 +47,19 @@ def pipeline(commands: list[list]) -> list:
     """Run many commands in one round-trip; returns their results in order."""
     if not commands:
         return []
-    r = _session.post(
-        f"{REDIS_URL}/pipeline",
-        json=[[str(a) for a in cmd] for cmd in commands],
-        timeout=30,
-    )
-    if r.status_code != 200:
-        raise StorageError(f"storage pipeline failed: HTTP {r.status_code} {r.text[:160]}")
+    try:
+        r = _session.post(
+            f"{REDIS_URL}/pipeline",
+            json=[[str(a) for a in cmd] for cmd in commands],
+            timeout=30,
+        )
+        if r.status_code != 200:
+            raise StorageError(f"storage pipeline failed: HTTP {r.status_code} {r.text[:160]}")
+        items = r.json()
+    except (requests.RequestException, ValueError) as exc:
+        raise StorageError(f"storage pipeline failed: {type(exc).__name__}: {str(exc)[:160]}") from exc
     out = []
-    for item in r.json():
+    for item in items:
         out.append(None if "error" in item else item.get("result"))
     return out
 
@@ -75,6 +82,14 @@ def setnx_px(key: str, value: str, px: int) -> bool:
 
 def delete(key: str) -> None:
     _cmd("DEL", key)
+
+
+_DEL_IF = "if redis.call('GET', KEYS[1]) == ARGV[1] then return redis.call('DEL', KEYS[1]) else return 0 end"
+
+
+def delete_if(key: str, value: str) -> bool:
+    """Delete key only if it still holds value (atomic compare-and-delete, for locks)."""
+    return bool(_cmd("EVAL", _DEL_IF, 1, key, value))
 
 
 def incr_with_day_ttl(key: str) -> int:

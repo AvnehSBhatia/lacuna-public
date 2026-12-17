@@ -167,23 +167,34 @@
   .verd { background: var(--bg2); border: 1px solid var(--line); border-radius: var(--r);
     box-shadow: 0 1px 2px #00000066; padding: 22px 26px; margin-bottom: 14px; }
   .verd .top { display: flex; align-items: baseline; gap: 16px; margin-bottom: 10px; }
-  .verd .conf { font-family: "Inter Tight", -apple-system, "Segoe UI", sans-serif; font-size: 10px; letter-spacing: .16em;
-    padding: 4px 10px; border-radius: var(--r); border: 1px solid; text-transform: uppercase; }
-  .verd .conf.hi { color: var(--sage); border-color: #8FA98A66; }
-  .verd .conf.md { color: var(--sand); border-color: #C9A96A66; }
-  .verd .conf.lo { color: var(--or2); border-color: #C2622F66; }
   .verd .scan { font-family: "Inter Tight", -apple-system, "Segoe UI", sans-serif; font-size: 10.5px; color: var(--tx3);
-    letter-spacing: .08em; text-transform: uppercase; }
+    letter-spacing: .08em; text-transform: uppercase; margin: 0 0 10px; }
   .verd .vtx { font-size: 18.5px; line-height: 1.45; }
   .verd .risk { margin-top: 10px; font-size: 13.5px; color: var(--tx2); line-height: 1.5;
     border-left: 2px solid var(--line2); padding-left: 14px; }
   .verd .risk b { color: var(--sand); font-weight: 600; }
-  .verd .overlap { margin: 10px 0 12px; padding: 8px 12px; border-radius: 5px; font-size: 13.5px; line-height: 1.45;
-    color: var(--tx); border: 1px solid var(--line2); border-left: 3px solid var(--sand); background: transparent; }
-  .verd .overlap.ap { border-left-color: var(--or2); }
-  .verd .overlap.ap b { color: var(--or2); }
-  .verd .overlap b { color: var(--tx); font-weight: 650; }
-  .verd .overlap a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  /* the overlap label: what it means, the one closest work, novelty beside it */
+  .verd .vlabel { margin: 4px 0 12px; padding: 11px 14px 12px; border-radius: var(--r);
+    border: 1px solid var(--line2); border-left: 3px solid var(--line2); }
+  .verd .vlabel.ap { border-left-color: var(--or2); }
+  .verd .vlabel.pt { border-left-color: var(--sand); }
+  .verd .vlabel.nf { border-left-color: var(--sage); }
+  .verd .vlabel.thin { border-left-color: var(--tx3); border-style: dashed; border-left-style: solid; }
+  .verd .vl-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
+  .verd .vl-name { font-size: 17px; font-weight: 650; color: var(--tx); letter-spacing: -.005em; }
+  .verd .vlabel.ap .vl-name { color: var(--or2); }
+  .verd .vl-why { margin-top: 4px; font-size: 13.5px; line-height: 1.45; color: var(--tx2); max-width: 72ch; }
+  .verd .vl-match { margin-top: 8px; font-size: 13.5px; line-height: 1.45; color: var(--tx); }
+  .verd .vl-match .k { font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--tx3); margin-right: 4px; }
+  .verd .vl-match a, .verd .judged a { color: inherit; text-decoration: underline; text-underline-offset: 2px;
+    text-decoration-color: var(--line2); }
+  .verd .vl-match a:hover, .verd .judged a:hover { text-decoration-color: var(--or); }
+  .verd .nov { font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: .08em;
+    padding: 3px 8px; border-radius: var(--r); border: 1px solid; white-space: nowrap; }
+  .verd .nov.hi { color: var(--sage); border-color: #8FA98A66; }
+  .verd .nov.md { color: var(--sand); border-color: #C9A96A66; }
+  .verd .nov.lo { color: var(--tx3); border-color: var(--line2); }
   .verd .idea { font-family: "Inter Tight", -apple-system, "Segoe UI", sans-serif; font-size: 10.5px; color: var(--tx3);
     margin-bottom: 8px; letter-spacing: .04em; }
 
@@ -331,7 +342,7 @@
   .pcard .aid a { color: var(--or); text-decoration: none; }
   .pcard .aid a:hover { text-decoration: underline; }
   .rl .n, .pcard .aid, .pcard .au, .dr .ev, .dr .rk, .dr .sc, .hint, .smeta,
-  .wfeed .fl, .welapsed, .verd .scan, .verd .conf, .chip .i {
+  .wfeed .fl, .welapsed, .verd .scan, .verd .nov, .chip .i {
     font-family: "IBM Plex Mono", monospace; }
   .papergrid { grid-template-columns: repeat(5, 1fr); gap: 12px; }
   .step[data-step="2"] { max-width: 1180px; }
@@ -615,9 +626,23 @@
   .evidence-intro b { color: var(--tx); }
   .pcard .sum { min-height: 38px; }
   .pcard .source-row { margin-top: 9px; }
-  .verd .evidence-list { margin: 13px 0 0; padding: 10px 12px; border-radius: 6px; background: var(--glass); }
-  .verd .evidence-list summary { cursor: pointer; color: var(--tx2); font-size: 12.5px; }
-  .verd .evidence-list ul { margin: 8px 0 0 18px; color: var(--tx2); font-size: 12px; line-height: 1.5; }
+  .verd .judged { margin: 13px 0 0; padding: 10px 12px; border-radius: var(--r); background: var(--glass); }
+  .verd .judged summary { cursor: pointer; color: var(--tx2); font-size: 12.5px; }
+  .verd .judged summary:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
+  .verd .judged ol { margin: 8px 0 2px 20px; padding: 0; color: var(--tx2); font-size: 12.5px; line-height: 1.5; }
+  .verd .judged li { padding: 6px 0 7px; border-top: 1px solid var(--line); }
+  .verd .judged li:first-child { border-top: none; }
+  .verd .judged .jt { color: var(--tx); }
+  .verd .judged .jm { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; color: var(--tx3); margin-left: 4px; }
+  .verd .judged .tag { font-family: "IBM Plex Mono", monospace; font-size: 9.5px; letter-spacing: .06em;
+    text-transform: uppercase; color: var(--or2); border: 1px solid var(--or-dim); border-radius: var(--r);
+    padding: 1px 5px; margin-left: 4px; }
+  .verd .judged .jd { margin-top: 2px; font-size: 12px; color: var(--tx2); }
+  .verd .judged .jd b { color: var(--tx2); font-weight: 600; }
+  body.light .source-pill.provenance { color: #4E6A48; background: rgba(143,169,138,.18); }
+  body.light .verd .vlabel.ap .vl-name, body.light .verd .judged .tag { color: #A8641A; }
+  body.light .verd .nov.hi { color: #4E6A48; border-color: #4E6A4866; }
+  body.light .verd .nov.md { color: #8A6A2A; border-color: #8A6A2A66; }
   #helpError { position: fixed; right: 18px; bottom: 76px; z-index: 90; width: min(400px, calc(100vw - 36px));
     display: none; padding: 14px; border: 1px solid #c96a5588; border-radius: 8px; background: #2a1c19f5;
     box-shadow: 0 18px 40px #0008; }
@@ -635,6 +660,172 @@
     .source-pill { font-size: 9px; } .evidence-intro { margin-top: -8px; }
   }
   @media (prefers-reduced-motion: reduce) { .journey-fill { transition: none; } }
+  /* ================= simplify pass (first-time readers, demo recording) =================
+     One progress bar, one primary button per step, sentence-case labels, secondary
+     facts folded behind a single "Details" toggle. Overrides the rules above. */
+  .mrail { display: none !important; }
+  .journey { gap: 12px; }
+  .journey-label { font: 500 12px/1 "Inter Tight", -apple-system, "Segoe UI", sans-serif;
+    letter-spacing: 0; text-transform: none; color: var(--tx2); }
+  .rl .n { font-family: "Inter Tight", -apple-system, "Segoe UI", sans-serif; font-size: 12px;
+    letter-spacing: 0; text-transform: none; }
+  .chrome-tr { align-items: center; }
+  .chrome-tr button, .chrome-tr #fab { font: 500 13px/1 "Inter Tight", -apple-system, "Segoe UI", sans-serif; }
+  .chrome-tr #fab { position: static; display: inline-flex; align-items: center; gap: 6px;
+    min-height: 44px; padding: 7px 12px; border-radius: var(--r); color: var(--tx2); }
+  #btnSearch .ti { display: none; }
+  .lede { font-size: 17.5px; line-height: 1.55; max-width: 600px; }
+  .step .actions .ghost { font-size: 14px; }
+  .hint { font-family: "Inter Tight", -apple-system, "Segoe UI", sans-serif; letter-spacing: 0; font-size: 13px; }
+
+  /* step 0 */
+  .step[data-step="0"] .lede { margin-left: auto; margin-right: auto; }
+  .privacy { max-width: 620px; margin: 10px auto 0; font-size: 12.5px; line-height: 1.45; color: var(--tx3); text-align: left; }
+  .depth-choice { margin-top: 18px; }
+  .depth-choice button { min-height: 0; padding: 12px 14px; }
+  .depth-choice b { font-size: 14px; }
+  .depth-choice span { font-size: 12.5px; color: var(--tx3); }
+  .depth-choice button[aria-pressed="true"] span { color: var(--tx2); }
+  .step[data-step="0"] .actions { margin-top: 30px; }
+  .more { width: 100%; max-width: 620px; margin: 16px auto 0; text-align: left; }
+  .step[data-step="0"] .faq { margin: 8px auto 0; }
+  .more > summary { list-style: none; cursor: pointer; display: inline-block; padding: 8px 2px;
+    font-size: 13.5px; color: var(--tx3); }
+  .more > summary::-webkit-details-marker, .checks > summary::-webkit-details-marker,
+  .verd .judged > summary::-webkit-details-marker, .dmore > summary::-webkit-details-marker { display: none; }
+  .more > summary::before, .checks > summary::before, .verd .judged > summary::before, .dmore > summary::before {
+    content: "+ "; color: var(--or); font-family: "IBM Plex Mono", monospace; }
+  .more[open] > summary::before, .checks[open] > summary::before, .verd .judged[open] > summary::before,
+  .dmore[open] > summary::before { content: "− "; }
+  .more > summary:hover { color: var(--tx); }
+  .depth-choice { grid-template-columns: repeat(3, 1fr); }
+  .step[data-step="0"] .more .opts { justify-content: start; margin-top: 6px; }
+  .more .opts { display: grid; grid-template-columns: auto minmax(0, 220px); align-items: center; gap: 10px;
+    margin: 6px 0 4px; justify-content: start; }
+  .more .opts label { font-size: 13px; color: var(--tx2); }
+  .step[data-step="0"] .faq details, .step[data-step="0"] .faq { background: none; border: none; box-shadow: none;
+    backdrop-filter: none; -webkit-backdrop-filter: none; padding: 0; }
+  .howlist { margin: 6px 0 10px 20px; color: var(--tx2); font-size: 14px; line-height: 1.55; }
+  .howlist li { margin-bottom: 6px; }
+  .howlist b { color: var(--tx); font-weight: 600; }
+  .step[data-step="0"] .faq p { font-size: 13px; padding: 0 0 6px; }
+
+  /* step 1 */
+  .chip { align-items: center; }
+  .chip .x { font-size: 16px; padding: 0 4px; }
+
+  /* step 2: three even columns; title, byline and one line of summary */
+  .step[data-step="2"] { max-width: 1040px; }
+  .papergrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .pcard { padding: 16px 40px 16px 18px; min-width: 0; }
+  .pcard .rm { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; border-radius: var(--r);
+    font-size: 16px; display: flex; align-items: center; justify-content: center; }
+  .pcard .rm:hover { background: var(--glass2); }
+  .pcard h4 { font-size: 15px; overflow-wrap: anywhere; }
+  .pcard .au { font-family: "Inter Tight", -apple-system, "Segoe UI", sans-serif; font-size: 12px; letter-spacing: 0; }
+  .pcard .sum { font-size: 13px; min-height: 0; }
+  .pmodal .pm-meta { font-family: "Inter Tight", -apple-system, "Segoe UI", sans-serif; font-size: 13px; }
+  .pmodal .pm-src { margin: 0 0 6px; font-size: 14px; }
+  .pmodal .pm-src a { color: var(--or); text-decoration: none; }
+  .pmodal .pm-src a:hover { text-decoration: underline; }
+  .pmodal .pm-note { font-size: 12.5px; color: var(--tx3); margin-bottom: 12px; }
+  @media (max-width: 1000px) { .papergrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .papergrid { grid-template-columns: 1fr; } }
+
+  /* step 3 */
+  .step[data-step="3"] { justify-content: center; padding-top: 112px; }
+  .step[data-step="3"] h2.big, .step[data-step="3"] .lede { text-align: center; margin-left: auto; margin-right: auto; }
+  .step[data-step="3"] .lede { margin-bottom: 22px; }
+  .deck { height: 270px; }
+  /* desktop: the card grows to fit the idea, so no text is cut off mid-line */
+  @media (min-width: 641px) { .deck { height: auto; min-height: 200px; }
+    .dcard { position: relative; inset: auto; } .dcard .dtxt { overflow: visible; } }
+  .dcard { gap: 10px; }
+  .dcard .dev { font-family: "Inter Tight", -apple-system, "Segoe UI", sans-serif; font-size: 12.5px;
+    letter-spacing: 0; text-transform: none; color: var(--tx3); }
+  .dcard .dbadge { font: 600 11.5px/1.4 "Inter Tight", -apple-system, "Segoe UI", sans-serif; letter-spacing: 0;
+    text-transform: none; padding: 2px 8px; }
+  .dcard .dtxt { font-size: 16.5px; line-height: 1.5; }
+  .dfoot { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .dcard .dedit { font: 500 12.5px/1 "Inter Tight", -apple-system, "Segoe UI", sans-serif; letter-spacing: 0;
+    text-transform: none; padding: 7px 12px; color: var(--tx2); }
+  .dmore { font-size: 12.5px; color: var(--tx3); min-width: 0; }
+  .dmore > summary { cursor: pointer; list-style: none; display: inline; }
+  .dmore > summary:hover { color: var(--tx); }
+  .dmore span { margin-left: 8px; color: var(--tx2); }
+  .dkrank { gap: 6px; margin-top: 14px; }
+  .dkrank button { min-width: 36px; min-height: 36px; height: 36px; font-family: "Inter Tight", -apple-system, "Segoe UI", sans-serif; font-size: 13px; }
+
+  /* step 4 verdict */
+  .step[data-step="4"] .lede { margin-bottom: 22px; }
+  .verd { padding: 22px 24px; }
+  .verd .idea { font-family: "Inter Tight", -apple-system, "Segoe UI", sans-serif; font-size: 13.5px; letter-spacing: 0;
+    color: var(--tx2); margin-bottom: 12px; line-height: 1.45; }
+  .verd .vlabel { margin: 0; padding: 14px 16px; }
+  .verd .vl-name { font-size: 20px; }
+  .verd .vl-why { font-size: 15px; line-height: 1.5; color: var(--tx); opacity: .86; }
+  .verd .vl-match { margin-top: 10px; font-size: 14.5px; }
+  .verd .vl-match .k { font-family: "Inter Tight", -apple-system, "Segoe UI", sans-serif; font-size: 14px; letter-spacing: 0;
+    text-transform: none; color: var(--tx2); margin-right: 2px; }
+  .verd .vl-match .jm, .verd .judged .jm { font-family: "Inter Tight", -apple-system, "Segoe UI", sans-serif; font-size: 13px; color: var(--tx3); }
+  .verd .nov { font-family: "Inter Tight", -apple-system, "Segoe UI", sans-serif; font-size: 12px; letter-spacing: 0; }
+  .verd .vsample { margin: 12px 0 0; font-size: 13.5px; color: var(--tx3); }
+  .verd .judged { margin-top: 12px; padding: 0; background: none; }
+  .verd .judged > summary { list-style: none; display: inline-block; padding: 6px 0; font-size: 13.5px; color: var(--tx2); }
+  .verd .judged > summary:hover { color: var(--tx); }
+  .verd .judged .scan { font-family: "Inter Tight", -apple-system, "Segoe UI", sans-serif; font-size: 13px; letter-spacing: 0;
+    text-transform: none; margin: 8px 0 8px; }
+  .verd .judged .vtx { font-size: 14.5px; line-height: 1.5; color: var(--tx); margin-bottom: 8px; }
+  .verd .judged .risk { margin: 0 0 10px; font-size: 13.5px; }
+  .verd .judged .tag { font-family: "Inter Tight", -apple-system, "Segoe UI", sans-serif; font-size: 11px;
+    letter-spacing: 0; text-transform: none; }
+  .verd .judged ol { margin-top: 4px; font-size: 13px; }
+
+  /* step 5 */
+  .ptabs[hidden] { display: none; }
+  .sheet .smeta { font-family: "Inter Tight", -apple-system, "Segoe UI", sans-serif; font-size: 12.5px;
+    letter-spacing: 0; text-transform: none; }
+  .sheet .checks { margin: 0 0 16px; }
+  .sheet .checks > summary { list-style: none; cursor: pointer; display: inline-block; font-size: 13.5px;
+    color: #5E5446; padding: 4px 0; }
+  .sheet .checks > summary:hover { color: var(--paper-ink); }
+  .sheet .checks > summary.auditing { animation: auditPulse 1.6s ease-in-out infinite; }
+  .sheet .checks[open] .gaterow { margin-top: 10px; }
+  .sheet .gnote { color: #6E6252; margin: 0 0 4px; }
+  .gpill.pass { color: #3F6B35; border-color: #3F6B3555; }
+  .gpill.fail { color: #A3412A; border-color: #A3412A55; }
+  .gpill.flagged { color: #8A5E12; border-color: #8A5E1255; }
+  .gpill.score { color: #8A5E12; border-color: #8A5E1266; }
+  .sheet p.shrunk { color: #5E5446; font-size: 13.5px; }
+  .sheet h5 { font-variant: normal; letter-spacing: 0; font-size: 16px; }
+  .sheet h5.risks { color: #A3651A; }
+  .rate { margin: 24px 0 0; }
+  .sheet .dl a { font-family: "Inter Tight", -apple-system, "Segoe UI", sans-serif; font-size: 14px; letter-spacing: 0;
+    text-transform: none; font-weight: 600; color: #A3651A; }
+  .revlabel { display: block; font-size: 14px; color: var(--tx2); margin: 6px 0 8px; }
+  @media (prefers-reduced-motion: reduce) { .sheet .checks > summary.auditing { animation: none; } }
+
+  /* toasts stay readable over the cream sheet and the light theme */
+  .toast { background: rgba(30, 27, 24, 0.94); color: #FAFAFA; border-color: rgba(255, 243, 220, 0.22); }
+  /* phones: keep the top bar clear of the headings and the tray */
+  @media (max-width: 640px) {
+    .chrome-tr { gap: 6px; }
+    .chrome-tr .tl { display: none; }
+    #btnSearch .ti { display: inline; }
+    .brand { text-align: left; padding-left: max(20px, env(safe-area-inset-left)); }
+    .journey { top: 70px; width: calc(100vw - 40px); }
+    .journey-label { display: inline; font-size: 11.5px; white-space: nowrap; }
+    .step, .step[data-step="3"] { padding: 112px 18px 72px; }
+    h2.big, .step[data-step="3"] h2.big { font-size: 28px; }
+    .lede { font-size: 16px; }
+    .depth-choice { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .depth-choice button { min-height: 0; padding: 10px 8px; text-align: center; }
+    .depth-choice span { display: none; }
+    .deck { height: 300px; }
+    .dkrank button { min-width: 36px; min-height: 36px; height: 36px; padding: 0 6px; }
+    .verd { padding: 16px; }
+    .verd .vl-name { font-size: 18px; }
+  }
 </style>
 </head>
 <body>
@@ -647,13 +838,13 @@
 </div>
 <div class="brand"><a href="/" aria-label="Lacuna landing page">LACUNA<b>.</b></a></div>
 <div class="mrail" id="mrail"></div>
-<div class="journey" aria-label="Your research journey"><span class="journey-label" id="journeyLabel">Start with a question</span><span class="journey-track" aria-hidden="true"><i class="journey-fill" id="journeyFill"></i></span><span class="journey-label journey-count" id="journeyCount">1 / 6</span></div>
+<div class="journey" aria-label="Your progress"><span class="journey-label" id="journeyLabel">Step 1 of 6 · Your question</span><span class="journey-track" aria-hidden="true"><i class="journey-fill" id="journeyFill"></i></span><span class="sr" id="journeyCount"></span></div>
 <div class="chrome-tr">
-  <button type="button" id="btnSearch" aria-label="Search past runs" title="Search past runs (⌘K)">⌘K</button>
+  <a id="fab" href="mailto:info@exealabs.org?subject=Lacuna%20feedback" aria-label="Send feedback" title="Send feedback"><span aria-hidden="true">✉</span><span class="tl"> Feedback</span></a>
+  <button type="button" id="btnSearch" aria-label="Past runs" title="Past runs (⌘K)"><span class="tl">Past runs</span><span class="ti" aria-hidden="true">☰</span></button>
   <button type="button" id="themeBtn" aria-label="Switch to light theme" title="Switch theme" aria-pressed="false">☾</button>
 </div>
 <button type="button" id="toTop" aria-label="Back to top" title="Back to top">↑</button>
-<a id="fab" href="mailto:info@exealabs.org?subject=Lacuna%20feedback" aria-label="Send feedback">✉ feedback</a>
 <div id="palette" role="dialog" aria-modal="true" aria-label="Past runs"><div class="pal">
   <label class="sr" for="palQ">Search past questions</label>
   <input id="palQ" name="run-search" placeholder="Search your past questions…" autocomplete="off" spellcheck="false">
@@ -673,62 +864,68 @@
   <!-- 0 · ASK -->
   <section class="step on" data-step="0">
     <div class="bh0" aria-hidden="true"><span class="b"></span><span class="d"></span><span class="aB"></span><span class="aT"></span><span class="s"></span></div>
-    <p class="kicker">A guided research workspace <span class="t">about 2 minutes</span></p>
-    <h2 class="big">What would you like to understand better?</h2>
-    <p class="lede">A rough thought is enough. We turn it into clear search angles, show the evidence we found, then help you choose one testable next step.</p>
-    <label class="sr" for="idea">Research question</label>
-    <textarea id="idea" name="idea" rows="2" placeholder="Diffusion for airfoil generation…" autocomplete="off"></textarea>
-    <div class="depth-choice" role="group" aria-label="Choose how much detail you want">
-      <button type="button" data-depth="high school" aria-pressed="true"><b>Keep it beginner-friendly</b><span>Explain jargon, show the basics, and give one clear next action.</span><span class="pick">Recommended if you are new</span></button>
-      <button type="button" data-depth="advanced" aria-pressed="false"><b>Go deeper</b><span>Use technical detail and assume you are comfortable with research terms.</span><span class="pick">You can change this later</span></button>
+    <h2 class="big">What would you like to research?</h2>
+    <p class="lede">Type a rough idea. Lacuna finds papers, suggests ideas, checks what has been done, and drafts a plan. You choose at every step.</p>
+    <label class="sr" for="idea">Your research question</label>
+    <textarea id="idea" name="idea" rows="2" placeholder="Can a phone microphone detect a cough illness?" autocomplete="off"></textarea>
+    <p class="privacy" id="privacyNote">Lacuna saves your run so you can come back to it. To improve Lacuna, we log your questions, edits and picks for 30 days. Please do not type personal information.</p>
+    <div class="depth-choice" role="group" aria-label="Your level">
+      <button type="button" data-depth="high school" aria-pressed="true"><b>High school</b><span>Plain words</span></button>
+      <button type="button" data-depth="undergraduate" aria-pressed="false"><b>College</b><span>Some technical terms</span></button>
+      <button type="button" data-depth="advanced" aria-pressed="false"><b>Advanced</b><span>Full technical detail</span></button>
     </div>
-    <div class="opts">
-      <label class="sr" for="level">Experience level</label>
-      <select id="level" name="level" autocomplete="off"><option selected>high school</option><option>undergraduate</option><option>advanced</option></select>
-      <label class="sr" for="goal">Goal</label>
-      <select id="goal" name="goal" autocomplete="off"><option value="">any goal</option><option>most novel</option><option>most feasible</option><option>highest impact</option><option>cheapest</option></select>
-    </div>
+    <!-- The real level field; the three buttons above drive it. Kept in the page
+         (visually hidden) so scripts such as paper_coling/tools/record_demo.py can set it. -->
+    <select id="level" name="level" class="sr" tabindex="-1" aria-label="Level" autocomplete="off"><option selected>high school</option><option>undergraduate</option><option>advanced</option></select>
     <div class="actions">
-      <button class="go" id="btnStart">Find a starting point →</button>
-      <span class="hint">You can revise every step.</span>
+      <button class="go" id="btnStart">Start →</button>
     </div>
-    <div class="start-guide" aria-label="What happens next"><div class="guide-item"><b>1. Frame it</b><span>Edit search angles in plain language.</span></div><div class="guide-item"><b>2. Check evidence</b><span>Read sources and keep only what fits.</span></div><div class="guide-item"><b>3. Make a plan</b><span>Choose a direction, then get a draft.</span></div></div>
-    <div class="faq">
-      <details><summary>How does it work?</summary><p>Your question is split into search angles, nine or ten methodologically distinct papers are pulled from arXiv and summarized, a hundred directions are generated through ten analytic lenses, and the one you pick is novelty-checked against fresh retrievals, then drafted through six constraint gates and a fifteen-point self-audit.</p></details>
-      <details><summary>Do I just watch, or do I steer?</summary><p>You steer at every step: rephrase the angles, strike papers from the survey, rewrite any direction before developing it, and paste outside reviews that permanently improve future proposals.</p></details>
-      <details><summary>Are the novelty claims guaranteed?</summary><p>No. They are literature-based estimates against what was retrieved, and the interface says so. A failed retrieval reports itself as a failed search, never as novelty.</p></details>
-      <details><summary>What does a run cost?</summary><p>A few cents of model usage and about two minutes. Runs and usage are recorded so the next draft is stricter. A cookie identifies this browser so the daily cap can’t be drained by refresh.</p></details>
-    </div>
+    <details class="more" id="moreOpts">
+      <summary>More options</summary>
+      <div class="opts">
+        <label for="goal">What matters most</label>
+        <select id="goal" name="goal" autocomplete="off"><option value="">any goal</option><option>most novel</option><option>most feasible</option><option>highest impact</option><option>cheapest</option></select>
+      </div>
+    </details>
+    <details class="more faq" id="howItWorks">
+      <summary>How it works</summary>
+      <ol class="howlist">
+        <li><b>Search phrases.</b> Your idea becomes a few short search phrases. You can edit them.</li>
+        <li><b>Papers.</b> Lacuna finds about ten papers, each taking a different approach. You can remove any.</li>
+        <li><b>Ideas.</b> It suggests research ideas built on those papers and puts the best match first.</li>
+        <li><b>Has it been done?</b> It searches again for papers close to your idea. A search covers a sample of the literature, not all of it.</li>
+        <li><b>Proposal.</b> It writes a short, testable plan. Show it to a mentor, paste their feedback, and Lacuna revises it.</li>
+      </ol>
+      <p>Each run costs a few cents of computer time. A cookie limits how many runs one browser can start each day.</p>
+    </details>
   </section>
 
   <!-- 1 · LENSES -->
   <section class="step" data-step="1">
-    <h2 class="big"><span class="num" id="nSubs">0</span> ways into your question.</h2>
-    <p class="lede">These become the literature search. Click any to rephrase it, cut the ones you
-      don't mean, add the one only you know about.</p>
+    <h2 class="big"><span class="num" id="nSubs">0</span> search phrases</h2>
+    <p class="lede">We will look for papers with these. Click a phrase to change it. Remove any that miss the point.</p>
     <div class="chips" id="chips"></div>
     <div class="actions">
-      <button class="go" data-next="2">Search the literature →</button>
-      <button class="ghost" id="reSubs">rethink these</button>
+      <button class="go" data-next="2">Find papers →</button>
+      <button class="ghost" id="reSubs">Suggest new phrases</button>
     </div>
   </section>
 
   <!-- 2 · PAPERS -->
   <section class="step" data-step="2">
-    <h2 class="big"><span class="num" id="nPapers">0</span> papers, one per approach.</h2>
-    <p class="lede">These are starting points, not a verdict. Open any card for a plain-language evidence note and the original paper. Remove anything that does not fit; we will search again without it.</p>
-    <div class="evidence-intro"><b>How to read this:</b> every card names its source. When available, we also show where it was presented or published, so you can judge the evidence in context.</div>
+    <h2 class="big"><span class="num" id="nPapers">0</span> papers to start from</h2>
+    <p class="lede">Each one takes a different approach. Click a card for a short summary. Remove any that do not fit.</p>
     <div class="papergrid" id="papers"></div>
     <div class="actions">
-      <button class="go" data-next="3">Generate directions →</button>
-      <button class="ghost" id="rePapers" style="display:none">resurvey without struck papers</button>
+      <button class="go" data-next="3">Get ideas →</button>
+      <button class="ghost" id="rePapers" style="display:none">Search again without removed papers</button>
     </div>
   </section>
 
   <!-- 3 · DIRECTIONS -->
   <section class="step" data-step="3">
-    <h2 class="big"><span class="num" id="nIdeas">0</span> directions. Start with the top pick.</h2>
-    <p class="lede">Ranked by fit to your question. This is a recovery point: the run is saved in the URL, so you can come back, use ⌘K, or rewrite a direction before developing it.</p>
+    <h2 class="big">Your top <span class="num" id="nIdeas">0</span> ideas</h2>
+    <p class="lede">The best match to your question comes first. Use the arrows to see others. You can rewrite any idea in your own words.</p>
     <div class="deckwrap">
       <button type="button" class="dknav" id="dkPrev" aria-label="Previous direction">‹</button>
       <div class="deck" id="deck"></div>
@@ -736,44 +933,33 @@
     </div>
     <nav class="dkrank" id="dkRank" aria-label="Jump to a ranked direction"></nav>
     <div class="actions" style="justify-content:center">
-      <button class="go" id="btnDives">Develop the top pick →</button>
-      <span class="hint" id="selHint"></span>
-    </div>
-    <div class="stagehelp">
-      <details><summary>How to choose without getting stuck</summary>
-        <ul>
-          <li><b>Start with rank 1</b> when you want the safest next step; it best matches your original wording.</li>
-          <li><b>Use ←/→ or the number rail</b> to sample alternatives; each view is saved as lightweight preference telemetry.</li>
-          <li><b>Rewrite first</b> if a direction is close but not yours. That edited text is what gets novelty-checked and drafted.</li>
-        </ul>
-      </details>
+      <button class="go" id="btnDives">Check this idea →</button>
+      <span class="sr" id="selHint" aria-live="polite"></span>
     </div>
   </section>
 
   <!-- 4 · VERDICTS -->
   <section class="step" data-step="4">
-    <h2 class="big">Before writing: what already exists.</h2>
-    <p class="lede">Each direction was checked against fresh retrievals. Read the works behind the conclusion below; a failed search is shown as a failed search, never dressed up as novelty.</p>
+    <h2 class="big">Has this been done before?</h2>
+    <p class="lede">We searched again for papers close to your idea. Here is what we found.</p>
     <div id="verdicts"></div>
     <div class="actions">
-      <button class="go" data-next="5">Draft the proposals →</button>
-          </div>
+      <button class="go" data-next="5">Write my proposal →</button>
+    </div>
   </section>
 
   <!-- 5 · PROPOSALS -->
   <section class="step" data-step="5">
-    <h2 class="big">Ready to hand to a human.</h2>
-    <p class="lede">Paste any outside review below its proposal and it gets revised to address it. When
-      classroom staff paste one, its general lessons also become rules every later proposal follows.</p>
+    <h2 class="big">Your proposal draft</h2>
+    <p class="lede">Read it, then share it with a teacher or mentor. Paste their feedback below and Lacuna will revise the draft.</p>
     <div class="ptabs" id="ptabs"></div>
     <div id="sheetWrap"></div>
     <div class="revwrap">
-      <div class="revcue"><b>Next best action:</b> give this to a mentor, reviewer, or labmate, then paste their critique here. Lacuna revises this draft and converts reusable failure modes into future guardrails.</div>
-      <label class="sr" for="revBox">External review</label>
-      <textarea id="revBox" name="review" placeholder="Paste critique from a mentor/reviewer, e.g. 'baseline is too weak', 'timeline unrealistic', 'dataset labels unavailable'…" autocomplete="off"></textarea>
+      <label class="revlabel" for="revBox">Feedback from a mentor</label>
+      <textarea id="revBox" name="review" placeholder="For example: the timeline is too short, or the dataset is hard to get." autocomplete="off"></textarea>
       <div class="actions" style="margin-top:12px">
-        <button class="go" id="btnReview">Apply review</button>
-        <button class="ghost" id="btnAgain">start another question</button>
+        <button class="go" id="btnReview">Revise with this feedback</button>
+        <button class="ghost" id="btnAgain">Start a new question</button>
       </div>
     </div>
   </section>
@@ -869,12 +1055,14 @@ function countTo(el, to, dur = 1100) { if (!el) return;
 let RUN_ID = null, SUBS = [], PAPERS = [], CARDS = [], CLUSTERS = [], ROWS = [], SEL = new Set(),
     CUT = new Set(), DIVES = {}, PROPS = {}, RATED = {}, curProp = null, T0 = 0, farthest = 0;
 const STEP_NAMES = ["ask", "angles", "reading", "directions", "verdicts", "proposals"];
+// What a first-time user sees; STEP_NAMES stays the internal/telemetry name.
+const STEP_LABELS = ["Your question", "Search phrases", "Papers", "Ideas", "Has it been done?", "Proposal"];
 
 /* rail */
 function updateJourney() {
   const label = $("#journeyLabel"), count = $("#journeyCount"), fill = $("#journeyFill");
-  if (label) label.textContent = CUR === 0 ? "Start with a question" : `Step ${CUR + 1}: ${STEP_NAMES[CUR]}`;
-  if (count) count.textContent = `${CUR + 1} / ${STEP_NAMES.length}`;
+  if (label) label.textContent = `Step ${CUR + 1} of ${STEP_NAMES.length} · ${STEP_LABELS[CUR]}`;
+  if (count) count.textContent = "";
   if (fill) fill.style.width = `${((CUR + 1) / STEP_NAMES.length) * 100}%`;
 }
 function rail() { const el = $("#rail"); el.innerHTML = "";
@@ -883,9 +1071,9 @@ function rail() { const el = $("#rail"); el.innerHTML = "";
     const d = document.createElement(i < farthest ? "button" : "div");
     d.type = i < farthest ? "button" : undefined;
     d.className = "rl" + (i === CUR ? " on" : "") + (i < farthest ? " done" : "");
-    d.innerHTML = `<span class="d" aria-hidden="true"></span><span class="n">${n}</span>`;
+    d.innerHTML = `<span class="d" aria-hidden="true"></span><span class="n">${STEP_LABELS[i]}</span>`;
     if (i === CUR) d.setAttribute("aria-current", "step");
-    if (i < farthest) { d.setAttribute("aria-label", "Back to " + n); d.onclick = () => show(i); }
+    if (i < farthest) { d.setAttribute("aria-label", "Back to " + STEP_LABELS[i]); d.onclick = () => show(i); }
     else d.setAttribute("aria-hidden", i === CUR ? "false" : "true");
     el.appendChild(d); }); }
 
@@ -918,13 +1106,13 @@ let _workShaderInit = false;
    a ticking number - the user should never have to wonder if it's stuck. */
 const IDLE_MS = 6500;
 const IDLE_LINES = {
-  "Surveying arXiv": ["arXiv can be slow to answer - still fetching", "widening the search if the first pages are thin", "pacing requests to stay within arXiv's limits"],
-  "Ten lenses over every paper": ["still working through the lens set", "cross-referencing methods across papers", "no shortcuts - each lens gets its own pass"],
-  "Novelty check": ["comparing against nearby literature", "checking recent arXiv activity for overlap"],
-  "Drafting, then attacking the drafts": ["sizing the claim to what's actually buildable", "checking baselines aren't trivial", "running the constraint gates in order"],
-  "Reading the review": ["weighing the critique against the draft", "checking the guardrail list doesn't already cover this", "rewriting only what the review actually challenged"],
+  "Finding papers": ["paper databases can be slow, still searching", "searching wider if the first results are thin", "waiting between requests to respect the database limits"],
+  "Coming up with ideas": ["still writing ideas from each paper", "comparing methods across papers", "each paper gets its own pass"],
+  "Checking what has been done": ["comparing your idea with nearby papers", "looking for recent papers that overlap"],
+  "Writing your proposal": ["sizing the plan to what you can really build", "checking the comparisons are fair", "checking the plan step by step"],
+  "Reading the feedback": ["weighing the feedback against the draft", "rewriting only what the feedback points at"],
 };
-const IDLE_DEFAULT = ["still working - not stuck", "no shortcuts, this one's just slower than most"];
+const IDLE_DEFAULT = ["still working, not stuck", "this step is slower than most"];
 let feedTimer = null, feedSeen = new Set(), workT0 = 0, lastFeedAt = 0, idlePool = IDLE_DEFAULT, idleIdx = 0;
 function feedLine(msg) {
   lastFeedAt = Date.now();
@@ -951,8 +1139,8 @@ function startFeed(lines) {
       if (pr.meta_progress && pr.meta_progress.total) {
         const mp = pr.meta_progress;
         const label = mp.stage === "cards" ? "summarizing paper"
-          : mp.stage === "survey" ? "searching arXiv"
-          : "ideating batch";
+          : mp.stage === "survey" ? "searching"
+          : "writing ideas, batch";
         const msg = `${label} <b>${mp.done}</b> of ${mp.total}`;
         if (!metaEl || !metaEl.isConnected) { feedLine(msg); metaEl = $("#wFeed").lastChild; }
         else metaEl.innerHTML = msg;
@@ -1032,7 +1220,7 @@ setInterval(stTick, 1000);
 function syncDepthChoice() {
   const level = $("#level").value;
   $$('[data-depth]').forEach(button => {
-    const selected = button.dataset.depth === level || (level === "undergraduate" && button.dataset.depth === "high school");
+    const selected = button.dataset.depth === level;
     button.setAttribute("aria-pressed", String(selected));
   });
 }
@@ -1049,9 +1237,9 @@ $("#btnStart").onclick = async () => {
   const idea = $("#idea").value.trim();
   if (idea.length < 3) { $("#idea").classList.add("err"); $("#idea").focus();
     setTimeout(() => $("#idea").classList.remove("err"), 1200);
-    return toast("Give it at least a phrase. Three characters is the floor."); }
+    return toast("Type a few words first."); }
   T0 = Date.now();
-  work("∅", "Reading your question", ["parsing: " + shorten(idea, 70)]);
+  work("∅", "Reading your question", ["reading: " + shorten(idea, 70)]);
   try {
     const r = await jfetch("/api/runs", { method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ idea, goal: $("#goal").value || null, level: $("#level").value }) });
@@ -1071,15 +1259,15 @@ function renderChips() {
   const el = $("#chips"); el.innerHTML = "";
   SUBS.forEach((s, i) => {
     const c = document.createElement("div"); c.className = "chip";
-    c.innerHTML = `<span class="i">${String(i + 1).padStart(2, "0")}</span><span class="txt">${esc(s)}</span><button type="button" class="x" aria-label="Remove this angle">×</button>`;
+    c.innerHTML = `<span class="txt" title="Click to edit">${esc(s)}</span><button type="button" class="x" aria-label="Remove this phrase" title="Remove">×</button>`;
     c.querySelector(".txt").onclick = () => editChip(c, i);
     c.querySelector(".x").onclick = () => { SUBS.splice(i, 1); pushSubs(); };
     el.appendChild(c);
   });
   const add = document.createElement("button"); add.type = "button"; add.className = "chip add";
-  add.textContent = "+ add an angle";
+  add.textContent = "+ Add a phrase";
   add.onclick = () => {
-    if (SUBS.length >= 12) return toast("Twelve angles is the cap.");
+    if (SUBS.length >= 12) return toast("You can have up to 12 phrases.");
     SUBS.push(""); renderChips(); editChip($$("#chips .chip")[SUBS.length - 1], SUBS.length - 1);
   };
   el.appendChild(add);
@@ -1097,26 +1285,26 @@ function editChip(c, i) {
 async function pushSubs() {
   renderChips();
   const next = SUBS.filter(Boolean);
-  if (!next.length) return toast("Keep at least one angle.");
+  if (!next.length) return toast("Keep at least one phrase.");
   try { await jfetch(`/api/runs/${RUN_ID}/subtopics`, { method: "PUT",
     headers: { "Content-Type": "application/json" }, body: JSON.stringify({ subtopics: next }) });
-  } catch (e) { toast("Could not save angles: " + e.message); }
+  } catch (e) { toast("Could not save the phrases: " + e.message); }
 }
 $("#reSubs").onclick = async () => {
-  work("∅", "Rethinking the angles", ["same question, fresh pass"]);
+  work("∅", "Suggesting new phrases", ["same question, fresh try"]);
   try { SUBS = (await post("/subtopics")).subtopics; renderChips(); unwork();
     flyIn($$("#chips .chip"), { y: 12, st: 55 });
-  } catch (e) { unwork(); toast(e.message); friendlyError("We could not refresh the search angles.", e, () => $("#reSubs").click()); }
+  } catch (e) { unwork(); toast(e.message); friendlyError("We could not suggest new phrases.", e, () => $("#reSubs").click()); }
 };
 
 /* ---------- step 1 → 2 ---------- */
 async function runPapers(exclude) {
-  work("§", "Surveying arXiv", ["query: " + shorten(($("#idea").value || "").trim(), 60)].concat(SUBS.slice(0, 6).map(x => "query: " + x)));
+  work("§", "Finding papers", ["searching: " + shorten(($("#idea").value || "").trim(), 60)].concat(SUBS.slice(0, 6).map(x => "searching: " + x)));
   try {
     const t = Date.now();
     PAPERS = (await post("/papers", exclude ? { exclude_ids: exclude } : null)).papers;
     workLog(`${PAPERS.length} kept, summarizing…`);
-    CUT = new Set();
+    CUT = new Set(); syncPaperButtons();
     renderPapers(false);
     const cards = (await post("/cards")).cards;
     CARDS = cards;
@@ -1124,7 +1312,7 @@ async function runPapers(exclude) {
     renderPapers(true); unwork(); show(2);
     countTo($("#nPapers"), PAPERS.length, 800);
     flyIn($$("#papers .pcard"), { y: 14, st: 45, delay: 220 });
-  } catch (e) { unwork(); toast("Survey failed: " + e.message); friendlyError("We could not finish the literature search.", e, () => runPapers(exclude)); }
+  } catch (e) { unwork(); toast("Search failed: " + e.message); friendlyError("We could not finish the paper search.", e, () => runPapers(exclude)); }
 }
 function sourceText(value) {
   if (!value) return "";
@@ -1142,37 +1330,53 @@ function paperProvenance(p, c) {
   return [venue, year, Number.isFinite(citations) ? `${citations.toLocaleString()} citation${citations === 1 ? "" : "s"}` : "", source]
     .filter(Boolean).join(" · ");
 }
+function paperYear(p, c) {
+  const y = [p.year, p.published_year, p.publication_year, c && c.year].map(sourceText).find(Boolean);
+  if (y) return y;
+  const m = String(p.published || p.arxiv_id || "").match(/^(?:(\d{4})-|(\d{2})(\d{2})\.\d{4,5})/);
+  return m ? (m[1] || (+m[3] >= 1 && +m[3] <= 12 ? "20" + m[2] : "")) : "";
+}
 function renderPapers(withCards) {
   const el = $("#papers"); el.innerHTML = "";
   PAPERS.forEach((p, i) => {
     const c = CARDS[i] || {};
-    const provenance = paperProvenance(p, c);
     const d = document.createElement("div");
     d.className = "pcard" + (CUT.has(p.arxiv_id) ? " cut" : "");
+    const au = (p.authors || []);
+    const byline = [au.length ? au[0] + (au.length > 1 ? " et al." : "") : "", paperYear(p, c)].filter(Boolean).join(" · ");
     d.innerHTML = `
-      <div class="idline"><span class="aid"><b>arXiv</b> <a href="${esc(p.url || "#")}" target="_blank" rel="noopener">${esc(p.arxiv_id)} ↗</a></span><button type="button" class="rm" aria-label="Strike this paper from the survey">×</button></div>
+      <button type="button" class="rm" aria-label="Remove this paper" title="Remove this paper">×</button>
       <h4>${esc(shorten(p.title, 96))}</h4>
-      <div class="au">${esc((p.authors || []).slice(0, 2).join(" · "))}</div>
-      ${withCards && c.basic_idea ? `<div class="sum">${esc(shorten(c.basic_idea, 120))}</div>
-        <div class="source-row"><span class="source-pill">evidence: paper summary</span>${provenance ? `<span class="source-pill provenance">${esc(provenance)}</span>` : ""}</div>`
+      <div class="au">${esc(byline)}</div>
+      ${withCards && c.basic_idea ? `<div class="sum">${esc(shorten(c.basic_idea, 120))}</div>`
         : `<div class="sk"></div><div class="sk" style="width:82%"></div>`}`;
     d.setAttribute("role", "button");
     d.tabIndex = 0;
     d.setAttribute("aria-label", "Open " + (p.title || p.arxiv_id));
     d.onclick = () => openPaperModal(i);
     d.onkeydown = ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openPaperModal(i); } };
-    d.querySelector(".aid a").onclick = ev => ev.stopPropagation();
     d.querySelector(".rm").onclick = (ev) => {
       ev.stopPropagation();
       CUT.has(p.arxiv_id) ? CUT.delete(p.arxiv_id) : CUT.add(p.arxiv_id);
       d.classList.toggle("cut");
-      $("#rePapers").style.display = CUT.size ? "" : "none";
+      const rm = d.querySelector(".rm"), cut = CUT.has(p.arxiv_id);
+      rm.textContent = cut ? "↺" : "×";
+      rm.setAttribute("aria-label", cut ? "Put this paper back" : "Remove this paper");
+      rm.title = cut ? "Put back" : "Remove this paper";
+      syncPaperButtons();
     };
     el.appendChild(d);
   });
   $("#nPapers").textContent = PAPERS.length;
 }
 $("#rePapers").onclick = () => runPapers([...CUT]);
+/* With papers removed, the main button replaces them first, so a removal is never silently ignored.
+   The student then sees the new set and clicks "Get ideas" again. */
+function syncPaperButtons() {
+  const go = $('[data-next="3"]'), n = CUT.size;
+  if (go) go.textContent = n ? `Replace ${n} removed paper${n > 1 ? "s" : ""} →` : "Get ideas →";
+  $("#rePapers").style.display = "none";
+}
 
 /* centered paper modal: bullets + the actual PDF (arXiv abs pages refuse
    framing via frame-ancestors 'none'; the PDFs do not). */
@@ -1185,14 +1389,16 @@ function openPaperModal(i) {
       <li><b>What it does.</b> ${esc(c.basic_idea)}</li>
       <li><b>What they built.</b> ${esc(c.what_they_built || "")}</li>
       <li><b>Why it matters.</b> ${esc(c.why_it_matters || "")}</li>
-      ${(c.weaknesses || []).map(w => `<li><b>Weakness.</b> ${esc(w)}</li>`).join("")}
-      <li><b>Open direction.</b> ${esc(c.directions_preview || "")}</li>
-    </ul>` : `<p style="color:var(--tx3)">Summary still drafting…</p>`;
+      ${(c.weaknesses || []).map(w => `<li><b>Weak spot.</b> ${esc(w)}</li>`).join("")}
+      <li><b>Open question.</b> ${esc(c.directions_preview || "")}</li>
+    </ul>` : `<p style="color:var(--tx3)">Summary still being written…</p>`;
+  const isArxiv = p.arxiv_id && !/^openalex:/.test(String(p.arxiv_id));
   $("#pmBody").innerHTML = `
     <button type="button" class="pm-close" aria-label="Close paper">×</button>
     <h3>${esc(p.title || "")}</h3>
-    <div class="pm-meta">${esc((p.authors || []).join(" · "))} · <a href="${esc(p.url || "#")}" target="_blank" rel="noopener">arXiv ${esc(p.arxiv_id || "")} ↗</a>${provenance ? ` · ${esc(provenance)}` : ""}</div>
-    <div class="source-row"><span class="source-pill">Primary source: linked arXiv paper</span>${provenance ? `<span class="source-pill provenance">Published/presented: ${esc(provenance)}</span>` : ""}</div>
+    <div class="pm-meta">${esc((p.authors || []).slice(0, 6).join(", "))}${(p.authors || []).length > 6 ? " et al." : ""}${provenance ? ` · ${esc(provenance)}` : ""}</div>
+    <p class="pm-src"><a href="${esc(p.url || "#")}" target="_blank" rel="noopener">Open the original paper${isArxiv ? " on arXiv" : ""} ↗</a></p>
+    <p class="pm-note">A short summary written by Lacuna. Check the original paper before you rely on it.</p>
     ${bullets}
     <iframe src="${esc(pdf)}" title="paper PDF"></iframe>`;
   const modal = $("#paperModal");
@@ -1206,11 +1412,11 @@ document.addEventListener("keydown", ev => { if (ev.key === "Escape") closePaper
 
 /* ---------- step 2 → 3 ---------- */
 async function runIdeas() {
-  work("×10", "Ten lenses over every paper", PAPERS.slice(0, 5).map(x => "reading: " + shorten(x.title, 62)));
+  work("×10", "Coming up with ideas", PAPERS.slice(0, 5).map(x => "reading: " + shorten(x.title, 62)));
   try {
     const t = Date.now();
     const ideas = (await post("/ideas")).ideas;
-    workLog(`${ideas.length} directions, mapping convergence…`);
+    workLog(`${ideas.length} ideas written, grouping similar ones…`);
     const cl = await post("/clusters");
     CLUSTERS = cl.clusters;
     ($("#t3")||{}).textContent = `· ${((Date.now() - t) / 1000).toFixed(1)}s`;
@@ -1223,26 +1429,25 @@ async function runIdeas() {
       if (ROWS.length >= 10) break outer;
     }
     renderDirs(); unwork(); show(3);
-    countTo($("#nIdeas"), ideas.length, 1000);
+    countTo($("#nIdeas"), ROWS.length, 800);
     flyIn($$("#dirs .dr"), { y: 12, st: 45, delay: 250 });
-  } catch (e) { unwork(); toast("Ideation failed: " + e.message); friendlyError("We could not generate directions yet.", e, runIdeas); }
+  } catch (e) { unwork(); toast("Could not write ideas: " + e.message); friendlyError("We could not write ideas yet.", e, runIdeas); }
 }
 let DECK_I = 0;
-function renderDirs() { DECK_I = Math.min(DECK_I, Math.max(0, ROWS.length - 1)); renderDeck(0); }
+function renderDirs() { DECK_I = Math.min(DECK_I, Math.max(0, ROWS.length - 1));
+  $("#nIdeas").textContent = ROWS.length; renderDeck(0); }
 function armDevelop() {
   const btn = $("#btnDives");
   const rw = ROWS[DECK_I];
   if (!btn) return;
   btn.disabled = !rw;
-  btn.textContent = DECK_I === 0 ? "Develop the top pick →" : "Develop this one →";
+  btn.textContent = "Check this idea →";
 }
 function renderDeck(fromDir) {
   const el = $("#deck"); el.innerHTML = "";
   const rw = ROWS[DECK_I];
   armDevelop();
-  $("#selHint").textContent = ROWS.length
-    ? `${DECK_I + 1} of ${ROWS.length} · ranked by fit to your question`
-    : "";
+  $("#selHint").textContent = ROWS.length ? `Idea ${DECK_I + 1} of ${ROWS.length}` : "";
   $("#dkPrev").disabled = DECK_I <= 0;
   $("#dkNext").disabled = DECK_I >= ROWS.length - 1;
   const rail = $("#dkRank");
@@ -1252,8 +1457,8 @@ function renderDeck(fromDir) {
       const b = document.createElement("button");
       b.type = "button";
       b.textContent = String(i + 1);
-      b.title = (i === 0 ? "Top pick — " : "") + (row.idea || "");
-      b.setAttribute("aria-label", (i === 0 ? "Top pick, " : "") + "direction " + (i + 1));
+      b.title = (i === 0 ? "Best match: " : "") + (row.idea || "");
+      b.setAttribute("aria-label", (i === 0 ? "Best match, " : "") + "idea " + (i + 1));
       if (i === DECK_I) { b.className = "on"; b.setAttribute("aria-current", "true"); }
       b.onclick = () => {
         if (i === DECK_I) return;
@@ -1268,11 +1473,14 @@ function renderDeck(fromDir) {
   const score = Number(rw.cluster && rw.cluster.opportunity_score);
   const card = document.createElement("div");
   card.className = "dcard";
+  const size = Number(rw.cluster && rw.cluster.size);
+  const facts = [rw.lens ? `Idea type: ${rw.lens}` : "",
+    size > 1 ? `${size - 1} similar idea${size - 1 === 1 ? "" : "s"} grouped with it` : "",
+    Number.isFinite(score) ? `Match score: ${score.toFixed(1)}` : ""].filter(Boolean).join(" · ");
   card.innerHTML = `
-    <div class="dmeta"><span class="dev">${DECK_I === 0 ? '<span class="dbadge">Top pick</span> · ' : ""}${esc(rw.lens || "")} · cluster ${rw.cluster.rank} · ${rw.cluster.size} convergent</span>
-      <span class="dscore">${Number.isFinite(score) ? score.toFixed(1) : ""}</span></div>
+    <div class="dmeta"><span class="dev">${DECK_I === 0 ? '<span class="dbadge">Best match</span>' : `Idea ${DECK_I + 1} of ${ROWS.length}`}</span></div>
     <div class="dtxt">${esc(rw.idea)}</div>
-    <span class="dedit">✎ rewrite in your words</span>`;
+    <div class="dfoot"><button type="button" class="dedit">✎ Rewrite</button>${facts ? `<details class="dmore"><summary>Details</summary><span>${esc(facts)}</span></details>` : ""}</div>`;
   card.querySelector(".dedit").onclick = (ev) => { ev.stopPropagation(); editDeckCard(card, rw); };
   attachSwipe(card);
   el.appendChild(card);
@@ -1290,7 +1498,7 @@ function editDeckCard(card, rw) {
     try {
       if (rw.gid) await jfetch(`/api/runs/${RUN_ID}/ideas/${rw.gid}`, { method: "PATCH",
         headers: { "Content-Type": "application/json" }, body: JSON.stringify({ summary: v }) });
-      rw.idea = v; renderDeck(0); toast("Rewritten. Your wording carries forward.");
+      rw.idea = v; renderDeck(0); toast("Saved. Lacuna will use your wording.");
     } catch (e) { toast("Could not save edit: " + e.message); renderDeck(0); }
   };
   ta.onkeydown = ev => {
@@ -1313,7 +1521,7 @@ function deckStep(dir) {  // 1 = next
 function attachSwipe(card) {
   let sx = 0, dx = 0, dragging = false;
   card.onpointerdown = e => {
-    if (e.target.closest(".dedit, textarea")) return;
+    if (e.target.closest(".dedit, .dmore, textarea")) return;
     dragging = true; sx = e.clientX; dx = 0;
     card.setPointerCapture(e.pointerId);
   };
@@ -1347,7 +1555,7 @@ $("#btnDives").onclick = async () => {
   if (!ROWS[DECK_I]) return;
   SEL = new Set([ROWS[DECK_I].idea]);
   const picks = [...SEL];
-  work(String(picks.length), picks.length > 1 ? "Novelty checks, in parallel" : "Novelty check", picks.map(x => "checking: " + shorten(x, 62)));
+  work(String(picks.length), "Checking what has been done", picks.map(x => "checking: " + shorten(x, 62)));
   try {
     const t = Date.now();
     const dd = await Promise.all(picks.map(p => post("/deep_dive", { idea_text: p })));
@@ -1361,35 +1569,123 @@ $("#btnDives").onclick = async () => {
     ($("#t4")||{}).textContent = `· ${((Date.now() - t) / 1000).toFixed(1)}s`;
     renderVerdicts(picks); unwork(); show(4);
     flyIn($$("#verdicts .verd"), { y: 16, st: 120, delay: 200 });
-  } catch (e) { unwork(); toast("Novelty check failed: " + e.message); friendlyError("We could not finish the evidence check.", e, () => $("#btnDives").click()); }
+  } catch (e) { unwork(); toast("The check failed: " + e.message); friendlyError("We could not finish checking this idea.", e, () => $("#btnDives").click()); }
 };
-// The deep dive's explicit overlap label: when a retrieved work already does the
-// idea's core, say so above the verdict with a link, before anyone drafts a proposal.
-function overlapBanner(v) {
-  const m = v.overlap_match;
-  if (!m || !v.overlap || v.overlap === "none_found") return "";
-  // An idea built on a paper always overlaps that paper; only say so when the
-  // idea adds nothing beyond it.
-  if (m.is_source_paper && v.overlap !== "already_published") return "";
-  const head = v.overlap !== "already_published" ? "Partly done before"
-    : m.is_source_paper ? "Already done by the paper it builds on" : "Already published";
-  const link = m.url ? `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(shorten(m.title || "Untitled work", 96))}</a>` : esc(shorten(m.title || "Untitled work", 96));
-  return `<div class="overlap ${v.overlap === "already_published" ? "ap" : "pt"}"><b>${head}.</b> ${link}${m.venue ? ` <span class="source-pill provenance">${esc(m.venue)}</span>` : ""}</div>`;
+/* verdict-model:start */
+// Pure view model for one deep-dive verdict: no DOM, no HTML, so the labels,
+// counts and the novelty clamp can be tested on their own (tests/test_verdict_view.py).
+// Rules mirror stages.deep_dive: novelty is Low when the overlap label is
+// already_published or fewer than 5 works came back; one closest work is named
+// once and the judged list marks that same work. novelty.show is false for
+// "Partly done before" and "Nothing close found": a confidence level beside
+// those labels reads as reassurance the search cannot give.
+function verdictModel(v) {
+  v = v || {};
+  const found = Number(v.retrieved_count) || 0;
+  const thin = found < 5;
+  const judgedRaw = (v.sources || []).length ? v.sources : (v.closest_works || []);
+  const key = w => String((w && (w.arxiv_id || w.url || w.title)) || "").replace(/v\d+$/, "").toLowerCase();
+  const detail = {};
+  (v.closest_works || []).forEach(w => { detail[key(w)] = w; });
+  const m = v.overlap_match || null;
+  const closest = m || (v.closest_works || [])[0] || null;
+  const closestKey = closest ? key(closest) : "";
+  const yearOf = w => {
+    if (w.year) return String(w.year);
+    const id = String(w.arxiv_id || "");
+    let x = id.match(/^(\d{2})(\d{2})\.\d{4,5}/);
+    if (x && +x[2] >= 1 && +x[2] <= 12) return "20" + x[1];
+    x = id.match(/^[a-z-]+(?:\.[A-Z]{2})?\/(\d{2})\d{5}/);
+    if (x) return (+x[1] > 90 ? "19" : "20") + x[1];
+    return "";
+  };
+  const isOpenAlex = w => /^openalex:/.test(String(w.arxiv_id || ""));
+  const venueOf = w => {
+    if (w.venue) return String(w.venue);
+    if (m && key(m) === key(w) && m.venue) return String(m.venue);
+    return w.arxiv_id && !isOpenAlex(w) ? "arXiv" : "";
+  };
+  const judged = judgedRaw.map(w => {
+    const d = detail[key(w)] || {};
+    return {
+      title: w.title || "Untitled work", url: w.url || "",
+      year: yearOf(w), venue: venueOf(w), source: isOpenAlex(w) ? "OpenAlex" : "",
+      shares: d.similar_because || "", differs: d.different_because || "",
+      isClosest: !!closestKey && key(w) === closestKey,
+      isSource: !!(w.is_source_paper || d.is_source_paper || (m && m.is_source_paper && key(w) === closestKey)),
+    };
+  });
+  const label = v.overlap === "already_published" || v.overlap === "partial" || v.overlap === "none_found" ? v.overlap : "";
+  const conf = String(v.confidence || "Unknown");
+  // Clamp exactly like the backend, but also when the backend had no match
+  // index to clamp on: "Already published" never sits beside a high novelty.
+  const forced = label === "already_published" || thin;
+  const level = forced ? "low" : conf.toLowerCase();
+  const cls = level === "high" || level === "medium-high" ? "hi" : level === "medium" ? "md" : "lo";
+  let name = "", why = "";
+  if (thin) {
+    name = "Search too thin to judge";
+    why = `Only ${found} paper${found === 1 ? "" : "s"} came back. That is a failed search, not proof the idea is new. Run the check again before trusting it.`;
+  } else if (label === "already_published") {
+    name = "Already published";
+    why = m && m.is_source_paper
+      ? "The paper this idea builds on already does the main part. Add something it does not do, or plan to repeat it."
+      : "A paper we found already does the main part of this idea. Read it first, then change the idea or plan to repeat it.";
+  } else if (label === "partial") {
+    name = "Partly done before";
+    why = m && m.is_source_paper
+      ? "It builds on the paper it came from. Your proposal must say what it adds beyond that paper."
+      : "Other papers cover part of this idea. Your proposal must say what it adds beyond the closest one.";
+  } else if (label === "none_found") {
+    name = "Nothing close found";
+    why = `None of the ${judged.length} papers we compared does the main part of this idea. That is what the search found, not a guarantee.`;
+  }
+  const sources = (v.sources_searched || []).map(x => x === "openalex" ? "OpenAlex" : x === "arxiv" ? "arXiv" : x);
+  const countLine = [`${found} work${found === 1 ? "" : "s"} found`, `${judged.length} judged`]
+    .concat(sources.length ? [sources.join(" + ")] : []).join(" · ");
+  const showNovelty = !(!thin && (label === "partial" || label === "none_found"));
+  return {
+    label, name, why, thin, countLine, judged,
+    sampleNote: "A search covers a sample of the literature, not all of it.",
+    novelty: { level, text: "Novelty: " + level, cls, forced: forced && conf.toLowerCase() !== "low",
+               raw: conf, show: showNovelty },
+    closest: closest ? { title: closest.title || "Untitled work", url: closest.url || "",
+      venue: venueOf(closest), year: yearOf(closest), isSource: !!(closest.is_source_paper) } : null,
+  };
+}
+/* verdict-model:end */
+function verdictCard(p, v) {
+  const vm = verdictModel(v);
+  const link = (w, n) => w.url
+    ? `<a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(shorten(w.title, n))}</a>` : esc(shorten(w.title, n));
+  const meta = w => [w.venue, w.year].filter(Boolean).join(", ") || w.source;
+  const nov = vm.novelty.show ? `<span class="nov ${vm.novelty.cls}"${vm.novelty.forced
+    ? ` title="The model said ${esc(vm.novelty.raw)}; set to low because ${vm.thin ? "the search returned almost nothing" : "a paper we found already does this idea's main part"}."` : ""}>${esc(vm.novelty.text)}</span>` : "";
+  const c = vm.closest;
+  const closestRow = c ? `<div class="vl-match"><span class="k">${c.isSource ? "Builds on:" : "Closest paper:"}</span> ${link(c, 110)}${meta(c) ? ` <span class="jm">(${esc(meta(c))})</span>` : ""}</div>` : "";
+  const n = vm.judged.length;
+  const list = n ? `<ol>${vm.judged.map(w => `
+        <li${w.isClosest ? ` class="is-closest"` : ""}><div class="jt">${link(w, 140)}${meta(w) ? ` <span class="jm">${esc(meta(w))}</span>` : ""}${w.isClosest ? ` <span class="tag">closest</span>` : ""}${w.isSource ? ` <span class="tag">your idea's source</span>` : ""}</div>${w.shares ? `<div class="jd"><b>Same:</b> ${esc(w.shares)}</div>` : ""}${w.differs ? `<div class="jd"><b>Different:</b> ${esc(w.differs)}</div>` : ""}</li>`).join("")}</ol>` : "";
+  const details = `<details class="judged"><summary>Details${n ? `: the ${n} paper${n === 1 ? "" : "s"} we compared` : ""}</summary>
+        <div class="scan">${esc(vm.countLine)}</div>
+        ${v.verdict ? `<p class="vtx">${esc(v.verdict)}</p>` : ""}
+        ${v.main_risk ? `<p class="risk"><b>Main risk.</b> ${esc(v.main_risk)}</p>` : ""}
+        ${list}</details>`;
+  return `
+      <div class="idea">Your idea: ${esc(shorten(p, 140))}</div>
+      <div class="vlabel ${vm.thin ? "thin" : vm.label === "already_published" ? "ap" : vm.label === "partial" ? "pt" : vm.label === "none_found" ? "nf" : ""}">
+        <div class="vl-head">${vm.name ? `<span class="vl-name">${esc(vm.name)}</span>` : ""}${nov}</div>
+        ${vm.why ? `<div class="vl-why">${esc(vm.why)}</div>` : ""}
+        ${closestRow}
+      </div>
+      <p class="vsample">${esc(vm.sampleNote)}</p>
+      ${details}`;
 }
 function renderVerdicts(picks) {
   const el = $("#verdicts"); el.innerHTML = "";
   picks.forEach(p => {
-    const v = DIVES[p];
-    const cls = /high/i.test(v.confidence) ? "hi" : /low|unknown/i.test(v.confidence) ? "lo" : "md";
     const d = document.createElement("div"); d.className = "verd";
-    d.innerHTML = `
-      <div class="idea">${esc(shorten(p, 110))}</div>
-      <div class="top"><span class="conf ${cls}">${esc(v.confidence)}</span>
-        <span class="scan">${v.retrieved_count} works retrieved${(v.sources_searched || []).length ? ` from ${esc(v.sources_searched.map(x => x === "openalex" ? "OpenAlex" : x === "arxiv" ? "arXiv" : x).join(" + "))}` : ""} · closest: ${esc(shorten(v.closest_works?.[0]?.title || "n/a", 54))}</span></div>
-      ${overlapBanner(v)}
-      <div class="vtx">${esc(v.verdict)}</div>
-      ${v.main_risk ? `<div class="risk"><b>Main risk.</b> ${esc(v.main_risk)}</div>` : ""}
-      ${(v.closest_works || []).length ? `<details class="evidence-list"><summary>Evidence checked (${(v.closest_works || []).length} closest work${(v.closest_works || []).length === 1 ? "" : "s"})</summary><ul>${(v.closest_works || []).slice(0, 5).map(w => `<li>${esc(w.title || "Untitled work")}${paperProvenance(w, {}) ? ` <span class="source-pill provenance">${esc(paperProvenance(w, {}))}</span>` : ""}</li>`).join("")}</ul></details>` : ""}`;
+    d.innerHTML = verdictCard(p, DIVES[p]);
     el.appendChild(d);
   });
 }
@@ -1397,7 +1693,7 @@ function renderVerdicts(picks) {
 /* ---------- step 4 → 5 ---------- */
 async function runProposals() {
   const picks = Object.keys(DIVES).filter(p => SEL.has(p));
-  work(String(picks.length), "Drafting, then attacking the drafts", picks.map(x => "drafting: " + shorten(x, 62)));
+  work(String(picks.length), "Writing your proposal", picks.map(x => "writing: " + shorten(x, 62)));
   try {
     const t = Date.now();
     const res = await Promise.all(picks.map(p => post("/proposal", { idea_text: p })));
@@ -1409,7 +1705,7 @@ async function runProposals() {
     // The reviewer-model self-audit runs as a second pass so the draft paints
     // immediately; the sheet upgrades in place when it lands.
     picks.forEach(p => auditProposal(p));
-  } catch (e) { unwork(); toast("Drafting failed: " + e.message); friendlyError("We could not draft the proposal yet.", e, runProposals); }
+  } catch (e) { unwork(); toast("Writing failed: " + e.message); friendlyError("We could not write the proposal yet.", e, runProposals); }
 }
 async function auditProposal(p) {
   try {
@@ -1430,15 +1726,21 @@ function wireSheetActions() {
   if (c) c.onclick = async (ev) => {
     ev.preventDefault();
     try { await navigator.clipboard.writeText(PROPS[curProp].markdown || "");
-      c.textContent = "copied ✓"; setTimeout(() => c.textContent = "copy markdown", 2000);
+      c.textContent = "Copied ✓"; setTimeout(() => c.textContent = "Copy text", 2000);
     } catch { toast("Clipboard unavailable; use download instead."); }
   };
   const pr = $("#printProp");
   if (pr) pr.onclick = (ev) => { ev.preventDefault(); window.print(); };
 }
+// Plain names for the six checks the plan goes through before it is written.
+const GATE_LABELS = { resource_reality: "Affordable with your resources", falsifiability: "Can be proven wrong",
+  method_fit: "Method fits the question", non_circular_evaluation: "Fair test",
+  dependency_decoupling: "Nothing outside your control", timeline_honesty: "Realistic timeline" };
 function renderProps() {
   const tabs = $("#ptabs"); tabs.innerHTML = "";
-  Object.keys(PROPS).forEach(p => {
+  const keys = Object.keys(PROPS);
+  tabs.hidden = keys.length < 2;
+  keys.forEach(p => {
     const b = document.createElement("button");
     b.className = "ptab" + (p === curProp ? " on" : "");
     b.textContent = shorten(p, 46);
@@ -1461,54 +1763,66 @@ function renderProps() {
     const failed = g.verdict !== "PASS";
     const open = shrunk && still.includes(g.gate);
     const cls = open ? "fail" : !failed ? "pass" : (shrunk ? "flagged" : "fail");
-    const lab = open ? "open risk" : !failed ? "PASS"
-      : !shrunk ? "FAIL" : recheck ? "flagged → passes narrowed" : "flagged → narrowed";
-    return `<span class="gpill ${cls}" title="${esc(g.note || "")}">${esc(g.gate.replace(/_/g, " "))} · ${lab}</span>`;
+    const lab = open ? "still a risk" : !failed ? "passed"
+      : !shrunk ? "failed" : recheck ? "fixed by narrowing" : "narrowed";
+    const name = GATE_LABELS[g.gate] || g.gate.replace(/_/g, " ");
+    return `<span class="gpill ${cls}" title="${esc(g.note || "")}">${esc(name)}: ${lab}</span>`;
   }).join("");
+  const auditing = !(audit && audit.total != null) && !AUDIT_FAILED[curProp];
   const auditPill = audit && audit.total != null
-    ? `<span class="gpill score">self-audit ${audit.total}/30</span>`
+    ? `<span class="gpill score">Self-check score: ${audit.total} of 30</span>`
     : AUDIT_FAILED[curProp]
-      ? `<span class="gpill">unaudited</span>`
-      : `<span class="gpill score auditing">auditing<span class="dots">…</span></span>`;
+      ? `<span class="gpill">Self-check did not run</span>`
+      : `<span class="gpill score auditing">Self-check running<span class="dots">…</span></span>`;
   const gateNote = !gates.length ? ""
     : nFail
     ? shrunk
-      ? `<div class="gnote"><b>${nFail} constraint${nFail > 1 ? "s" : ""} flagged the original idea.</b> Lacuna narrowed it to the version below${
-          !recheck ? "; the narrower version was not checked again."
-          : still.length ? `. On a second check, ${still.length > 1 ? still.length + " gates still flag it; they are" : "1 gate still flags it; it is"} listed under Risks.`
-          : ", which passed all six gates on a second check."} Hover a chip for what it caught.</div>`
-      : `<div class="gnote">${nFail} constraint${nFail > 1 ? "s" : ""} flagged and left as an open risk — see the Risks section.</div>`
-    : `<div class="gnote">All six constraint gates passed on the original idea, unchanged.</div>`;
-  const SEC = [["claim", "Claim"], ["kill_condition", "Kill condition"],
+      ? `<div class="gnote">${nFail} check${nFail > 1 ? "s" : ""} flagged your first idea, so Lacuna made it smaller${
+          !recheck ? ". The smaller version was not checked again."
+          : still.length ? `. ${still.length > 1 ? still.length + " checks still flag it; they are" : "1 check still flags it; it is"} listed under Risks.`
+          : ". The smaller version passed all six checks."} Hover a check to see what it found.</div>`
+      : `<div class="gnote">${nFail} check${nFail > 1 ? "s" : ""} flagged a problem. It is listed under Risks.</div>`
+    : `<div class="gnote">All six checks passed.</div>`;
+  // Count a flagged check as passed only when the narrowed idea was checked again.
+  const firstPass = gates.length - nFail;
+  const gateLine = shrunk && recheck
+    ? `${gates.length - still.length} of ${gates.length} passed after narrowing`
+    : shrunk && nFail
+      ? `${firstPass} of ${gates.length} passed, ${nFail} narrowed`
+      : `${firstPass} of ${gates.length} passed`;
+  const checkSummary = gates.length
+    ? `Quality checks: ${gateLine}${audit && audit.total != null ? ` · self-check ${audit.total}/30` : auditing ? " · self-check running…" : ""}`
+    : auditing ? "Quality checks: self-check running…" : "Quality checks";
+  const SEC = [["claim", "Claim"], ["kill_condition", "What would prove it wrong"],
     ["why_not_already_done", "Why this is not already done"], ["method", "Method"],
-    ["resources", "Resources"], ["data", "Data"], ["evaluation", "Evaluation"],
-    ["baselines", "Baselines"], ["risks", "Risks"], ["timeline", "Timeline"],
+    ["resources", "Resources"], ["data", "Data"], ["evaluation", "How it is tested"],
+    ["baselines", "What it is compared against"], ["risks", "Risks"], ["timeline", "Timeline"],
     ["expected_findings", "What I expect to find"]];
   $("#sheetWrap").innerHTML = `
     <div class="sheet">
       <h3>${esc(shorten(curProp, 140))}</h3>
-      <div class="smeta">Lacuna · run ${RUN_ID} · constraint-gated · self-audited · novelty: ${esc(DIVES[curProp]?.confidence || "n/a")}</div>
-      <div class="gaterow">${gatePills}${auditPill}</div>
-      ${gateNote}
-      ${RATED[curProp]
-        ? `<div class="rate"><span class="rated">Thanks — noted.</span></div>`
-        : `<div class="rate"><span class="rq">Was this draft worth the wait?</span>
-        <button type="button" data-rate="up">Yes</button>
-        <button type="button" data-rate="down">No</button>
-        <span class="rnext">Then paste a human review below — it is the fastest way to make this proposal and future Lacuna runs sharper.</span></div>`}
-      ${meta.working_idea ? `<p class="shrunk"><b>Narrowed scope:</b> ${esc(meta.working_idea)}</p>` : ""}
+      <div class="smeta">Draft by Lacuna · ${new Date().toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}</div>
+      <details class="checks"><summary class="${auditing ? "auditing" : ""}">${esc(checkSummary)}</summary>
+        <div class="gaterow">${gatePills}${auditPill}</div>
+        ${gateNote}
+      </details>
+      ${meta.working_idea ? `<p class="shrunk"><b>Made smaller so it is doable:</b> ${esc(meta.working_idea)}</p>` : ""}
       ${SEC.map(([k, t]) => `<h5 class="${k === "risks" ? "risks" : ""}">${t}</h5><p${k === "risks" ? ' class="risks"' : ""}>${esc(s[k] || "")}</p>`).join("")}
-      <div class="dl"><a href="/api/runs/${RUN_ID}/proposal/download?idea=${encodeURIComponent(curProp)}">download .md</a>
-        <a href="#" id="copyMd">copy markdown</a>
-        <a href="#" id="printProp">print</a>
-        <span style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:10px;color:#8A7F6E">generated ${new Date().toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}</span></div>
+      ${RATED[curProp]
+        ? `<div class="rate"><span class="rated">Thanks, noted.</span></div>`
+        : `<div class="rate"><span class="rq">Was this draft useful?</span>
+        <button type="button" data-rate="up">Yes</button>
+        <button type="button" data-rate="down">No</button></div>`}
+      <div class="dl"><a href="/api/runs/${RUN_ID}/proposal/download?idea=${encodeURIComponent(curProp)}">Download</a>
+        <a href="#" id="copyMd">Copy text</a>
+        <a href="#" id="printProp">Print</a></div>
     </div>`;
   wireSheetActions();
 }
 $("#btnReview").onclick = async () => {
   const review = $("#revBox").value.trim();
-  if (review.length < 30) return toast("Paste the full review first (30+ characters).");
-  work("✎", "Reading the review", ["revising this proposal against the review"]);
+  if (review.length < 30) return toast("Paste the full feedback first (at least 30 characters).");
+  work("✎", "Reading the feedback", ["revising this draft with the feedback"]);
   try {
     const res = await post("/proposal/review", { idea_text: curProp, review });
     PROPS[curProp] = res; $("#revBox").value = "";
@@ -1516,22 +1830,22 @@ $("#btnReview").onclick = async () => {
     const learned = (res.guardrails_added || []).map(g => g.name).join(", ");
     renderProps(); unwork();
     jfetch("/api/guardrails").then(g => ($("#stGr")||{}).innerHTML = `guardrails <b>${g.guardrails.length}</b>`).catch(() => {});
-    toast(res.revised ? `Revised.${res.learned === false ? "" : learned ? " Learned: " + learned : " Already covered; no new rules."}`
-      : "Review ingested; revision failed, original kept.");
+    toast(res.revised ? "Draft revised with this feedback."
+      : "We read the feedback but could not revise the draft. The original is kept.");
   } catch (e) { unwork(); $("#revBox").classList.add("err");
     setTimeout(() => $("#revBox").classList.remove("err"), 1200);
-    toast("Review failed: " + e.message);
-    friendlyError("We could not apply that review yet. Your text is still here.", e, () => $("#btnReview").click()); }
+    toast("Revision failed: " + e.message);
+    friendlyError("We could not use that feedback yet. Your text is still here.", e, () => $("#btnReview").click()); }
 };
 $("#btnAgain").onclick = () => confirmBox(
-  "Start another question? This leaves the current run (it stays saved and searchable via ⌘K).",
+  "Start a new question? This run stays saved under Past runs.",
   () => location.assign(location.pathname));
 
 /* continue buttons */
 $$("[data-next]").forEach(b => b.onclick = () => {
   const n = +b.dataset.next;
   if (n === 2) return CUT.size ? runPapers([...CUT]) : runPapers();
-  if (n === 3) return runIdeas();
+  if (n === 3) return CUT.size ? runPapers([...CUT]) : runIdeas();
   if (n === 5) return runProposals();
 });
 
@@ -1624,7 +1938,7 @@ async function resumeFromHash() {
     if (st.goal) $("#goal").value = st.goal;
     if (st.level) $("#level").value = st.level;
     SUBS = a.subtopics || []; PAPERS = a.papers || []; CARDS = a.cards || [];
-    CLUSTERS = a.clusters || []; DIVES = a.deep_dives || {};
+    CLUSTERS = Array.isArray(a.clusters) ? a.clusters : (a.clusters && a.clusters.clusters) || []; DIVES = a.deep_dives || {};
     PROPS = {}; Object.entries(a.proposals || {}).forEach(([k, v]) => { PROPS[k] = v && v.sections ? v : { sections: v, markdown: "" }; });
     ROWS = []; const seen = new Set();
     outer: for (const r of CLUSTERS) for (const m of (r.members || [])) {
@@ -1641,7 +1955,7 @@ async function resumeFromHash() {
     if (curProp) renderProps();
     const target = curProp ? 5 : Object.keys(DIVES).length ? 4 : ROWS.length ? 3 : PAPERS.length ? 2 : SUBS.length ? 1 : 0;
     farthest = target; show(target);
-    toast(`Resumed saved run ${id}.`);
+    toast("Welcome back. Your saved run is open.");
     trackUi("resume", { status: st.status || null, step: target });
     return true;
   } catch { return false; }
@@ -1649,7 +1963,7 @@ async function resumeFromHash() {
 
 rail();
 renderMrail();
-resumeFromHash().then(ok => { if (!ok) flyIn($$('.step[data-step="0"] .kicker, .step[data-step="0"] h2, .step[data-step="0"] .lede, #idea, .opts, .step[data-step="0"] .actions'), { y: 16, st: 80, d: 640 }); });
+resumeFromHash().then(ok => { if (!ok) flyIn($$('.step[data-step="0"] h2, .step[data-step="0"] .lede, #idea, #privacyNote, .depth-choice, .step[data-step="0"] .actions'), { y: 16, st: 80, d: 640 }); });
 
 /* ---------- beta telemetry beacon ----------
    Behavior only — dwell per step, swipes, modal opens, device class. Batched

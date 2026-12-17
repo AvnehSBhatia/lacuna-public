@@ -1,0 +1,1289 @@
+{
+ "settings": {
+  "drafting_model_is_LACUNA_MAIN_MODEL": true,
+  "drafting_model": "grok-4-1-fast-non-reasoning",
+  "drafting_model_is_reasoning": false,
+  "config_is_reasoning_model_on_drafting_model": true,
+  "reviewer_and_distiller_model": "LACUNA_REVIEW_MODEL (grok-4-1-fast-reasoning)",
+  "review_temperature": 0.2,
+  "draft_temperature": 0.4,
+  "self_audit_temperature": 0.3,
+  "samples_per_heldout_idea": 2,
+  "train_samples_per_round": 1,
+  "guardrails_max": 40,
+  "criteria": [
+   "feasibility",
+   "falsifiability",
+   "baselines",
+   "evaluation_validity",
+   "data_honesty",
+   "timeline"
+  ],
+  "reviewer_system": "You are a demanding research mentor reviewing a student's research proposal before they are allowed to start. You have watched many student projects fail and you know why. Be harsh and specific. Scores are integers 1-10: 10 means an experienced principal investigator would approve it unchanged; 5 means serious but fixable flaws; 1-2 means the criterion is essentially unmet. Most student proposals deserve 3-6. Do not reward length, confident tone or jargon; reward only substance a reader can check. Respond as strict JSON.",
+  "reviewer_user_template": "The student's stated resources: {profile}\n\nPROPOSAL:\n{text}\n\nJudge six criteria:\n- feasibility: can this student finish it with the stated budget, hardware, hours and skills? Is the compute and data arithmetic right?\n- falsifiability: is there one precise claim that could turn out false, with a threshold and a kill condition fixed in advance?\n- baselines: are the comparisons strong, simple and fair, the real competition a skeptic would demand?\n- evaluation_validity: does the metric measure the claim, independent of the training signal, with a proper held-out or generalization split and enough samples to tell a real effect from noise?\n- data_honesty: does the data exist and is it accessible today? Are its properties stated truthfully, with unknowns marked?\n- timeline: is the week-by-week plan realistic, with the riskiest step early and slack for failure?\n\nFirst write the review: 150-300 words, the most serious problems first, each concrete enough that the student knows what to fix. Then score.\nReturn JSON: {{\"review\": \"...\", \"scores\": {{\"feasibility\": n, \"falsifiability\": n, \"baselines\": n, \"evaluation_validity\": n, \"data_honesty\": n, \"timeline\": n}}}}",
+  "self_audit": "on (with_audit=True), uses the same learned rules as the draft",
+  "output_language": "English for all drafts"
+ },
+ "split": {
+  "train": [
+   {
+    "id": "02210b43:Address the dependence o",
+    "field": "aerodynamics",
+    "level": "undergraduate"
+   },
+   {
+    "id": "6b7bfd7e:Condition the airfoil di",
+    "field": "aerodynamics",
+    "level": "undergraduate"
+   },
+   {
+    "id": "8668c33c:Replace the standard den",
+    "field": "aerodynamics",
+    "level": "undergraduate"
+   },
+   {
+    "id": "b03a42d4:Address the limitation o",
+    "field": "aerodynamics",
+    "level": "undergraduate"
+   },
+   {
+    "id": "0fa5dfab:Extend the paper's CFD (",
+    "field": "aerodynamics",
+    "level": "high school"
+   },
+   {
+    "id": "d03911db:Combine PyramidTNT's hie",
+    "field": "hypersonics / fluid surrogates",
+    "level": "undergraduate"
+   },
+   {
+    "id": "53f168d7:Address the limitation o",
+    "field": "reinforcement learning",
+    "level": "undergraduate"
+   },
+   {
+    "id": "53f168d7:Implement the completion",
+    "field": "reinforcement learning",
+    "level": "undergraduate"
+   }
+  ],
+  "heldout": [
+   {
+    "id": "2144615e:design via a dual quater",
+    "field": "medical devices",
+    "level": "advanced"
+   },
+   {
+    "id": "45e6e05e:Extend the paper's Scien",
+    "field": "batteries",
+    "level": "high school"
+   },
+   {
+    "id": "en_bats:Use the public bat fligh",
+    "field": "animal behaviour",
+    "level": "high school"
+   },
+   {
+    "id": "en_slm:Train a small language m",
+    "field": "language models",
+    "level": "undergraduate"
+   },
+   {
+    "id": "hi_cough:स्मार्टफोन माइक्रोफोन से",
+    "field": "health audio (Hindi question)",
+    "level": "undergraduate"
+   },
+   {
+    "id": "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª",
+    "field": "air pollution sensing (Chinese question)",
+    "level": "high school"
+   },
+   {
+    "id": "38580e90:Implement and compare th",
+    "field": "object detection",
+    "level": "undergraduate"
+   },
+   {
+    "id": "38580e90:Address the high pretrai",
+    "field": "object detection",
+    "level": "undergraduate"
+   },
+   {
+    "id": "fcb4e8ac:Extend the survey by imp",
+    "field": "object detection",
+    "level": "undergraduate"
+   }
+  ]
+ },
+ "rules_after_round": {
+  "0": [
+   {
+    "name": "fair-baseline-training",
+    "rule": "Train all baselines on the identical data split as the proposed method to eliminate data leakage.",
+    "learned_from": "rsi r0 02210b43:Address the dependence o"
+   },
+   {
+    "name": "reproducible-evaluation-protocol",
+    "rule": "Specify the exact evaluation protocol verbatim, including sampling details and stochasticity handling, for full reproducibility.",
+    "learned_from": "rsi r0 02210b43:Address the dependence o"
+   },
+   {
+    "name": "substantiated-compute-estimates",
+    "rule": "Justify compute estimates with citations to prior work and empirical tests of batch size and peak resource usage.",
+    "learned_from": "rsi r0 02210b43:Address the dependence o"
+   },
+   {
+    "name": "exact-source-for-reproductions",
+    "rule": "Explicitly cite the precise source paper for any method claimed to be reproduced, quoting its specifications verbatim and providing code snippets or pseudocode for faithful replication.",
+    "learned_from": "rsi r0 6b7bfd7e:Condition the airfoil di"
+   },
+   {
+    "name": "match-reproduction-hyperparameters",
+    "rule": "Ensure all hyperparameters and configurations in a reproduced method exactly match those from the source, avoiding unsubstantiated claims of mirroring.",
+    "learned_from": "rsi r0 6b7bfd7e:Condition the airfoil di"
+   },
+   {
+    "name": "detail-data-transformations",
+    "rule": "Fully specify all data processing and transformation steps, including interpolation methods, and validate their fidelity with quantitative reconstruction error metrics.",
+    "learned_from": "rsi r0 6b7bfd7e:Condition the airfoil di"
+   },
+   {
+    "name": "augmentation-for-small-datasets",
+    "rule": "Explicitly outline data augmentation strategies when using small datasets to mitigate overfitting risks.",
+    "learned_from": "rsi r0 6b7bfd7e:Condition the airfoil di"
+   },
+   {
+    "name": "verify-baseline-existence",
+    "rule": "Verify the existence and obtain details for all proposed baseline methods before including them.",
+    "learned_from": "rsi r0 6b7bfd7e:Condition the airfoil di"
+   },
+   {
+    "name": "clarify-timeline-hardware",
+    "rule": "Specify the hardware environment, distinguishing CPU from GPU usage, in all timeline and compute estimates.",
+    "learned_from": "rsi r0 6b7bfd7e:Condition the airfoil di"
+   },
+   {
+    "name": "specify-dataset-generation-parameters",
+    "rule": "Explicitly specify the exact parameter ranges, discretization steps, point counts, and total combinations used to generate the dataset for verifiable splits and cost estimation.",
+    "learned_from": "rsi r0 8668c33c:Replace the standard den"
+   },
+   {
+    "name": "append-sample-dataset-code",
+    "rule": "Include executable code in an appendix to generate a representative dataset subset and report its empirical runtime on target hardware.",
+    "learned_from": "rsi r0 8668c33c:Replace the standard den"
+   },
+   {
+    "name": "define-minimal-resource-target-performance",
+    "rule": "Define a quantitative performance threshold and report the minimal steps or resources each method requires to achieve it when comparing efficiencies.",
+    "learned_from": "rsi r0 8668c33c:Replace the standard den"
+   },
+   {
+    "name": "buffer-timeline-for-debugging",
+    "rule": "Allocate explicit buffer time in timelines for debugging, error recovery, and re-running failed experiments based on implementation complexity.",
+    "learned_from": "rsi r0 8668c33c:Replace the standard den"
+   },
+   {
+    "name": "specify-discrete-to-continuous-decoding-pipeline",
+    "rule": "Specify the exact procedure for converting discrete outputs to continuous representations required for evaluation, including all extraction and post-processing steps, quantify reconstruction errors against ground truth, and report success rates on held-out data.",
+    "learned_from": "rsi r0 b03a42d4:Address the limitation o"
+   },
+   {
+    "name": "perform-statistical-power-analysis",
+    "rule": "Conduct and report statistical power analysis to justify sample sizes for detecting specified effect sizes with adequate statistical power.",
+    "learned_from": "rsi r0 b03a42d4:Address the limitation o"
+   },
+   {
+    "name": "justify-latent-dimensionality",
+    "rule": "Justify choices of latent or embedding dimensions through estimation of the data's intrinsic dimensionality or supporting empirical evidence.",
+    "learned_from": "rsi r0 b03a42d4:Address the limitation o"
+   },
+   {
+    "name": "justify-performance-thresholds",
+    "rule": "Justify quantitative performance thresholds with citations to prior literature establishing their relevance.",
+    "learned_from": "rsi r0 b03a42d4:Address the limitation o"
+   },
+   {
+    "name": "account-for-skills-gaps",
+    "rule": "Increase timeline estimates to account for time needed to learn and implement unfamiliar tools or techniques based on team background.",
+    "learned_from": "rsi r0 b03a42d4:Address the limitation o"
+   },
+   {
+    "name": "prototype-core-method-early",
+    "rule": "Prototype the core proposed method on toy data before the main timeline starts to validate implementation feasibility, convergence, and preliminary performance.",
+    "learned_from": "rsi r0 0fa5dfab:Extend the paper's CFD ("
+   },
+   {
+    "name": "benchmark-single-instance",
+    "rule": "Benchmark runtime, resource usage, and convergence behavior on a single representative instance before estimating costs for the full dataset.",
+    "learned_from": "rsi r0 0fa5dfab:Extend the paper's CFD ("
+   },
+   {
+    "name": "pilot-superiority-evidence",
+    "rule": "Provide preliminary empirical results demonstrating the proposed method outperforms baselines on a data subset to justify its promise.",
+    "learned_from": "rsi r0 0fa5dfab:Extend the paper's CFD ("
+   },
+   {
+    "name": "specify-convergence-criteria",
+    "rule": "Explicitly define convergence or acceptance criteria, including tolerances and iteration limits, for all iterative data generation processes.",
+    "learned_from": "rsi r0 0fa5dfab:Extend the paper's CFD ("
+   },
+   {
+    "name": "distinguish-timeline-components",
+    "rule": "Clearly distinguish and separately quantify wall-clock compute time, human effort hours, and contingency buffers in all timeline estimates.",
+    "learned_from": "rsi r0 0fa5dfab:Extend the paper's CFD ("
+   },
+   {
+    "name": "fit-timeline-to-budget",
+    "rule": "Verify that total estimated human effort hours do not exceed the project's overall time budget and that per-week allocations respect maximum available hours per week.",
+    "learned_from": "rsi r0 d03911db:Combine PyramidTNT's hie"
+   },
+   {
+    "name": "include-implementation-fallbacks",
+    "rule": "Specify fallback plans to simpler alternative methods if the primary approach risks exceeding compute, timeline, or implementation feasibility constraints.",
+    "learned_from": "rsi r0 d03911db:Combine PyramidTNT's hie"
+   },
+   {
+    "name": "detail-proposed-method-implementation",
+    "rule": "Provide equations for loss terms, specify data collection procedures, and include step-by-step pseudocode for the training loop of the proposed method to prevent implementation ambiguities and extended debugging.",
+    "learned_from": "rsi r0 53f168d7:Address the limitation o"
+   },
+   {
+    "name": "standardize-replicate-counts",
+    "rule": "Use a single consistent number of random seeds or replicates across all proposal sections including methods description, evaluation criteria, resource estimates, and timelines.",
+    "learned_from": "rsi r0 53f168d7:Address the limitation o"
+   },
+   {
+    "name": "match-baseline-compute-budgets",
+    "rule": "Configure baseline methods to utilize precisely equivalent total compute budgets or step counts as the proposed method, detailing the equivalence procedure.",
+    "learned_from": "rsi r0 53f168d7:Implement the completion"
+   },
+   {
+    "name": "consistent-quantitative-specifications",
+    "rule": "Ensure all numerical specifications such as instance counts, combinations, or splits remain identical across falsifiability criteria, evaluation sections, and method descriptions.",
+    "learned_from": "rsi r0 53f168d7:Implement the completion"
+   }
+  ],
+  "1": [
+   {
+    "name": "fair-baseline-training",
+    "rule": "Train all baselines on the identical data split as the proposed method to eliminate data leakage.",
+    "learned_from": "rsi r0 02210b43:Address the dependence o"
+   },
+   {
+    "name": "reproducible-evaluation-protocol",
+    "rule": "Specify the exact evaluation protocol verbatim, including sampling details and stochasticity handling, for full reproducibility.",
+    "learned_from": "rsi r0 02210b43:Address the dependence o"
+   },
+   {
+    "name": "substantiated-compute-estimates",
+    "rule": "Justify compute estimates with citations to prior work and empirical tests of batch size and peak resource usage.",
+    "learned_from": "rsi r0 02210b43:Address the dependence o"
+   },
+   {
+    "name": "exact-source-for-reproductions",
+    "rule": "Explicitly cite the precise source paper for any method claimed to be reproduced, quoting its specifications verbatim and providing code snippets or pseudocode for faithful replication.",
+    "learned_from": "rsi r0 6b7bfd7e:Condition the airfoil di"
+   },
+   {
+    "name": "match-reproduction-hyperparameters",
+    "rule": "Ensure all hyperparameters and configurations in a reproduced method exactly match those from the source, avoiding unsubstantiated claims of mirroring.",
+    "learned_from": "rsi r0 6b7bfd7e:Condition the airfoil di"
+   },
+   {
+    "name": "detail-data-transformations",
+    "rule": "Fully specify all data processing and transformation steps, including interpolation methods, and validate their fidelity with quantitative reconstruction error metrics.",
+    "learned_from": "rsi r0 6b7bfd7e:Condition the airfoil di"
+   },
+   {
+    "name": "augmentation-for-small-datasets",
+    "rule": "Explicitly outline data augmentation strategies when using small datasets to mitigate overfitting risks.",
+    "learned_from": "rsi r0 6b7bfd7e:Condition the airfoil di"
+   },
+   {
+    "name": "verify-baseline-existence",
+    "rule": "Verify the existence and obtain details for all proposed baseline methods before including them.",
+    "learned_from": "rsi r0 6b7bfd7e:Condition the airfoil di"
+   },
+   {
+    "name": "clarify-timeline-hardware",
+    "rule": "Specify the hardware environment, distinguishing CPU from GPU usage, in all timeline and compute estimates.",
+    "learned_from": "rsi r0 6b7bfd7e:Condition the airfoil di"
+   },
+   {
+    "name": "specify-dataset-generation-parameters",
+    "rule": "Explicitly specify the exact parameter ranges, discretization steps, point counts, and total combinations used to generate the dataset for verifiable splits and cost estimation.",
+    "learned_from": "rsi r0 8668c33c:Replace the standard den"
+   },
+   {
+    "name": "append-sample-dataset-code",
+    "rule": "Include executable code in an appendix to generate a representative dataset subset and report its empirical runtime on target hardware.",
+    "learned_from": "rsi r0 8668c33c:Replace the standard den"
+   },
+   {
+    "name": "define-minimal-resource-target-performance",
+    "rule": "Define a quantitative performance threshold and report the minimal steps or resources each method requires to achieve it when comparing efficiencies.",
+    "learned_from": "rsi r0 8668c33c:Replace the standard den"
+   },
+   {
+    "name": "buffer-timeline-for-debugging",
+    "rule": "Allocate explicit buffer time in timelines for debugging, error recovery, and re-running failed experiments based on implementation complexity.",
+    "learned_from": "rsi r0 8668c33c:Replace the standard den"
+   },
+   {
+    "name": "specify-discrete-to-continuous-decoding-pipeline",
+    "rule": "Specify the exact procedure for converting discrete outputs to continuous representations required for evaluation, including all extraction and post-processing steps, quantify reconstruction errors against ground truth, and report success rates on held-out data.",
+    "learned_from": "rsi r0 b03a42d4:Address the limitation o"
+   },
+   {
+    "name": "perform-statistical-power-analysis",
+    "rule": "Conduct and report statistical power analysis to justify sample sizes for detecting specified effect sizes with adequate statistical power.",
+    "learned_from": "rsi r0 b03a42d4:Address the limitation o"
+   },
+   {
+    "name": "justify-latent-dimensionality",
+    "rule": "Justify choices of latent or embedding dimensions through estimation of the data's intrinsic dimensionality or supporting empirical evidence.",
+    "learned_from": "rsi r0 b03a42d4:Address the limitation o"
+   },
+   {
+    "name": "justify-performance-thresholds",
+    "rule": "Justify quantitative performance thresholds with citations to prior literature establishing their relevance.",
+    "learned_from": "rsi r0 b03a42d4:Address the limitation o"
+   },
+   {
+    "name": "account-for-skills-gaps",
+    "rule": "Increase timeline estimates to account for time needed to learn and implement unfamiliar tools or techniques based on team background.",
+    "learned_from": "rsi r0 b03a42d4:Address the limitation o"
+   },
+   {
+    "name": "prototype-core-method-early",
+    "rule": "Prototype the core proposed method on toy data before the main timeline starts to validate implementation feasibility, convergence, and preliminary performance.",
+    "learned_from": "rsi r0 0fa5dfab:Extend the paper's CFD ("
+   },
+   {
+    "name": "benchmark-single-instance",
+    "rule": "Benchmark runtime, resource usage, and convergence behavior on a single representative instance before estimating costs for the full dataset.",
+    "learned_from": "rsi r0 0fa5dfab:Extend the paper's CFD ("
+   },
+   {
+    "name": "pilot-superiority-evidence",
+    "rule": "Provide preliminary empirical results demonstrating the proposed method outperforms baselines on a data subset to justify its promise.",
+    "learned_from": "rsi r0 0fa5dfab:Extend the paper's CFD ("
+   },
+   {
+    "name": "specify-convergence-criteria",
+    "rule": "Explicitly define convergence or acceptance criteria, including tolerances and iteration limits, for all iterative data generation processes.",
+    "learned_from": "rsi r0 0fa5dfab:Extend the paper's CFD ("
+   },
+   {
+    "name": "distinguish-timeline-components",
+    "rule": "Clearly distinguish and separately quantify wall-clock compute time, human effort hours, and contingency buffers in all timeline estimates.",
+    "learned_from": "rsi r0 0fa5dfab:Extend the paper's CFD ("
+   },
+   {
+    "name": "fit-timeline-to-budget",
+    "rule": "Verify that total estimated human effort hours do not exceed the project's overall time budget and that per-week allocations respect maximum available hours per week.",
+    "learned_from": "rsi r0 d03911db:Combine PyramidTNT's hie"
+   },
+   {
+    "name": "include-implementation-fallbacks",
+    "rule": "Specify fallback plans to simpler alternative methods if the primary approach risks exceeding compute, timeline, or implementation feasibility constraints.",
+    "learned_from": "rsi r0 d03911db:Combine PyramidTNT's hie"
+   },
+   {
+    "name": "detail-proposed-method-implementation",
+    "rule": "Provide equations for loss terms, specify data collection procedures, and include step-by-step pseudocode for the training loop of the proposed method to prevent implementation ambiguities and extended debugging.",
+    "learned_from": "rsi r0 53f168d7:Address the limitation o"
+   },
+   {
+    "name": "standardize-replicate-counts",
+    "rule": "Use a single consistent number of random seeds or replicates across all proposal sections including methods description, evaluation criteria, resource estimates, and timelines.",
+    "learned_from": "rsi r0 53f168d7:Address the limitation o"
+   },
+   {
+    "name": "match-baseline-compute-budgets",
+    "rule": "Configure baseline methods to utilize precisely equivalent total compute budgets or step counts as the proposed method, detailing the equivalence procedure.",
+    "learned_from": "rsi r0 53f168d7:Implement the completion"
+   },
+   {
+    "name": "consistent-quantitative-specifications",
+    "rule": "Ensure all numerical specifications such as instance counts, combinations, or splits remain identical across falsifiability criteria, evaluation sections, and method descriptions.",
+    "learned_from": "rsi r0 53f168d7:Implement the completion"
+   },
+   {
+    "name": "prototype-pipeline-success-rate",
+    "rule": "Prototype the full synthetic data generation and downstream validation pipeline on a small subset, measure and report success rates exceeding 95% alongside visualizations confirming output validity, before scaling to the full dataset.",
+    "learned_from": "rsi r1 02210b43:Address the dependence o"
+   },
+   {
+    "name": "reproduce-training-curves",
+    "rule": "For method reproductions, prototype on toy data and plot overlaid training curves such as loss versus iteration against source paper figures to confirm matching dynamics prior to full-scale execution.",
+    "learned_from": "rsi r1 02210b43:Address the dependence o"
+   },
+   {
+    "name": "reconcile-compute-estimates-consistently",
+    "rule": "Reconcile all independent compute estimates from different methods into a single consistent total validated by empirical wall-clock measurements on mid-scale subsets using the full pipeline.",
+    "learned_from": "rsi r1 6b7bfd7e:Condition the airfoil di"
+   },
+   {
+    "name": "validate-external-tool-convergence-early",
+    "rule": "Prototype critical external tools or solvers on representative mid-sized input subsets early in the timeline to empirically measure convergence success rates across the operational parameter range, reporting statistics and defining quantitative abort thresholds if unmet.",
+    "learned_from": "rsi r1 6b7bfd7e:Condition the airfoil di"
+   },
+   {
+    "name": "verify-training-compute-arithmetic",
+    "rule": "Explicitly calculate and report the implied number of epochs or full dataset passes as (total steps × batch size) ÷ dataset size in all training compute estimates, reconciling the result with cited per-epoch timings or empirical benchmarks from prior work to prevent arithmetic underestimation.",
+    "learned_from": "rsi r1 8668c33c:Replace the standard den"
+   },
+   {
+    "name": "estimate-repeated-evaluation-compute",
+    "rule": "For evaluation protocols involving repeated runs across samples, replicates, and seeds, compute the total run count, empirically benchmark wall-clock time per run on target hardware distinguishing CPU and GPU usage, and include the aggregate estimate in overall resource budgets.",
+    "learned_from": "rsi r1 8668c33c:Replace the standard den"
+   },
+   {
+    "name": "validate-compute-monetary-budget",
+    "rule": "Verify that total estimated monetary costs for compute resources, citing current provider pricing schedules, do not exceed the project's stated budget and report any overruns with contingency reductions.",
+    "learned_from": "rsi r1 8668c33c:Replace the standard den"
+   },
+   {
+    "name": "validate-representation-quality-via-viz",
+    "rule": "Include dimensionality reduction visualizations of learned latent spaces colored by key evaluation metrics in prototype results to confirm representation quality and detect structural deficiencies before full-scale experiments.",
+    "learned_from": "rsi r1 b03a42d4:Address the limitation o"
+   },
+   {
+    "name": "multi-run-runtime-benchmarking",
+    "rule": "Empirically execute the full procedure at least 10 times on representative inputs using target hardware and report the mean and standard deviation of wall-clock times in seconds to validate estimates.",
+    "learned_from": "rsi r1 0fa5dfab:Extend the paper's CFD ("
+   },
+   {
+    "name": "evidence-for-learning-times",
+    "rule": "Document links to specific completed tutorials or courses and report hours invested for each unfamiliar tool or framework to substantiate allocated learning time.",
+    "learned_from": "rsi r1 0fa5dfab:Extend the paper's CFD ("
+   },
+   {
+    "name": "documented-lit-search",
+    "rule": "Report verbatim search queries run across multiple academic databases like arXiv and Google Scholar and cite the three most relevant prior works identified by semantic similarity.",
+    "learned_from": "rsi r1 0fa5dfab:Extend the paper's CFD ("
+   }
+  ],
+  "2": [
+   {
+    "name": "fair-baseline-training",
+    "rule": "Train all baselines on the identical data split as the proposed method to eliminate data leakage.",
+    "learned_from": "rsi r0 02210b43:Address the dependence o"
+   },
+   {
+    "name": "reproducible-evaluation-protocol",
+    "rule": "Specify the exact evaluation protocol verbatim, including sampling details and stochasticity handling, for full reproducibility.",
+    "learned_from": "rsi r0 02210b43:Address the dependence o"
+   },
+   {
+    "name": "substantiated-compute-estimates",
+    "rule": "Justify compute estimates with citations to prior work and empirical tests of batch size and peak resource usage.",
+    "learned_from": "rsi r0 02210b43:Address the dependence o"
+   },
+   {
+    "name": "exact-source-for-reproductions",
+    "rule": "Explicitly cite the precise source paper for any method claimed to be reproduced, quoting its specifications verbatim and providing code snippets or pseudocode for faithful replication.",
+    "learned_from": "rsi r0 6b7bfd7e:Condition the airfoil di"
+   },
+   {
+    "name": "match-reproduction-hyperparameters",
+    "rule": "Ensure all hyperparameters and configurations in a reproduced method exactly match those from the source, avoiding unsubstantiated claims of mirroring.",
+    "learned_from": "rsi r0 6b7bfd7e:Condition the airfoil di"
+   },
+   {
+    "name": "detail-data-transformations",
+    "rule": "Fully specify all data processing and transformation steps, including interpolation methods, and validate their fidelity with quantitative reconstruction error metrics.",
+    "learned_from": "rsi r0 6b7bfd7e:Condition the airfoil di"
+   },
+   {
+    "name": "augmentation-for-small-datasets",
+    "rule": "Explicitly outline data augmentation strategies when using small datasets to mitigate overfitting risks.",
+    "learned_from": "rsi r0 6b7bfd7e:Condition the airfoil di"
+   },
+   {
+    "name": "verify-baseline-existence",
+    "rule": "Verify the existence and obtain details for all proposed baseline methods before including them.",
+    "learned_from": "rsi r0 6b7bfd7e:Condition the airfoil di"
+   },
+   {
+    "name": "clarify-timeline-hardware",
+    "rule": "Specify the hardware environment, distinguishing CPU from GPU usage, in all timeline and compute estimates.",
+    "learned_from": "rsi r0 6b7bfd7e:Condition the airfoil di"
+   },
+   {
+    "name": "specify-dataset-generation-parameters",
+    "rule": "Explicitly specify the exact parameter ranges, discretization steps, point counts, and total combinations used to generate the dataset for verifiable splits and cost estimation.",
+    "learned_from": "rsi r0 8668c33c:Replace the standard den"
+   },
+   {
+    "name": "append-sample-dataset-code",
+    "rule": "Include executable code in an appendix to generate a representative dataset subset and report its empirical runtime on target hardware.",
+    "learned_from": "rsi r0 8668c33c:Replace the standard den"
+   },
+   {
+    "name": "define-minimal-resource-target-performance",
+    "rule": "Define a quantitative performance threshold and report the minimal steps or resources each method requires to achieve it when comparing efficiencies.",
+    "learned_from": "rsi r0 8668c33c:Replace the standard den"
+   },
+   {
+    "name": "buffer-timeline-for-debugging",
+    "rule": "Allocate explicit buffer time in timelines for debugging, error recovery, and re-running failed experiments based on implementation complexity.",
+    "learned_from": "rsi r0 8668c33c:Replace the standard den"
+   },
+   {
+    "name": "specify-discrete-to-continuous-decoding-pipeline",
+    "rule": "Specify the exact procedure for converting discrete outputs to continuous representations required for evaluation, including all extraction and post-processing steps, quantify reconstruction errors against ground truth, and report success rates on held-out data.",
+    "learned_from": "rsi r0 b03a42d4:Address the limitation o"
+   },
+   {
+    "name": "perform-statistical-power-analysis",
+    "rule": "Conduct and report statistical power analysis to justify sample sizes for detecting specified effect sizes with adequate statistical power.",
+    "learned_from": "rsi r0 b03a42d4:Address the limitation o"
+   },
+   {
+    "name": "justify-latent-dimensionality",
+    "rule": "Justify choices of latent or embedding dimensions through estimation of the data's intrinsic dimensionality or supporting empirical evidence.",
+    "learned_from": "rsi r0 b03a42d4:Address the limitation o"
+   },
+   {
+    "name": "justify-performance-thresholds",
+    "rule": "Justify quantitative performance thresholds with citations to prior literature establishing their relevance.",
+    "learned_from": "rsi r0 b03a42d4:Address the limitation o"
+   },
+   {
+    "name": "account-for-skills-gaps",
+    "rule": "Increase timeline estimates to account for time needed to learn and implement unfamiliar tools or techniques based on team background.",
+    "learned_from": "rsi r0 b03a42d4:Address the limitation o"
+   },
+   {
+    "name": "prototype-core-method-early",
+    "rule": "Prototype the core proposed method on toy data before the main timeline starts to validate implementation feasibility, convergence, and preliminary performance.",
+    "learned_from": "rsi r0 0fa5dfab:Extend the paper's CFD ("
+   },
+   {
+    "name": "benchmark-single-instance",
+    "rule": "Benchmark runtime, resource usage, and convergence behavior on a single representative instance before estimating costs for the full dataset.",
+    "learned_from": "rsi r0 0fa5dfab:Extend the paper's CFD ("
+   },
+   {
+    "name": "pilot-superiority-evidence",
+    "rule": "Provide preliminary empirical results demonstrating the proposed method outperforms baselines on a data subset to justify its promise.",
+    "learned_from": "rsi r0 0fa5dfab:Extend the paper's CFD ("
+   },
+   {
+    "name": "specify-convergence-criteria",
+    "rule": "Explicitly define convergence or acceptance criteria, including tolerances and iteration limits, for all iterative data generation processes.",
+    "learned_from": "rsi r0 0fa5dfab:Extend the paper's CFD ("
+   },
+   {
+    "name": "distinguish-timeline-components",
+    "rule": "Clearly distinguish and separately quantify wall-clock compute time, human effort hours, and contingency buffers in all timeline estimates.",
+    "learned_from": "rsi r0 0fa5dfab:Extend the paper's CFD ("
+   },
+   {
+    "name": "fit-timeline-to-budget",
+    "rule": "Verify that total estimated human effort hours do not exceed the project's overall time budget and that per-week allocations respect maximum available hours per week.",
+    "learned_from": "rsi r0 d03911db:Combine PyramidTNT's hie"
+   },
+   {
+    "name": "include-implementation-fallbacks",
+    "rule": "Specify fallback plans to simpler alternative methods if the primary approach risks exceeding compute, timeline, or implementation feasibility constraints.",
+    "learned_from": "rsi r0 d03911db:Combine PyramidTNT's hie"
+   },
+   {
+    "name": "detail-proposed-method-implementation",
+    "rule": "Provide equations for loss terms, specify data collection procedures, and include step-by-step pseudocode for the training loop of the proposed method to prevent implementation ambiguities and extended debugging.",
+    "learned_from": "rsi r0 53f168d7:Address the limitation o"
+   },
+   {
+    "name": "standardize-replicate-counts",
+    "rule": "Use a single consistent number of random seeds or replicates across all proposal sections including methods description, evaluation criteria, resource estimates, and timelines.",
+    "learned_from": "rsi r0 53f168d7:Address the limitation o"
+   },
+   {
+    "name": "match-baseline-compute-budgets",
+    "rule": "Configure baseline methods to utilize precisely equivalent total compute budgets or step counts as the proposed method, detailing the equivalence procedure.",
+    "learned_from": "rsi r0 53f168d7:Implement the completion"
+   },
+   {
+    "name": "consistent-quantitative-specifications",
+    "rule": "Ensure all numerical specifications such as instance counts, combinations, or splits remain identical across falsifiability criteria, evaluation sections, and method descriptions.",
+    "learned_from": "rsi r0 53f168d7:Implement the completion"
+   },
+   {
+    "name": "prototype-pipeline-success-rate",
+    "rule": "Prototype the full synthetic data generation and downstream validation pipeline on a small subset, measure and report success rates exceeding 95% alongside visualizations confirming output validity, before scaling to the full dataset.",
+    "learned_from": "rsi r1 02210b43:Address the dependence o"
+   },
+   {
+    "name": "reproduce-training-curves",
+    "rule": "For method reproductions, prototype on toy data and plot overlaid training curves such as loss versus iteration against source paper figures to confirm matching dynamics prior to full-scale execution.",
+    "learned_from": "rsi r1 02210b43:Address the dependence o"
+   },
+   {
+    "name": "reconcile-compute-estimates-consistently",
+    "rule": "Reconcile all independent compute estimates from different methods into a single consistent total validated by empirical wall-clock measurements on mid-scale subsets using the full pipeline.",
+    "learned_from": "rsi r1 6b7bfd7e:Condition the airfoil di"
+   },
+   {
+    "name": "validate-external-tool-convergence-early",
+    "rule": "Prototype critical external tools or solvers on representative mid-sized input subsets early in the timeline to empirically measure convergence success rates across the operational parameter range, reporting statistics and defining quantitative abort thresholds if unmet.",
+    "learned_from": "rsi r1 6b7bfd7e:Condition the airfoil di"
+   },
+   {
+    "name": "verify-training-compute-arithmetic",
+    "rule": "Explicitly calculate and report the implied number of epochs or full dataset passes as (total steps × batch size) ÷ dataset size in all training compute estimates, reconciling the result with cited per-epoch timings or empirical benchmarks from prior work to prevent arithmetic underestimation.",
+    "learned_from": "rsi r1 8668c33c:Replace the standard den"
+   },
+   {
+    "name": "estimate-repeated-evaluation-compute",
+    "rule": "For evaluation protocols involving repeated runs across samples, replicates, and seeds, compute the total run count, empirically benchmark wall-clock time per run on target hardware distinguishing CPU and GPU usage, and include the aggregate estimate in overall resource budgets.",
+    "learned_from": "rsi r1 8668c33c:Replace the standard den"
+   },
+   {
+    "name": "validate-compute-monetary-budget",
+    "rule": "Verify that total estimated monetary costs for compute resources, citing current provider pricing schedules, do not exceed the project's stated budget and report any overruns with contingency reductions.",
+    "learned_from": "rsi r1 8668c33c:Replace the standard den"
+   },
+   {
+    "name": "validate-representation-quality-via-viz",
+    "rule": "Include dimensionality reduction visualizations of learned latent spaces colored by key evaluation metrics in prototype results to confirm representation quality and detect structural deficiencies before full-scale experiments.",
+    "learned_from": "rsi r1 b03a42d4:Address the limitation o"
+   },
+   {
+    "name": "multi-run-runtime-benchmarking",
+    "rule": "Empirically execute the full procedure at least 10 times on representative inputs using target hardware and report the mean and standard deviation of wall-clock times in seconds to validate estimates.",
+    "learned_from": "rsi r1 0fa5dfab:Extend the paper's CFD ("
+   },
+   {
+    "name": "evidence-for-learning-times",
+    "rule": "Document links to specific completed tutorials or courses and report hours invested for each unfamiliar tool or framework to substantiate allocated learning time.",
+    "learned_from": "rsi r1 0fa5dfab:Extend the paper's CFD ("
+   },
+   {
+    "name": "documented-lit-search",
+    "rule": "Report verbatim search queries run across multiple academic databases like arXiv and Google Scholar and cite the three most relevant prior works identified by semantic similarity.",
+    "learned_from": "rsi r1 0fa5dfab:Extend the paper's CFD ("
+   }
+  ],
+  "3": [
+   {
+    "name": "fair-baseline-training",
+    "rule": "Train all baselines on the identical data split as the proposed method to eliminate data leakage.",
+    "learned_from": "rsi r0 02210b43:Address the dependence o"
+   },
+   {
+    "name": "reproducible-evaluation-protocol",
+    "rule": "Specify the exact evaluation protocol verbatim, including sampling details and stochasticity handling, for full reproducibility.",
+    "learned_from": "rsi r0 02210b43:Address the dependence o"
+   },
+   {
+    "name": "substantiated-compute-estimates",
+    "rule": "Justify compute estimates with citations to prior work and empirical tests of batch size and peak resource usage.",
+    "learned_from": "rsi r0 02210b43:Address the dependence o"
+   },
+   {
+    "name": "exact-source-for-reproductions",
+    "rule": "Explicitly cite the precise source paper for any method claimed to be reproduced, quoting its specifications verbatim and providing code snippets or pseudocode for faithful replication.",
+    "learned_from": "rsi r0 6b7bfd7e:Condition the airfoil di"
+   },
+   {
+    "name": "match-reproduction-hyperparameters",
+    "rule": "Ensure all hyperparameters and configurations in a reproduced method exactly match those from the source, avoiding unsubstantiated claims of mirroring.",
+    "learned_from": "rsi r0 6b7bfd7e:Condition the airfoil di"
+   },
+   {
+    "name": "detail-data-transformations",
+    "rule": "Fully specify all data processing and transformation steps, including interpolation methods, and validate their fidelity with quantitative reconstruction error metrics.",
+    "learned_from": "rsi r0 6b7bfd7e:Condition the airfoil di"
+   },
+   {
+    "name": "augmentation-for-small-datasets",
+    "rule": "Explicitly outline data augmentation strategies when using small datasets to mitigate overfitting risks.",
+    "learned_from": "rsi r0 6b7bfd7e:Condition the airfoil di"
+   },
+   {
+    "name": "verify-baseline-existence",
+    "rule": "Verify the existence and obtain details for all proposed baseline methods before including them.",
+    "learned_from": "rsi r0 6b7bfd7e:Condition the airfoil di"
+   },
+   {
+    "name": "clarify-timeline-hardware",
+    "rule": "Specify the hardware environment, distinguishing CPU from GPU usage, in all timeline and compute estimates.",
+    "learned_from": "rsi r0 6b7bfd7e:Condition the airfoil di"
+   },
+   {
+    "name": "specify-dataset-generation-parameters",
+    "rule": "Explicitly specify the exact parameter ranges, discretization steps, point counts, and total combinations used to generate the dataset for verifiable splits and cost estimation.",
+    "learned_from": "rsi r0 8668c33c:Replace the standard den"
+   },
+   {
+    "name": "append-sample-dataset-code",
+    "rule": "Include executable code in an appendix to generate a representative dataset subset and report its empirical runtime on target hardware.",
+    "learned_from": "rsi r0 8668c33c:Replace the standard den"
+   },
+   {
+    "name": "define-minimal-resource-target-performance",
+    "rule": "Define a quantitative performance threshold and report the minimal steps or resources each method requires to achieve it when comparing efficiencies.",
+    "learned_from": "rsi r0 8668c33c:Replace the standard den"
+   },
+   {
+    "name": "buffer-timeline-for-debugging",
+    "rule": "Allocate explicit buffer time in timelines for debugging, error recovery, and re-running failed experiments based on implementation complexity.",
+    "learned_from": "rsi r0 8668c33c:Replace the standard den"
+   },
+   {
+    "name": "specify-discrete-to-continuous-decoding-pipeline",
+    "rule": "Specify the exact procedure for converting discrete outputs to continuous representations required for evaluation, including all extraction and post-processing steps, quantify reconstruction errors against ground truth, and report success rates on held-out data.",
+    "learned_from": "rsi r0 b03a42d4:Address the limitation o"
+   },
+   {
+    "name": "perform-statistical-power-analysis",
+    "rule": "Conduct and report statistical power analysis to justify sample sizes for detecting specified effect sizes with adequate statistical power.",
+    "learned_from": "rsi r0 b03a42d4:Address the limitation o"
+   },
+   {
+    "name": "justify-latent-dimensionality",
+    "rule": "Justify choices of latent or embedding dimensions through estimation of the data's intrinsic dimensionality or supporting empirical evidence.",
+    "learned_from": "rsi r0 b03a42d4:Address the limitation o"
+   },
+   {
+    "name": "justify-performance-thresholds",
+    "rule": "Justify quantitative performance thresholds with citations to prior literature establishing their relevance.",
+    "learned_from": "rsi r0 b03a42d4:Address the limitation o"
+   },
+   {
+    "name": "account-for-skills-gaps",
+    "rule": "Increase timeline estimates to account for time needed to learn and implement unfamiliar tools or techniques based on team background.",
+    "learned_from": "rsi r0 b03a42d4:Address the limitation o"
+   },
+   {
+    "name": "prototype-core-method-early",
+    "rule": "Prototype the core proposed method on toy data before the main timeline starts to validate implementation feasibility, convergence, and preliminary performance.",
+    "learned_from": "rsi r0 0fa5dfab:Extend the paper's CFD ("
+   },
+   {
+    "name": "benchmark-single-instance",
+    "rule": "Benchmark runtime, resource usage, and convergence behavior on a single representative instance before estimating costs for the full dataset.",
+    "learned_from": "rsi r0 0fa5dfab:Extend the paper's CFD ("
+   },
+   {
+    "name": "pilot-superiority-evidence",
+    "rule": "Provide preliminary empirical results demonstrating the proposed method outperforms baselines on a data subset to justify its promise.",
+    "learned_from": "rsi r0 0fa5dfab:Extend the paper's CFD ("
+   },
+   {
+    "name": "specify-convergence-criteria",
+    "rule": "Explicitly define convergence or acceptance criteria, including tolerances and iteration limits, for all iterative data generation processes.",
+    "learned_from": "rsi r0 0fa5dfab:Extend the paper's CFD ("
+   },
+   {
+    "name": "distinguish-timeline-components",
+    "rule": "Clearly distinguish and separately quantify wall-clock compute time, human effort hours, and contingency buffers in all timeline estimates.",
+    "learned_from": "rsi r0 0fa5dfab:Extend the paper's CFD ("
+   },
+   {
+    "name": "fit-timeline-to-budget",
+    "rule": "Verify that total estimated human effort hours do not exceed the project's overall time budget and that per-week allocations respect maximum available hours per week.",
+    "learned_from": "rsi r0 d03911db:Combine PyramidTNT's hie"
+   },
+   {
+    "name": "include-implementation-fallbacks",
+    "rule": "Specify fallback plans to simpler alternative methods if the primary approach risks exceeding compute, timeline, or implementation feasibility constraints.",
+    "learned_from": "rsi r0 d03911db:Combine PyramidTNT's hie"
+   },
+   {
+    "name": "detail-proposed-method-implementation",
+    "rule": "Provide equations for loss terms, specify data collection procedures, and include step-by-step pseudocode for the training loop of the proposed method to prevent implementation ambiguities and extended debugging.",
+    "learned_from": "rsi r0 53f168d7:Address the limitation o"
+   },
+   {
+    "name": "standardize-replicate-counts",
+    "rule": "Use a single consistent number of random seeds or replicates across all proposal sections including methods description, evaluation criteria, resource estimates, and timelines.",
+    "learned_from": "rsi r0 53f168d7:Address the limitation o"
+   },
+   {
+    "name": "match-baseline-compute-budgets",
+    "rule": "Configure baseline methods to utilize precisely equivalent total compute budgets or step counts as the proposed method, detailing the equivalence procedure.",
+    "learned_from": "rsi r0 53f168d7:Implement the completion"
+   },
+   {
+    "name": "consistent-quantitative-specifications",
+    "rule": "Ensure all numerical specifications such as instance counts, combinations, or splits remain identical across falsifiability criteria, evaluation sections, and method descriptions.",
+    "learned_from": "rsi r0 53f168d7:Implement the completion"
+   },
+   {
+    "name": "prototype-pipeline-success-rate",
+    "rule": "Prototype the full synthetic data generation and downstream validation pipeline on a small subset, measure and report success rates exceeding 95% alongside visualizations confirming output validity, before scaling to the full dataset.",
+    "learned_from": "rsi r1 02210b43:Address the dependence o"
+   },
+   {
+    "name": "reproduce-training-curves",
+    "rule": "For method reproductions, prototype on toy data and plot overlaid training curves such as loss versus iteration against source paper figures to confirm matching dynamics prior to full-scale execution.",
+    "learned_from": "rsi r1 02210b43:Address the dependence o"
+   },
+   {
+    "name": "reconcile-compute-estimates-consistently",
+    "rule": "Reconcile all independent compute estimates from different methods into a single consistent total validated by empirical wall-clock measurements on mid-scale subsets using the full pipeline.",
+    "learned_from": "rsi r1 6b7bfd7e:Condition the airfoil di"
+   },
+   {
+    "name": "validate-external-tool-convergence-early",
+    "rule": "Prototype critical external tools or solvers on representative mid-sized input subsets early in the timeline to empirically measure convergence success rates across the operational parameter range, reporting statistics and defining quantitative abort thresholds if unmet.",
+    "learned_from": "rsi r1 6b7bfd7e:Condition the airfoil di"
+   },
+   {
+    "name": "verify-training-compute-arithmetic",
+    "rule": "Explicitly calculate and report the implied number of epochs or full dataset passes as (total steps × batch size) ÷ dataset size in all training compute estimates, reconciling the result with cited per-epoch timings or empirical benchmarks from prior work to prevent arithmetic underestimation.",
+    "learned_from": "rsi r1 8668c33c:Replace the standard den"
+   },
+   {
+    "name": "estimate-repeated-evaluation-compute",
+    "rule": "For evaluation protocols involving repeated runs across samples, replicates, and seeds, compute the total run count, empirically benchmark wall-clock time per run on target hardware distinguishing CPU and GPU usage, and include the aggregate estimate in overall resource budgets.",
+    "learned_from": "rsi r1 8668c33c:Replace the standard den"
+   },
+   {
+    "name": "validate-compute-monetary-budget",
+    "rule": "Verify that total estimated monetary costs for compute resources, citing current provider pricing schedules, do not exceed the project's stated budget and report any overruns with contingency reductions.",
+    "learned_from": "rsi r1 8668c33c:Replace the standard den"
+   },
+   {
+    "name": "validate-representation-quality-via-viz",
+    "rule": "Include dimensionality reduction visualizations of learned latent spaces colored by key evaluation metrics in prototype results to confirm representation quality and detect structural deficiencies before full-scale experiments.",
+    "learned_from": "rsi r1 b03a42d4:Address the limitation o"
+   },
+   {
+    "name": "multi-run-runtime-benchmarking",
+    "rule": "Empirically execute the full procedure at least 10 times on representative inputs using target hardware and report the mean and standard deviation of wall-clock times in seconds to validate estimates.",
+    "learned_from": "rsi r1 0fa5dfab:Extend the paper's CFD ("
+   },
+   {
+    "name": "evidence-for-learning-times",
+    "rule": "Document links to specific completed tutorials or courses and report hours invested for each unfamiliar tool or framework to substantiate allocated learning time.",
+    "learned_from": "rsi r1 0fa5dfab:Extend the paper's CFD ("
+   },
+   {
+    "name": "documented-lit-search",
+    "rule": "Report verbatim search queries run across multiple academic databases like arXiv and Google Scholar and cite the three most relevant prior works identified by semantic similarity.",
+    "learned_from": "rsi r1 0fa5dfab:Extend the paper's CFD ("
+   }
+  ]
+ },
+ "rule_counts": {
+  "r0": 29,
+  "r1": 40,
+  "r2": 40,
+  "r3": 40,
+  "seed22": 22,
+  "production": 40
+ },
+ "heldout": {
+  "none": {
+   "n_drafts": 18,
+   "n_ideas": 9,
+   "mean_score": 6.667,
+   "ci95": [
+    6.296,
+    7.028
+   ],
+   "per_criterion": {
+    "feasibility": 4.72,
+    "falsifiability": 9.0,
+    "baselines": 6.44,
+    "evaluation_validity": 6.22,
+    "data_honesty": 7.56,
+    "timeline": 6.06
+   },
+   "mean_words": 608.5,
+   "mean_self_audit_30": 25.61,
+   "mean_abs_gap_between_2_samples": 0.741,
+   "n_rules": 0,
+   "per_idea": {
+    "2144615e:design via a dual quater": 5.667,
+    "45e6e05e:Extend the paper's Scien": 6.417,
+    "en_bats:Use the public bat fligh": 6.417,
+    "en_slm:Train a small language m": 6.833,
+    "hi_cough:स्मार्टफोन माइक्रोफोन से": 6.917,
+    "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª": 6.667,
+    "38580e90:Implement and compare th": 7.667,
+    "38580e90:Address the high pretrai": 7.25,
+    "fcb4e8ac:Extend the survey by imp": 6.167
+   }
+  },
+  "r0": {
+   "n_drafts": 18,
+   "n_ideas": 9,
+   "mean_score": 6.861,
+   "ci95": [
+    6.509,
+    7.259
+   ],
+   "per_criterion": {
+    "feasibility": 4.5,
+    "falsifiability": 8.78,
+    "baselines": 7.17,
+    "evaluation_validity": 7.44,
+    "data_honesty": 7.56,
+    "timeline": 5.72
+   },
+   "mean_words": 923.7,
+   "mean_self_audit_30": 24.17,
+   "mean_abs_gap_between_2_samples": 0.426,
+   "n_rules": 29,
+   "per_idea": {
+    "2144615e:design via a dual quater": 6.25,
+    "45e6e05e:Extend the paper's Scien": 6.667,
+    "en_bats:Use the public bat fligh": 6.917,
+    "en_slm:Train a small language m": 6.167,
+    "hi_cough:स्मार्टफोन माइक्रोफोन से": 7.75,
+    "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª": 6.5,
+    "38580e90:Implement and compare th": 7.833,
+    "38580e90:Address the high pretrai": 6.5,
+    "fcb4e8ac:Extend the survey by imp": 7.167
+   }
+  },
+  "r1": {
+   "n_drafts": 18,
+   "n_ideas": 9,
+   "mean_score": 6.963,
+   "ci95": [
+    6.509,
+    7.333
+   ],
+   "per_criterion": {
+    "feasibility": 5.33,
+    "falsifiability": 9.06,
+    "baselines": 6.11,
+    "evaluation_validity": 7.06,
+    "data_honesty": 7.78,
+    "timeline": 6.44
+   },
+   "mean_words": 1065.7,
+   "mean_self_audit_30": 24.28,
+   "mean_abs_gap_between_2_samples": 0.778,
+   "n_rules": 40,
+   "per_idea": {
+    "2144615e:design via a dual quater": 5.5,
+    "45e6e05e:Extend the paper's Scien": 6.5,
+    "en_bats:Use the public bat fligh": 7.5,
+    "en_slm:Train a small language m": 6.583,
+    "hi_cough:स्मार्टफोन माइक्रोफोन से": 7.583,
+    "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª": 7.333,
+    "38580e90:Implement and compare th": 7.0,
+    "38580e90:Address the high pretrai": 7.333,
+    "fcb4e8ac:Extend the survey by imp": 7.333
+   }
+  },
+  "r2": {
+   "n_drafts": 18,
+   "n_ideas": 9,
+   "mean_score": 6.954,
+   "ci95": [
+    6.713,
+    7.213
+   ],
+   "per_criterion": {
+    "feasibility": 4.44,
+    "falsifiability": 9.17,
+    "baselines": 7.06,
+    "evaluation_validity": 7.0,
+    "data_honesty": 7.94,
+    "timeline": 6.11
+   },
+   "mean_words": 975.9,
+   "mean_self_audit_30": 24.11,
+   "mean_abs_gap_between_2_samples": 0.796,
+   "n_rules": 40,
+   "per_idea": {
+    "2144615e:design via a dual quater": 6.75,
+    "45e6e05e:Extend the paper's Scien": 6.917,
+    "en_bats:Use the public bat fligh": 6.5,
+    "en_slm:Train a small language m": 7.0,
+    "hi_cough:स्मार्टफोन माइक्रोफोन से": 6.583,
+    "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª": 7.083,
+    "38580e90:Implement and compare th": 7.667,
+    "38580e90:Address the high pretrai": 7.5,
+    "fcb4e8ac:Extend the survey by imp": 6.583
+   }
+  },
+  "r3": {
+   "n_drafts": 18,
+   "n_ideas": 9,
+   "mean_score": 6.926,
+   "ci95": [
+    6.685,
+    7.157
+   ],
+   "per_criterion": {
+    "feasibility": 5.33,
+    "falsifiability": 9.06,
+    "baselines": 6.83,
+    "evaluation_validity": 7.22,
+    "data_honesty": 6.83,
+    "timeline": 6.28
+   },
+   "mean_words": 975.5,
+   "mean_self_audit_30": 24.0,
+   "mean_abs_gap_between_2_samples": 0.852,
+   "n_rules": 40,
+   "per_idea": {
+    "2144615e:design via a dual quater": 6.333,
+    "45e6e05e:Extend the paper's Scien": 6.75,
+    "en_bats:Use the public bat fligh": 6.583,
+    "en_slm:Train a small language m": 7.25,
+    "hi_cough:स्मार्टफोन माइक्रोफोन से": 7.333,
+    "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª": 6.583,
+    "38580e90:Implement and compare th": 7.417,
+    "38580e90:Address the high pretrai": 7.167,
+    "fcb4e8ac:Extend the survey by imp": 6.917
+   }
+  },
+  "seed22": {
+   "n_drafts": 18,
+   "n_ideas": 9,
+   "mean_score": 6.898,
+   "ci95": [
+    6.602,
+    7.231
+   ],
+   "per_criterion": {
+    "feasibility": 5.0,
+    "falsifiability": 8.44,
+    "baselines": 7.83,
+    "evaluation_validity": 6.83,
+    "data_honesty": 8.0,
+    "timeline": 5.28
+   },
+   "mean_words": 724.7,
+   "mean_self_audit_30": 24.72,
+   "mean_abs_gap_between_2_samples": 0.611,
+   "n_rules": 22,
+   "per_idea": {
+    "2144615e:design via a dual quater": 6.833,
+    "45e6e05e:Extend the paper's Scien": 6.25,
+    "en_bats:Use the public bat fligh": 6.583,
+    "en_slm:Train a small language m": 7.417,
+    "hi_cough:स्मार्टफोन माइक्रोफोन से": 6.667,
+    "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª": 6.417,
+    "38580e90:Implement and compare th": 7.833,
+    "38580e90:Address the high pretrai": 7.25,
+    "fcb4e8ac:Extend the survey by imp": 6.833
+   }
+  },
+  "production": {
+   "n_drafts": 18,
+   "n_ideas": 9,
+   "mean_score": 6.676,
+   "ci95": [
+    6.398,
+    6.972
+   ],
+   "per_criterion": {
+    "feasibility": 4.28,
+    "falsifiability": 8.61,
+    "baselines": 7.11,
+    "evaluation_validity": 6.67,
+    "data_honesty": 7.83,
+    "timeline": 5.56
+   },
+   "mean_words": 777.7,
+   "mean_self_audit_30": 24.44,
+   "mean_abs_gap_between_2_samples": 0.648,
+   "n_rules": 40,
+   "per_idea": {
+    "2144615e:design via a dual quater": 6.333,
+    "45e6e05e:Extend the paper's Scien": 6.5,
+    "en_bats:Use the public bat fligh": 6.417,
+    "en_slm:Train a small language m": 6.583,
+    "hi_cough:स्मार्टफोन माइक्रोफोन से": 6.083,
+    "zh_demo1:ä½¿ç¨PurpleAirï¼ä¸ä¸ª": 6.333,
+    "38580e90:Implement and compare th": 7.417,
+    "38580e90:Address the high pretrai": 7.25,
+    "fcb4e8ac:Extend the survey by imp": 7.167
+   }
+  }
+ },
+ "train_in_sample": {
+  "r0": {
+   "n_drafts": 8,
+   "n_ideas": 8,
+   "mean_score": 7.292,
+   "per_criterion": {
+    "feasibility": 5.0,
+    "falsifiability": 9.0,
+    "baselines": 6.62,
+    "evaluation_validity": 7.5,
+    "data_honesty": 9.0,
+    "timeline": 6.62
+   },
+   "mean_words": 634.8,
+   "mean_self_audit_30": 25.5,
+   "mean_abs_gap_between_2_samples": null,
+   "n_rules": 0,
+   "per_idea": {
+    "02210b43:Address the dependence o": 7.5,
+    "6b7bfd7e:Condition the airfoil di": 8.167,
+    "8668c33c:Replace the standard den": 6.667,
+    "b03a42d4:Address the limitation o": 7.0,
+    "0fa5dfab:Extend the paper's CFD (": 7.0,
+    "d03911db:Combine PyramidTNT's hie": 7.167,
+    "53f168d7:Address the limitation o": 7.0,
+    "53f168d7:Implement the completion": 7.833
+   }
+  },
+  "r1": {
+   "n_drafts": 8,
+   "n_ideas": 8,
+   "mean_score": 7.479,
+   "per_criterion": {
+    "feasibility": 4.75,
+    "falsifiability": 9.25,
+    "baselines": 7.25,
+    "evaluation_validity": 8.62,
+    "data_honesty": 8.75,
+    "timeline": 6.25
+   },
+   "mean_words": 908.9,
+   "mean_self_audit_30": 25.12,
+   "mean_abs_gap_between_2_samples": null,
+   "n_rules": 29,
+   "per_idea": {
+    "02210b43:Address the dependence o": 7.833,
+    "6b7bfd7e:Condition the airfoil di": 8.0,
+    "8668c33c:Replace the standard den": 6.5,
+    "b03a42d4:Address the limitation o": 7.667,
+    "0fa5dfab:Extend the paper's CFD (": 6.667,
+    "d03911db:Combine PyramidTNT's hie": 7.167,
+    "53f168d7:Address the limitation o": 8.333,
+    "53f168d7:Implement the completion": 7.667
+   }
+  },
+  "r2": {
+   "n_drafts": 8,
+   "n_ideas": 8,
+   "mean_score": 7.25,
+   "per_criterion": {
+    "feasibility": 4.88,
+    "falsifiability": 8.62,
+    "baselines": 6.75,
+    "evaluation_validity": 8.12,
+    "data_honesty": 9.12,
+    "timeline": 6.0
+   },
+   "mean_words": 974.5,
+   "mean_self_audit_30": 24.5,
+   "mean_abs_gap_between_2_samples": null,
+   "n_rules": 40,
+   "per_idea": {
+    "02210b43:Address the dependence o": 6.167,
+    "6b7bfd7e:Condition the airfoil di": 7.0,
+    "8668c33c:Replace the standard den": 7.167,
+    "b03a42d4:Address the limitation o": 7.5,
+    "0fa5dfab:Extend the paper's CFD (": 7.667,
+    "d03911db:Combine PyramidTNT's hie": 7.667,
+    "53f168d7:Address the limitation o": 7.333,
+    "53f168d7:Implement the completion": 7.5
+   }
+  },
+  "r3": {
+   "n_drafts": 8,
+   "n_ideas": 8,
+   "mean_score": 7.021,
+   "per_criterion": {
+    "feasibility": 5.25,
+    "falsifiability": 9.0,
+    "baselines": 6.5,
+    "evaluation_validity": 7.62,
+    "data_honesty": 8.38,
+    "timeline": 5.38
+   },
+   "mean_words": 958.5,
+   "mean_self_audit_30": 24.25,
+   "mean_abs_gap_between_2_samples": null,
+   "n_rules": 40,
+   "per_idea": {
+    "02210b43:Address the dependence o": 7.667,
+    "6b7bfd7e:Condition the airfoil di": 4.833,
+    "8668c33c:Replace the standard den": 7.167,
+    "b03a42d4:Address the limitation o": 7.833,
+    "0fa5dfab:Extend the paper's CFD (": 8.5,
+    "d03911db:Combine PyramidTNT's hie": 6.667,
+    "53f168d7:Address the limitation o": 6.833,
+    "53f168d7:Implement the completion": 6.667
+   }
+  }
+ },
+ "paired_tests": {
+  "r3_vs_r0": {
+   "n": 9,
+   "W_plus": 23.0,
+   "p": 0.9765625,
+   "n_tied_ranks": 3,
+   "mean_diff": 0.065,
+   "diff_ci95": [
+    -0.222,
+    0.398
+   ],
+   "ideas_up": 5,
+   "ideas_down": 4
+  },
+  "r3_vs_none": {
+   "n": 9,
+   "W_plus": 38.0,
+   "p": 0.0703125,
+   "n_tied_ranks": 2,
+   "mean_diff": 0.259,
+   "diff_ci95": [
+    0.046,
+    0.472
+   ],
+   "ideas_up": 6,
+   "ideas_down": 3
+  },
+  "r0_vs_none": {
+   "n": 9,
+   "W_plus": 30.5,
+   "p": 0.375,
+   "n_tied_ranks": 1,
+   "mean_diff": 0.194,
+   "diff_ci95": [
+    -0.204,
+    0.565
+   ],
+   "ideas_up": 6,
+   "ideas_down": 3
+  },
+  "seed22_vs_none": {
+   "n": 8,
+   "W_plus": 25.0,
+   "p": 0.375,
+   "n_tied_ranks": 3,
+   "mean_diff": 0.231,
+   "diff_ci95": [
+    -0.046,
+    0.546
+   ],
+   "ideas_up": 5,
+   "ideas_down": 3
+  },
+  "production_vs_none": {
+   "n": 7,
+   "W_plus": 13.0,
+   "p": 0.890625,
+   "n_tied_ranks": 1,
+   "mean_diff": 0.009,
+   "diff_ci95": [
+    -0.306,
+    0.352
+   ],
+   "ideas_up": 3,
+   "ideas_down": 4
+  }
+ },
+ "cost_this_invocation": {
+  "tokens_in": 1385032,
+  "tokens_out": 2378144,
+  "usd": 1.466
+ }
+}
